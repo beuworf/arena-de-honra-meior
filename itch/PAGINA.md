@@ -100,3 +100,8 @@ action, rpg, horde, hack-and-slash, roguelite, multiplayer, co-op, online, low-p
 
 
 **Credits:** 3D models and animations by **Quaternius** (https://itch.io/profile/quaternius) and weapons by **Kay Lousberg** (kaylousberg.com), all CC0. Thank you!
+
+
+## Trailer
+
+`itch/trailer.mp4` (36 s, 1280×720). O itch.io só aceita trailer por link: envie o vídeo para o YouTube (ou Vimeo) e cole o link em **Edit game → Gameplay video or trailer**.
