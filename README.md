@@ -126,6 +126,11 @@ em **Configurações**.
   - **Aprimoramento:** com os 6 espaços cheios de itens avançados, cada item pode ser aprimorado uma vez pelo **dobro do preço** e fica com os **atributos em dobro**.
   - **Torres valem menos:** abates feitos por torretas do Maquinista, totens do Xamã e torretas neutras dão 35% dos pontos.
   - Ícones em pixel art (16×16) do pacote de itens enviado pelo autor: resistências = armaduras, força = armas, especiais = objetos do tema.
+- **Invocações e construções escalam com o dono:** o que é físico (golens, torreta de virotes e de bombas, animal do Selvagem, zumbi/esqueleto e cão do Necromante, armadilhas) cresce com o **dano físico** do dono; o que é mágico (torretas de fogo, veneno e gelo, totens do Xamã, lacaio mago e demônio voador) cresce com o **dano mágico**. Itens e nível contam. A vida do animal, dos lacaios e dos golens acompanha a vida máxima do dono. O item "Dano de invocações/construções" soma por cima.
+- **Nível:** cada nível dá só os atributos base (+3% de dano físico e mágico e +4 de vida), mostrados também na loja.
+- **Maquinista caído:** no online, se o Maquinista cair, as construções dele perdem 12% da vida por segundo e somem em uns 8 s (se ele voltar antes, as que sobraram ficam).
+- **Zumbi do Necromante com tempo:** o aliado marcado volta como zumbi por 25 s e depois cai de novo; aí a marca do Necromante entra em recarga de 30 s.
+- **Créditos:** ícones dos itens do pacote **16x16 RPG Items** de Glionox (glionox.itch.io/items16).
 - **Aparência por conquistas:** cada cor, traje, arma e escudo (menos o padrão) é liberado por uma conquista; o painel mostra quantas opções estão livres e qual conquista libera a próxima.
 - **Armadilheiro, armadilhas novas e veneno:** 🔺 **estacas** (área de 2,2 m: dano, sangramento de 6 s e prende o inimigo 1,6 s) e 🐻 **armadilha de urso** (pega só o inimigo mais perto: dano contundente alto, lento por 5 s e **fragilizado** por 6 s, levando +25% de dano). O □ agora passa na ordem bombas → rede → estacas → urso → tora → barril. O **último golpe de cada combo** (no chão e no ar, flecha explosiva e bomba no bolso incluídas) envenena por 4 s.
 - **Totens do Xamã no online:** os totens de outro jogador eram criados mas não entravam na cena (ficavam invisíveis). Agora aparecem com a aura e a pedra girando.
