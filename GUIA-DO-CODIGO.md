@@ -197,7 +197,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 39 | Missões | `MSD`, `msStart`, `msUpd` |
 | 40 | Baú e Mímico | `bauOpen`, `mimGrab`, `mimAI` |
 | 41 | Parry, trava suave, sinergia, cores travadas | `prwd`, `softLock`, `trSyn`, `LKCK` |
-| 42 | Montarias | `MNTD`, `mntUpd`, `mntOn`, `mntOff` |
+| 42 | Montarias | `MNTD`, `mntUpd`, `mntOn`, `mntOff`, `mntDash` (investida no R1) |
 | 43 | Mecânica de cada fase | `PHM`, `phmBuild`, `phmUpd` |
 | 44 | Efeitos em rede e chefes secretos (IA) | `secFx`, `secOn`, `bossCard`, `secAI` |
 | 45 | Esqueletos campeões | `zSpawn`, `zAI` |
@@ -206,7 +206,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 48 | IK dos braços | `armIK`, `armPose` |
 | 49 | Corrompido e Xamã | `corr`, `corrUpd`, `TOT`, `zCast`, `mkWolf` |
 | 50 | Maquinista | `MQK`, `MCS`, `mqBuild`, `mqUpd` |
-| 51 | Armadilheiro | `TRPN`, `trPlant`, `trTrig`, `trUpd`, `trCombo`, `trLogHit` (tora rolante) |
+| 51 | Armadilheiro | `TRPN`, `trPlant`, `trTrig`, `trUpd`, `trCombo`, `trLogHit` (tora rolante), `trEmit`/`trRemote` (efeitos no online) |
 | 52 | Óleo, alvo dos inimigos, Xamã | `ccTick`, `csTarget`, `sham` |
 | 53 | Animação simples, rastro, partículas | `poseUpd`, `trailUpd`, `puff`, `hitFx` |
 | 54 | Câmera | `camUpd`, `occUpd` |
