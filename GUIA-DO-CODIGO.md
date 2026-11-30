@@ -206,7 +206,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 48 | IK dos braços | `armIK`, `armPose` |
 | 49 | Corrompido e Xamã | `corr`, `corrUpd`, `TOT`, `zCast`, `mkWolf` |
 | 50 | Maquinista | `MQK`, `MCS`, `mqBuild`, `mqUpd` |
-| 51 | Armadilheiro | `TRPN`, `trPlant`, `trTrig`, `trUpd`, `trCombo` |
+| 51 | Armadilheiro | `TRPN`, `trPlant`, `trTrig`, `trUpd`, `trCombo`, `trLogHit` (tora rolante) |
 | 52 | Óleo, alvo dos inimigos, Xamã | `ccTick`, `csTarget`, `sham` |
 | 53 | Animação simples, rastro, partículas | `poseUpd`, `trailUpd`, `puff`, `hitFx` |
 | 54 | Câmera | `camUpd`, `occUpd` |
