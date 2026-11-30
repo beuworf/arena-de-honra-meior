@@ -1,0 +1,235 @@
+# Guia do código: Arena de Honra
+
+Este guia explica como o jogo está organizado. Serve para quando você abrir o `index.html` e quiser
+entender ou mudar alguma coisa. Ele não substitui o código; mostra **onde procurar**.
+
+> **Dica principal:** o script do jogo está dividido em **63 seções numeradas (§01 … §63)**.
+> No começo do script tem um índice com todas elas. Para pular para uma seção, procure (Ctrl+F) por `§34`,
+> por exemplo. Cada função também tem um comentário de uma linha logo acima dizendo o que ela faz.
+
+---
+
+## 1. Os arquivos do projeto
+
+| Arquivo / pasta | O que é |
+|---|---|
+| `index.html` | **O jogo inteiro**: HTML das telas, CSS e todo o JavaScript |
+| `idiomas/*.json` | Traduções (en, es, ja, zh, ru). O jogo é escrito em português e troca o texto na tela |
+| `modelos/` | Modelos 3D compactados em JSON (heróis, inimigos, chefes, animais, armas, torretas, golem, natureza) |
+| `sons/` | Efeitos sonoros e músicas (CC0) |
+| `efeitos/` | Texturas dos efeitos (Kenney Particle Pack) |
+| `previas/w0..w13.webp` | Vídeos curtos de cada build que aparecem ao passar o mouse na seleção (PC) |
+| `sw.js` | Cache offline (service worker): guarda os arquivos para abrir mais rápido |
+| `save.html` | Página fixa no GitHub que guarda uma cópia das conquistas (o itch.io muda de endereço a cada upload) |
+| `manifest.webmanifest`, `icon*` | Ícone e dados para "Adicionar à Tela de Início" |
+| `itch/` | Kit do itch.io: `montar-zip.py` gera o `arena-de-honra.zip`; capa, capturas, trailer e texto da página |
+| `ferramentas/`, `tools/` | Scripts usados para converter modelos, animações e para o balanceamento |
+| `docs/` | Imagens e relatórios de balanceamento |
+| `README.md` | O que o jogo tem (classes, fases, chefes, modos) e histórico das mudanças |
+| `AGENTS.md` | Anotações técnicas mais detalhadas de cada sistema |
+
+---
+
+## 2. Como o `index.html` é dividido
+
+Do começo para o fim:
+
+1. **HEAD**: título, ícones e fontes.
+2. **STYLE #1**: todo o visual das telas. As cores ficam em `:root` (`--gold`, `--stone-card`...).
+   `html.frot` é o modo "celular em pé com a imagem girada".
+3. **STYLE #2**: botões de idioma.
+4. **SCRIPT "Saves num endereço fixo"**: junta as conquistas salvas no itch.io com a cópia do GitHub antes do jogo começar.
+5. **SCRIPT "Idiomas"**: o tradutor. Ele olha todo texto que aparece na tela e troca pelo do idioma escolhido.
+6. **BODY**: as telas em HTML (abertura, HUD, botões de toque, seleção de classe, menu, configurações,
+   créditos, bestiário, lobby, ranking, pausa). Quase tudo é preenchido depois pelo JavaScript.
+7. **SCRIPT "Tela deitada à força"**: gira a imagem quando o celular está em pé.
+8. **three.js r128** (o motor 3D) e o **SCRIPT PRINCIPAL**, com as seções §01…§63.
+
+---
+
+## 3. Um quadro do jogo (o que acontece 60 vezes por segundo)
+
+Tudo começa em `loop()` → `loopBody()` (§59). A ordem é:
+
+1. `pad()`: lê o controle.
+2. HUD: `bars()` (barras dos inimigos), `xTick()` (painel de nível), `thTick()` (fogueiras), `ambTick()` (animais).
+3. **Hitstop**: se `hs > 0`, o tempo do jogo para por um instante (impacto de golpe forte).
+4. `netTick()`: recebe o que chegou da rede (só no online).
+5. **`upd(dt)`** (§09): o coração do jogo. Atualiza o jogador, os botões de cada classe, os inimigos
+   (nascimento, IA, golpes), os chefes, as missões, a mecânica da fase, as construções e os projéteis.
+6. `netPost()`: manda o seu estado para os outros jogadores.
+7. Câmera (`camUpd`), paredes transparentes (`occUpd`), sombra (`shUpd`).
+8. Visuais: herói 3D, rastro da arma, partículas, projéteis de outros jogadores, animações de morte.
+9. Clima (`wxTick`), números de dano (`dnUpd`) e, por fim, `renderFrame()` desenha a tela.
+
+Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …" e ele é guardado em `errLog`.
+
+---
+
+## 4. As variáveis que você mais vai ver
+
+| Nome | O que guarda |
+|---|---|
+| `p` | **O jogador local**: `x`, `z` (chão), `y` (altura), `f` (para onde olha), `hp` (vida), `c` (golpe atual), `dg` (esquivando), `blk` (defendendo)... |
+| `E` | Lista dos inimigos vivos. Cada um tem `k` (tipo), `hp`, `mx` (vida máxima), `x`, `z`, `g` (modelo 3D) |
+| `EK` | Tabela dos tipos de inimigo (vida, dano, velocidade, tamanho, cor) |
+| `W` | As 14 builds e seus golpes/combos (§11) |
+| `wi` | Build atual (0 a 13) · `cls` = classe (0 a 7) · `clsOf(w)` converte build → classe |
+| `LV` | Fase atual (1, 2, 3...) · `NPH` = 8 fases no ciclo · `(LV-1)%NPH` = qual cenário (0 Vila … 7 Cemitério) |
+| `XL` | Nível e melhorias da run |
+| `NET` | Tudo do online (`NET.on`, `NET.h` = sou o host, `NET.c` = sou convidado, `NET.rp` = outros jogadores) |
+| `S`, `C` | A cena 3D e a câmera |
+| `t`, `dt` | Tempo total do jogo e tempo deste quadro (em segundos) |
+| `K`, `G` | Teclas apertadas e controle (gamepad) |
+| `$('id')` | Atalho para `document.getElementById` |
+
+**Builds (`wi`)**: 0 Guardião · 1 Disciplinado · 2 Berserk · 3 Arqueiro · 4 Selvagem · 5 Assassino ·
+6 Mago · 7 Paladino · 8 Monge · 9 Necromante · 10 Corrompido · 11 Xamã · 12 Maquinista · 13 Armadilheiro.
+
+**Fases**: 1 Vila (Brunilda) · 2 Caminho (Cavaleiro Sombrio) · 3 Deserto (Faraó) · 4 Entrada do Castelo
+(Sentinelas do Portão) · 5 Castelo (Demônio) · 6 Muralha do Norte (Oto) · 7 Pico (Valrei) · 8 Cemitério (Sepúlvia).
+
+**Padrões de nome**:
+- `xxxUpd(dt)` / `xxxTick(dt)`: roda a cada quadro.
+- `xxxAI(dt)`: inteligência de um inimigo ou chefe (no online só o host roda).
+- `xxxUI()`: desenha um painel ou uma tela.
+- `xxxClear()`: apaga tudo de um sistema (ao trocar de fase ou reiniciar).
+- `mk...` / `...Build`: monta um modelo 3D.
+
+---
+
+## 5. Como o online funciona (§34)
+
+- As salas usam servidores **MQTT públicos** (por WebSocket), com um código de 4 dígitos.
+- **O host manda**: o anfitrião simula os inimigos e os chefes e envia "fotos" do estado (`netSnap`)
+  várias vezes por segundo. Os convidados só mostram e suavizam (`cliEnemies`).
+- Cada jogador calcula **o próprio dano**: o host avisa "o inimigo X te acertou" (`ehit`) e o convidado
+  aplica no próprio jogador. O dano que o convidado dá nos inimigos vai para o host (`onDmg`).
+- `nemit(tipo, dados)` envia uma mensagem; `npres({...})` atualiza a presença (nome, classe, aparência, montaria...).
+- Efeitos especiais dos chefes usam `secFx({a:'...'})`: roda no host e em todos via `secOn` (§44).
+- Eventos dos jogadores chegam em `onEv`; comandos do host (trocar de fase, sair) em `onCmd`.
+
+---
+
+## 6. Receitas rápidas: "quero mudar…"
+
+| Quero mudar… | Onde mexer |
+|---|---|
+| Dano, alcance ou velocidade de um golpe | `W[build]` (§11): `L` leve, `H` forte, `C` combos, `AC` combos aéreos. `m` = multiplicador de dano, `r` = alcance, `d` = duração |
+| Vida/dano/velocidade de um inimigo | `EK` (§07) |
+| Balanceamento geral de uma classe | `SB0` (§14). **Cuidado:** foi calibrado com simulações (`tools/balanceamento.js`) |
+| Um chefe final | A função AI dele (§36): `brAI`, `dkAI`, `phAI`, `twAI`, `dmAI`, `oAI`, `vrAI`/`vuAI`, `sepAI` |
+| A missão de uma fase | `MSD` (§39) |
+| A mecânica exclusiva de uma fase | `phmBuild` e `phmUpd` (§43) |
+| Uma conquista nova | Acrescente uma linha em `ACH` (§25) |
+| As opções de melhoria de nível | `XUP` (§11) |
+| Raças | `RACES` (§19) e `RBD` (proporções, §21) |
+| Armadilhas do Armadilheiro | `TRPN`, `trPlant`, `trTrig` (§51) |
+| Torretas e golens do Maquinista | `MQK` (§50) |
+| Cores de roupa travadas por conquista | `LKCK` (§41) |
+| Botões de toque de cada classe | `MB` (§10) |
+| Textos e traduções | Escreva o texto em português no código e acrescente a tradução em `idiomas/*.json`, chave `t` |
+| A versão que aparece no menu | `<div id="ver">` no HTML (e a tradução dele nos `idiomas/*.json`) |
+
+---
+
+## 7. O que o jogo salva no navegador (localStorage)
+
+| Chave | Conteúdo |
+|---|---|
+| `arena_set` | Configurações (qualidade, sons, câmera, sexo do herói...) |
+| `arena_ach` | Conquistas e contadores |
+| `arena_rec` | Recordes (abates, fase) |
+| `arena_look` | Aparência escolhida em cada classe |
+| `arena_lay` | Posição dos botões de toque (editor de layout) |
+| `arena_dif` | Dificuldade do solo |
+| `arena_botn`, `arena_botiq` | Quantidade e inteligência dos BOTs |
+| `arena_nm` | Nome no online |
+| `arena_dm` | O que fazer quando cair no online (espírito ou possessão) |
+| `arena_rj` | Sala para reconectar se a conexão cair |
+| `arena_premio_dif` | Prêmio do Difícil (destrava a raça Urso-trovão) |
+| `arena_errs`, `arena_bc` | Registro de erros (para investigar problemas) |
+
+---
+
+## 8. Mapa das seções do script principal
+
+| § | Seção | Funções e tabelas principais |
+|---|---|---|
+| 01 | Renderizador, visual PS1, texturas geradas | `R`, `PSU`, `TX` |
+| 02 | Cena, câmera, luzes, chão, obstáculos, paletas | `S`, `C`, `add`, `OB`, `PAL`, `pal` |
+| 03 | Clima | `WX`, `wxApply`, `wxTick` |
+| 04 | Cenários das fases e kit de natureza | `thBuild`, `setTheme`, `NAT` |
+| 05 | Boneco do jogador, armas e aparência | `pg`, `WG`, `LK`, `lkSet`, `APV`, `apGo` |
+| 06 | Estado do jogo | `p`, `E`, `K`, `bound`, `hud` |
+| 07 | Inimigos: criação e nascimento | `EK`, `mkE`, `spawn`, `ENP` |
+| 08 | Ações do jogador | `atk`, `strike`, `dodge`, `jump`, `foe`, `hurt`, `restart` |
+| 09 | Atualização do jogador | `upd` |
+| 10 | Controles de toque | `MB`, `mbDown`, `mbUp` |
+| 11 | Classes, combos e melhorias de nível | `W`, `XL`, `XUP`, `xGain`, `crit`, `toast` |
+| 12 | Efeitos visuais | `PROJ_FX`, `fxBurst`, `mkProjRig` |
+| 13 | Projéteis e mira | `PR`, `shot`, `projUpd`, `aim`, `ptarget`, `AIMFREE`, `pvAs` |
+| 14 | Balanceamento e Caçador | `SB0`, `DIFS`, `boom`, `arch` |
+| 15 | Animal do Selvagem | `an`, `anUpd` |
+| 16 | HUD e Mago | `bars`, `SP`, `mage`, `dmg`, `area` |
+| 17 | Tela de seleção | `CLS`, `BLD`, `pickUI`, `start`, `cpvShow` |
+| 18 | Paladino, Arqueiro, Monge, Necromante, Urso-trovão | `pala`, `volley`, `pugil`, `necro`, `mnUpd` |
+| 19 | Raças e perfis de animação | `RACES`, `heroPickAnim` |
+| 20 | Movimento dos inimigos | `eTurnStep`, `eSteerVec`, `eHit` |
+| 21 | Proporções das raças | `RBD`, `setRace`, `setSex` |
+| 22 | Configurações e qualidade gráfica | `QL`, `qlApply`, `loadSet`, `saveSet` |
+| 23 | Áudio | `SFX_M`, `sfx`, `musTick` |
+| 24 | Teclado e tela de configurações | `kt`, `setUI` |
+| 25 | Conquistas | `ACH`, `achCheck`, `achOn*` |
+| 26 | Combo | `CMB_RANKS`, `cmbHit`, `cmbBreak` |
+| 27 | Menu inicial | `MENU0/1/2`, `menuPick`, `showScr` |
+| 28 | Bestiário | `BST`, `bstUI` |
+| 29 | Projéteis dos inimigos | `EP`, `fireE`, `epUpd` |
+| 30 | Inimigos de fase e BOTs | `VXT`, `BOT`, `botTick` |
+| 31 | PvP | `PV`, `pvHit`, `pvDie`, `pvTick`, `WBN` |
+| 32 | Armas amaldiçoadas | `cwRise`, `vxAI` |
+| 33 | Modelos extras e itens no chão | `DR`, `dropLoot`, `drUpd` |
+| 34 | Online | `NET`, `nemit`, `npres`, `netTick`, `onEv`, `onCmd`, `netSnap` |
+| 35 | Fases e portal | `LV`, `portOpen`, `lvlUp` |
+| 36 | Controle e chefes finais | `pad`, `FBS`, `brAI` … `sepAI`, `bossAI` |
+| 37 | Recorde, pausa, números de dano | `setPause`, `dmgNum` |
+| 38 | Chefes secretos (modelos) | `SEC`, `cerbBuild` |
+| 39 | Missões | `MSD`, `msStart`, `msUpd` |
+| 40 | Baú e Mímico | `bauOpen`, `mimGrab`, `mimAI` |
+| 41 | Parry, trava suave, sinergia, cores travadas | `prwd`, `softLock`, `trSyn`, `LKCK` |
+| 42 | Montarias | `MNTD`, `mntUpd`, `mntOn`, `mntOff` |
+| 43 | Mecânica de cada fase | `PHM`, `phmBuild`, `phmUpd` |
+| 44 | Efeitos em rede e chefes secretos (IA) | `secFx`, `secOn`, `bossCard`, `secAI` |
+| 45 | Esqueletos campeões | `zSpawn`, `zAI` |
+| 46 | Outros inimigos (ninja, online) | `nDeco`, `ninAI`, `onAI` |
+| 47 | Chefes de fase e animação dos inimigos | `infAI`, `horAI`, `eAnim`, `dieAnim` |
+| 48 | IK dos braços | `armIK`, `armPose` |
+| 49 | Corrompido e Xamã | `corr`, `corrUpd`, `TOT`, `zCast`, `mkWolf` |
+| 50 | Maquinista | `MQK`, `MCS`, `mqBuild`, `mqUpd` |
+| 51 | Armadilheiro | `TRPN`, `trPlant`, `trTrig`, `trUpd`, `trCombo` |
+| 52 | Óleo, alvo dos inimigos, Xamã | `ccTick`, `csTarget`, `sham` |
+| 53 | Animação simples, rastro, partículas | `poseUpd`, `trailUpd`, `puff`, `hitFx` |
+| 54 | Câmera | `camUpd`, `occUpd` |
+| 55 | Tela cheia, sombras, contorno, desenho | `fsGo`, `shApply`, `POST`, `renderFrame` |
+| 56 | Editor de layout | `LAY`, `ledOpen` |
+| 57 | Modelos 3D | `VRMS`, `HERO`, `outfit`, `EMD`, `emAttach`, `emAnim`, `MGLB`, `SWV` |
+| 58 | Empunhadura das armas | `HGS`, `hGrip` |
+| 59 | Laço principal | `loop`, `loopBody`, `errLog` |
+| 60 | Lacaios 3D e avatares online | `minion3d`, `avHero` |
+| 61 | Animais 3D | `QDM`, `qdLoad` |
+| 62 | Jogador caído no online | `ghDie`, `posStart` |
+| 63 | Animais do cenário e aquecimento | `AMB`, `ambBuild`, `preWarm` |
+
+---
+
+## 9. Antes de publicar uma mudança
+
+1. Abra o jogo com `#dbg` no fim do endereço: a abertura é pulada e aparece `window.__dbg` no console,
+   com atalhos para testar (`spawn`, `hurt`, `E`, `p`...).
+2. Teste no celular e no PC (a tela em pé gira a imagem; confira os dois jeitos).
+3. Atualize a versão (`<div id="ver">`) e as traduções.
+4. Gere o zip do itch com `python3 itch/montar-zip.py` (ele troca `MGLB=0` por `MGLB=1` e põe os modelos em `.glb`).
+
+**Por que o código é tão compacto?** O jogo inteiro é um arquivo só e roda no celular.
+Por isso os nomes são curtos e várias instruções ficam na mesma linha. Os comentários e este guia
+existem para compensar isso sem mudar nada no funcionamento.

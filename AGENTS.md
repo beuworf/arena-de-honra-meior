@@ -6,7 +6,13 @@ Este projeto é o **Arena de Honra**, um action RPG de horda feito em um único
 ## Como o código está organizado
 
 - Tudo fica em `index.html`: CSS no `<style>`, HTML do HUD e dos menus, e um
-  único IIFE em `<script>`. Seções começam com comentários `// ---- Nome`.
+  único IIFE em `<script>`. O script principal começa com um índice e é dividido em
+  seções numeradas (caixas `// ╔═══ … // ║ §NN TÍTULO`), de §01 a §63; dentro delas há
+  subseções `// ---- Nome`. Toda função de primeiro nível tem um comentário de uma linha acima.
+  Ao criar um sistema novo, ponha-o na seção certa (ou crie uma seção nova e acrescente no índice
+  e em `GUIA-DO-CODIGO.md`) e comente as funções novas do mesmo jeito.
+- `GUIA-DO-CODIGO.md` é o guia de leitura para pessoas: mantenha a tabela de seções e as
+  receitas de lá em dia quando mudar onde as coisas ficam.
 - O código é compacto de propósito (nomes curtos: `p` jogador, `E` inimigos,
   `W` armas/builds, `wi` build atual, `cls` classe, `LV` nível, `NET` rede).
   Siga o mesmo estilo e não reformate o arquivo inteiro: diffs pequenos

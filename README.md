@@ -117,6 +117,7 @@ em **Configurações**.
   - Bombas e armadilhas (□): 💣 **pregos** (contato: dano em área + sangramento) · 🔥 **incendiária** (dano + queimadura) · 💨 **fumaça** (sem dano: inimigos se atacam e ficam lentos) · 🕸️ **rede** (prende 2 s) · 🪵 **tora** (marca o chão no inimigo à frente ou 5 m adiante e a tora cai 1 s depois: dano alto e derruba) · 🧨 **barril de pólvora** (especial: segure □ 2 s parado; explode no contato ou sozinho em 10 s, raio 5,5 m com dano muito alto; recarga própria de 20 s; quem estiver colado também leva um pouco). O dano das bombas cresce com o nível do personagem.
   - Combos: ○○○ golpe oportunista · ○△ corte e laço (puxa e atordoa) · ○○△ bomba no bolso (gruda uma bomba no inimigo) · △○ rasteira (derruba em volta) · △△ flecha explosiva · no ar: ○○ chuva de facas e △ mergulho explosivo.
   - Saíram Fosso, Óleo, Corda, Sino e Espelho (repetiam controle sem dano; o efeito do Espelho ficou na fumaça).
+- **Código organizado e comentado:** o `index.html` ganhou um mapa no topo, um índice no começo do script principal e 63 seções numeradas (§01–§63) com uma explicação em cada; cada função de primeiro nível tem um comentário de uma linha dizendo o que faz. O guia `GUIA-DO-CODIGO.md` explica os arquivos, a ordem de um quadro do jogo, as variáveis principais, o online, os saves e receitas do tipo "quero mudar o dano de um golpe". Só entraram comentários: o programa é o mesmo (conferido comparando a árvore de sintaxe antes e depois).
 - **Mecânica própria em cada fase** (não existe no Até a Morte; posições fixas, iguais para todos no online):
   1. **Vila — barris explosivos:** 4 barris; qualquer golpe ou projétil explode (raio 4,5 m: muito dano, empurra e atordoa a horda; quem estiver a 3 m leva 10% da vida). Barril com 2+ inimigos em volta vira alvo da mira automática. Voltam 35 s depois.
   2. **Caminho — runas de impulso:** 3 discos nas bordas jogam você para o centro (e o do centro joga para uma borda), invulnerável no voo, com dano e empurrão onde cair.
@@ -418,8 +419,13 @@ em **Configurações**.
 
 ## Estrutura
 
+Para entender o código, comece pelo **[GUIA-DO-CODIGO.md](GUIA-DO-CODIGO.md)**. O script
+principal do `index.html` tem um índice no começo e está dividido em 63 seções numeradas
+(procure por `§01`, `§02`…); cada função tem um comentário de uma linha explicando o que faz.
+
 ```
 index.html             o jogo inteiro (HTML + CSS + JS, three.js r128 e PeerJS via CDN)
+GUIA-DO-CODIGO.md      guia de leitura do código: arquivos, seções §01–§63, variáveis principais e receitas
 manifest.webmanifest   dados do app instalável
 icon.svg               ícone
 ohmygame.json          tipo do projeto para o OhMyGame
