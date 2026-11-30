@@ -122,7 +122,8 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | A missão de uma fase | `MSD` (§39) |
 | A mecânica exclusiva de uma fase | `phmBuild` e `phmUpd` (§43) |
 | Uma conquista nova | Acrescente uma linha em `ACH` (§25) |
-| As opções de melhoria de nível | `XUP` (§11) |
+| Itens do mercador, preços e passivas | `ITL`, `itP`, `PSV` (§11); no PvP as melhorias de nível continuam em `XUP` |
+| Conquista que libera cada cor/traje/arma | `LKA` (§41) |
 | Raças | `RACES` (§19) e `RBD` (proporções, §21) |
 | Armadilhas do Armadilheiro | `TRPN`, `trPlant`, `trTrig` (§51) |
 | Torretas e golens do Maquinista | `MQK` (§50) |
@@ -166,7 +167,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 08 | Ações do jogador | `atk`, `strike`, `dodge`, `jump`, `foe`, `hurt`, `restart` |
 | 09 | Atualização do jogador | `upd` |
 | 10 | Controles de toque | `MB`, `mbDown`, `mbUp` |
-| 11 | Classes, combos e melhorias de nível | `W`, `XL`, `XUP`, `xGain`, `crit`, `toast` |
+| 11 | Classes, combos, nível, pontos e mercador/itens | `W`, `XL`, `XUP` (PvP), `ITL`/`ITM` (itens), `PSV` (passivas), `vdOpen`/`vdUI`/`vdBuy`, `xGain`, `crit`, `toast` |
 | 12 | Efeitos visuais | `PROJ_FX`, `fxBurst`, `mkProjRig` |
 | 13 | Projéteis e mira | `PR`, `shot`, `projUpd`, `aim`, `ptarget`, `AIMFREE`, `pvAs` |
 | 14 | Balanceamento e Caçador | `SB0`, `DIFS`, `boom`, `arch` |
