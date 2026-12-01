@@ -87,7 +87,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 6 Mago · 7 Paladino · 8 Monge · 9 Necromante · 10 Corrompido · 11 Xamã · 12 Maquinista · 13 Armadilheiro.
 
 **Fases**: 1 Vila (Brunilda) · 2 Caminho (Cavaleiro Sombrio) · 3 Deserto (Faraó) · 4 Entrada do Castelo
-(Sentinelas do Portão) · 5 Castelo (Demônio) · 6 Muralha do Norte (Oto) · 7 Pico (Valrei) · 8 Cemitério (Sepúlvia).
+(Sentinelas do Portão) · 5 Castelo (Demônio) · 6 Muralha do Norte (Nicolau) · 7 Pico (Valrei) · 8 Cemitério (Sepúlvia).
 
 **Padrões de nome**:
 - `xxxUpd(dt)` / `xxxTick(dt)`: roda a cada quadro.
