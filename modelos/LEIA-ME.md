@@ -32,3 +32,6 @@ jogo volta aos bonecos de blocos.
 
 Use só modelos que você criou ou que tenham licença que permita esse uso.
 - `natureza2.json`: "Ultimate Nature Pack" (Quaternius, CC0), 52 modelos convertidos por `ferramentas/natureza2/converter.py` a partir dos OBJ/MTL: `{m:{nome:[posições Int16 ×1000 em base64 (triângulos soltos), material de cada triângulo (Uint8), paleta hex sRGB]}}`. Normais calculadas no jogo (facetado). Usado nas qualidades Média e Alta.
+- `robo.json`: "Animated Robot" (Quaternius, CC0) em GLB (base64), convertido do FBX no navegador (FBXLoader → GLTFExporter), peças de vários materiais separadas por material; animações Idle, Walk, Run, Attack, Death, HitRecieve, Yes, Wave. Usado nos golens do Maquinista.
+- `arm_base.json` e `arm_<conjunto>.json`: armaduras do "Modular Warrior" (Imphenzia), exportadas por `ferramentas/armaduras/exportar.js` (posições na pose de ligação, olhando para +Z, pesos por nome de osso; base com as juntas, o corpo padrão por osso e a textura PixPal). Encaixadas no herói em tempo de jogo (`rigFit`). Cada conjunto só é baixado quando alguém escolhe.
+- `esqueleto.json`: "Stylized Skeleton" (esqueleto CC_Base), exportado por `ferramentas/armaduras/esqueleto.js` (malha simplificada com meshoptimizer de 28 mil para ~2,7 mil vértices, 4 texturas de cor em 512 px). Encaixado nos modelos dos inimigos esqueleto (`sklFit`).
