@@ -31,3 +31,4 @@ jogo volta aos bonecos de blocos.
    texturas de 1024 ou 512 para ficar leve no celular.
 
 Use só modelos que você criou ou que tenham licença que permita esse uso.
+- `natureza2.json`: "Ultimate Nature Pack" (Quaternius, CC0), 52 modelos convertidos por `ferramentas/natureza2/converter.py` a partir dos OBJ/MTL: `{m:{nome:[posições Int16 ×1000 em base64 (triângulos soltos), material de cada triângulo (Uint8), paleta hex sRGB]}}`. Normais calculadas no jogo (facetado). Usado nas qualidades Média e Alta.
