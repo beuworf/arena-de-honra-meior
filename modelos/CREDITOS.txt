@@ -8,6 +8,7 @@ Modelos 3D e animações (CC0, domínio público, exceto onde indicado):
 - Robôs do Maquinista (no lugar dos golens): "Animated Robot" de Quaternius (CC0); cor principal trocada por função e a chave do Maquinista na mão do reparador
 - Armaduras dos jogadores (10 conjuntos: Bronze, Sombria, Dourada, Ferro e Azul real, dois desenhos de cada): "Modular Warrior" de Imphenzia (textura de paleta PixPal), enviado pelo autor do jogo como pacote gratuito; o arquivo não traz a licença
 - Esqueletos inimigos: "Stylized Skeleton" (4 cores), enviado pelo autor do jogo como pacote gratuito; o arquivo não traz o nome do autor nem a licença; malha simplificada para o jogo
+- Templo da entrada do castelo e do castelo (torres, pilares, portal, ruínas, bandeiras, vasos e tapete): "Modular Temple", enviado pelo autor do jogo como pacote gratuito; o arquivo não traz o nome do autor nem a licença
 - Demônio voador: "Demon" de Quaternius (Ultimate Monsters)
 - Torretas do Maquinista (pacote de torretas: canhões, metralhadoras, lasers e lançadores; 24 modelos, um por nível) e golens ("Giant"): Quaternius (CC0)
 - Armas: "KayKit Fantasy Weapons Bits" de Kay Lousberg (kaylousberg.com); os inimigos usam as peças que os jogadores não usam (arco A, escudos A e C, sai)
