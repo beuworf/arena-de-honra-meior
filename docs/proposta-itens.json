@@ -1,0 +1,641 @@
+{
+ "arquetipos": [
+  [
+   "Tanque",
+   "Aguenta o dano e segura os inimigos perto de si",
+   "Guardião, Paladino"
+  ],
+  [
+   "Lutador",
+   "Troca golpe de perto e se cura lutando",
+   "Berserk, Corrompido, Caçador Selvagem"
+  ],
+  [
+   "Duelista",
+   "Combos longos, esquiva e contra-ataque contra um alvo",
+   "Disciplinado, Monge"
+  ],
+  [
+   "Assassino",
+   "Entra, mata um alvo e some",
+   "Caçador Assassino"
+  ],
+  [
+   "Atirador",
+   "Dano constante de longe",
+   "Caçador Arqueiro"
+  ],
+  [
+   "Mago",
+   "Magias fortes em área com recarga",
+   "Mago"
+  ],
+  [
+   "Invocador",
+   "Luta através de lacaios e construções",
+   "Necromante, Maquinista"
+  ],
+  [
+   "Suporte",
+   "Cura e fortalece o grupo",
+   "Xamã (e Paladino como segunda opção)"
+  ],
+  [
+   "Controlador",
+   "Prende, deixa lento e controla o campo",
+   "Armadilheiro"
+  ]
+ ],
+ "iniciais": [
+  [
+   "Coração de Carvalho",
+   "+20 Vida máx.",
+   "+6 Vida máx. por nível",
+   "Tanque",
+   [
+    "Égide do Colosso",
+    "Couraça Viva",
+    "Coração do Titã"
+   ]
+  ],
+  [
+   "Lâmina Sedenta",
+   "+6% Dano físico · +0,3 Cura ao bater",
+   "+1% Dano físico por nível",
+   "Lutador / Duelista",
+   [
+    "Machado da Fome",
+    "Gume do Duelista",
+    "Presa Carmesim"
+   ]
+  ],
+  [
+   "Foco Arcano",
+   "+6% Dano mágico · +2% Chance crítica mágica",
+   "+1% Dano mágico por nível",
+   "Mago",
+   [
+    "Cajado do Cataclismo",
+    "Orbe Ressonante",
+    "Grimório Vivo"
+   ]
+  ],
+  [
+   "Mira do Caçador",
+   "+4% Chance crítica física · +5% Projéteis",
+   "+0,5% Chance crítica física por nível",
+   "Atirador / Assassino",
+   [
+    "Arco do Vendaval",
+    "Lâmina Sombria",
+    "Olho do Falcão"
+   ]
+  ],
+  [
+   "Amuleto do Elo",
+   "+6% Dano de invocações/construções",
+   "+1,5% Dano de invocações por nível",
+   "Invocador",
+   [
+    "Cetro da Legião",
+    "Forja do Mestre",
+    "Coroa dos Mortos"
+   ]
+  ],
+  [
+   "Ramo da Primavera",
+   "+8% Cura · +0,3 Regeneração",
+   "+1% Cura e +0,1 Regeneração por nível",
+   "Suporte",
+   [
+    "Cajado da Maré",
+    "Totem Ancestral",
+    "Manto da Aurora"
+   ]
+  ],
+  [
+   "Ampulheta Rachada",
+   "-5% Recarga",
+   "-0,5% Recarga por nível (até -15%)",
+   "Mago / Controlador",
+   [
+    "Relógio do Arquimago",
+    "Engrenagem Infinita",
+    "Sino do Tempo"
+   ]
+  ],
+  [
+   "Botas do Andarilho",
+   "+5% Velocidade · +2% Esquiva",
+   "+0,5% Velocidade por nível",
+   "Qualquer classe",
+   [
+    "Botas Relâmpago",
+    "Passo Fantasma",
+    "Grevas da Tempestade"
+   ]
+  ]
+ ],
+ "itens": [
+  [
+   "Égide do Colosso",
+   "Tanque",
+   "Coração de Carvalho + Escudo de Tábuas",
+   "+35 Vida máx. · +10% Res. a projéteis · +10% Res. corpo a corpo",
+   [
+    "Muralha",
+    "ao defender um golpe ganha um escudo de 8% da vida máx. e provoca os inimigos a até 6 m (a cada 4 s)"
+   ]
+  ],
+  [
+   "Couraça Viva",
+   "Tanque",
+   "Coração de Carvalho + Cota de Malha",
+   "+30 Vida máx. · +12% Res. corpo a corpo",
+   [
+    "Raízes",
+    "regenera 1% da vida máx. por segundo para cada inimigo a até 5 m (até 4)"
+   ]
+  ],
+  [
+   "Bastião de Espinhos",
+   "Tanque",
+   "Cota de Malha + Elmo de Ferro",
+   "+14% Res. corpo a corpo · +30% Res. a controle",
+   [
+    "Espinhos de Aço",
+    "quem te bate de perto recebe 40% do dano de volta e fica lento (30%) por 1,5 s"
+   ]
+  ],
+  [
+   "Martelo do Juramento",
+   "Tanque",
+   "Cristal de Vida + Lâmina Curta",
+   "+25 Vida máx. · +8% Dano físico",
+   [
+    "Peso da Vida",
+    "golpes causam dano extra igual a 2% da sua vida máxima"
+   ]
+  ],
+  [
+   "Machado da Fome",
+   "Lutador",
+   "Lâmina Sedenta + Lâmina Curta",
+   "+14% Dano físico · +0,8 Cura ao bater",
+   [
+    "Fúria Sanguínea",
+    "quanto menos vida, mais dano: até +30% abaixo de 30% de vida"
+   ]
+  ],
+  [
+   "Lâmina do Carniceiro",
+   "Lutador",
+   "Lâmina Curta + Cristal de Vida",
+   "+12% Dano físico · +20 Vida máx.",
+   [
+    "Tremor",
+    "a cada 4 golpes corpo a corpo, uma onda de choque atinge tudo a até 3 m"
+   ]
+  ],
+  [
+   "Garra Selvagem",
+   "Lutador",
+   "Lâmina Curta + Botas de Couro",
+   "+10% Dano físico · +12% Velocidade de ataque",
+   [
+    "Frenesi",
+    "cada acerto dá +4% de velocidade de ataque por 3 s (até +20%)"
+   ]
+  ],
+  [
+   "Couro do Predador",
+   "Lutador",
+   "Cristal de Vida + Tônico de Ervas",
+   "+30 Vida máx. · +1 Regeneração",
+   [
+    "Sede de Batalha",
+    "cada inimigo atingido cura 1% da vida máx. (até 3 por golpe)"
+   ]
+  ],
+  [
+   "Gume do Duelista",
+   "Duelista",
+   "Lâmina Sedenta + Adaga de Precisão",
+   "+12% Dano físico · +6% Chance crítica física",
+   [
+    "Duelo",
+    "contra o último alvo que você acertou: +15% de dano e -15% de dano recebido dele"
+   ]
+  ],
+  [
+   "Faixa do Mestre",
+   "Duelista",
+   "Pena Leve + Lâmina Curta",
+   "+10% Dano físico · +6% Esquiva",
+   [
+    "Contra-ataque",
+    "depois de esquivar ou aparar, o próximo golpe dá +80% de dano"
+   ]
+  ],
+  [
+   "Lâmina Dançante",
+   "Duelista",
+   "Botas de Couro + Adaga de Precisão",
+   "+8% Velocidade · +6% Chance crítica física · +10% Velocidade de ataque",
+   [
+    "Ritmo",
+    "todo 5º golpe do combo é crítico garantido e corta em arco"
+   ]
+  ],
+  [
+   "Punhos Inabaláveis",
+   "Duelista",
+   "Elmo de Ferro + Lâmina Curta",
+   "+8% Dano físico · +25% Res. a controle",
+   [
+    "Inabalável",
+    "durante um combo (3+ acertos) você não é interrompido e recebe -15% de dano"
+   ]
+  ],
+  [
+   "Lâmina Sombria",
+   "Assassino",
+   "Mira do Caçador + Adaga de Precisão",
+   "+10% Dano físico · +10% Chance crítica física · +30% Dano crítico físico",
+   [
+    "Emboscada",
+    "golpes pelas costas ou no primeiro acerto num inimigo dão +60% de dano"
+   ]
+  ],
+  [
+   "Passo Fantasma",
+   "Assassino",
+   "Botas do Andarilho + Pena Leve",
+   "+10% Velocidade · +8% Esquiva",
+   [
+    "Sombra",
+    "depois de um abate fica invisível por 2 s (os inimigos perdem o alvo) e o próximo golpe é crítico"
+   ]
+  ],
+  [
+   "Cutelo do Algoz",
+   "Assassino",
+   "Lâmina Curta + Adaga de Precisão",
+   "+18% Dano físico · +6% Chance crítica física · +30% Dano crítico físico",
+   [
+    "Execução",
+    "golpes e tiros matam na hora inimigos comuns com menos de 12% de vida"
+   ]
+  ],
+  [
+   "Toxina Negra",
+   "Assassino",
+   "Dardo de Seiva + Lâmina Curta",
+   "+10% Dano físico · +0,4 Cura ao atirar",
+   [
+    "Toxina",
+    "golpes envenenam: 3% da vida máx. do alvo em 3 s (acumula 3 vezes)"
+   ]
+  ],
+  [
+   "Arco do Vendaval",
+   "Atirador",
+   "Mira do Caçador + Flechas Afiadas",
+   "+12% Projéteis · +8% Chance crítica física",
+   [
+    "Rajada",
+    "a cada 4 tiros que acertam, o 4º dá +60% de dano"
+   ]
+  ],
+  [
+   "Aljava Infinita",
+   "Atirador",
+   "Flechas Afiadas + Engrenagem do Tempo",
+   "+10% Projéteis · -8% Recarga",
+   [
+    "Perfurar",
+    "tiros atravessam 1 inimigo a mais"
+   ]
+  ],
+  [
+   "Luneta do Batedor",
+   "Atirador",
+   "Flechas Afiadas + Adaga de Precisão",
+   "+10% Projéteis · +5% Chance crítica física",
+   [
+    "Longo Alcance",
+    "+1% de dano para cada metro de distância do alvo (até +25%)"
+   ]
+  ],
+  [
+   "Besta de Estilhaços",
+   "Atirador",
+   "Flechas Afiadas + Lâmina Curta",
+   "+12% Projéteis · +6% Dano físico",
+   [
+    "Estilhaços",
+    "a cada 3 tiros que acertam, o 3º explode em área (2,5 m)"
+   ]
+  ],
+  [
+   "Cajado do Cataclismo",
+   "Mago",
+   "Foco Arcano + Varinha de Aprendiz",
+   "+18% Dano mágico",
+   [
+    "Sobrecarga Arcana",
+    "a cada 6 s a próxima magia dá +100% de dano em área"
+   ]
+  ],
+  [
+   "Grimório do Eco",
+   "Mago",
+   "Varinha de Aprendiz + Engrenagem do Tempo",
+   "+12% Dano mágico · -10% Recarga",
+   [
+    "Eco",
+    "20% de chance da magia se repetir com 50% do dano"
+   ]
+  ],
+  [
+   "Relógio do Arquimago",
+   "Mago",
+   "Ampulheta Rachada + Varinha de Aprendiz",
+   "+10% Dano mágico · -12% Recarga",
+   [
+    "Eco do Tempo",
+    "cada abate reduz em 1 s todas as recargas"
+   ]
+  ],
+  [
+   "Coroa Incandescente",
+   "Mago",
+   "Varinha de Aprendiz + Cristal de Vida",
+   "+12% Dano mágico · +20 Vida máx.",
+   [
+    "Ignição",
+    "magias queimam o alvo por 2 s (dano mágico)"
+   ]
+  ],
+  [
+   "Cetro da Legião",
+   "Invocador",
+   "Amuleto do Elo + Crânio Ritual / Chave Inglesa",
+   "+20% Dano de invocações/construções",
+   [
+    "Comando",
+    "lacaios e construções a até 10 m ganham +15% de velocidade de ataque"
+   ]
+  ],
+  [
+   "Forja do Mestre",
+   "Invocador",
+   "Amuleto do Elo + Engrenagem de Torreta / Núcleo de Golem",
+   "+15% Dano de invocações/construções · +1 Torreta ou Golem no limite",
+   [
+    "Oficina",
+    "torretas a até 10 m causam +20% de dano e golens a até 10 m ganham +25% de vida"
+   ]
+  ],
+  [
+   "Grilhão de Almas",
+   "Invocador",
+   "Crânio Ritual / Chave Inglesa + Tônico de Ervas",
+   "+15% Dano de invocações/construções · +0,5 Regeneração",
+   [
+    "Colheita de Almas",
+    "abates curam 3% da sua vida e 10% da vida dos lacaios e construções"
+   ]
+  ],
+  [
+   "Engrenagem Viva",
+   "Invocador",
+   "Chave Inglesa / Crânio Ritual + Cristal de Vida",
+   "+12% Dano de invocações/construções · +20 Vida máx.",
+   [
+    "Manutenção",
+    "lacaios, torretas e golens regeneram 2% da vida por segundo"
+   ]
+  ],
+  [
+   "Cajado da Maré",
+   "Suporte",
+   "Ramo da Primavera + Kit de Curandeiro",
+   "+15% Cura · +0,5 Regeneração",
+   [
+    "Bênção",
+    "a cada 10 s cura 6% da vida sua e dos aliados perto"
+   ]
+  ],
+  [
+   "Totem Ancestral",
+   "Suporte",
+   "Ramo da Primavera + Engrenagem do Tempo",
+   "+10% Cura · -8% Recarga",
+   [
+    "Proteção",
+    "a cada 10 s, o aliado mais ferido a até 12 m ganha um escudo"
+   ]
+  ],
+  [
+   "Manto da Aurora",
+   "Suporte",
+   "Ramo da Primavera + Cristal de Vida",
+   "+25 Vida máx. · +10% Cura",
+   [
+    "Aurora",
+    "quando você cura um aliado, também recebe 50% dessa cura"
+   ]
+  ],
+  [
+   "Estandarte de Guerra",
+   "Suporte",
+   "Kit de Curandeiro + Lâmina Curta",
+   "+8% Cura · +8% Dano físico",
+   [
+    "Grito de Guerra",
+    "aliados a até 10 m causam +15% de dano"
+   ]
+  ],
+  [
+   "Engrenagem Infinita",
+   "Controlador",
+   "Ampulheta Rachada + Dinamite",
+   "+1 Carga de armadilha · -10% Recarga",
+   [
+    "Pavio Curto",
+    "a cada 15 s ganha 1 carga de armadilha (até o máximo)"
+   ]
+  ],
+  [
+   "Rede de Correntes",
+   "Controlador",
+   "Dinamite + Elmo de Ferro",
+   "+1 Carga de armadilha · +20% Res. a controle",
+   [
+    "Prisão",
+    "armadilhas e bombas prendem por +1 s e depois deixam lento (40%) por 2 s"
+   ]
+  ],
+  [
+   "Pólvora Negra",
+   "Controlador",
+   "Dinamite + Lâmina Curta",
+   "+10% Dano físico · +1 Carga de armadilha",
+   [
+    "Detonação",
+    "explosões de armadilhas e bombas ficam 30% maiores e causam +30% de dano"
+   ]
+  ],
+  [
+   "Ímã de Ferro",
+   "Controlador",
+   "Dinamite + Engrenagem do Tempo",
+   "-8% Recarga · +1 Carga de armadilha",
+   [
+    "Atração",
+    "armadilhas puxam os inimigos a até 4 m para o centro antes de disparar"
+   ]
+  ],
+  [
+   "Lâmina Glacial",
+   "Estilo: lentidão",
+   "Lâmina Curta + Elmo de Ferro",
+   "+10% Dano físico · +15% Res. a controle",
+   [
+    "Gelo Cortante",
+    "golpes e tiros deixam o inimigo lento por 2 s"
+   ]
+  ],
+  [
+   "Cetro Gélido",
+   "Estilo: lentidão",
+   "Varinha de Aprendiz + Elmo de Ferro",
+   "+12% Dano mágico · +15% Res. a controle",
+   [
+    "Toque Gélido",
+    "magias deixam os inimigos lentos por 2 s"
+   ]
+  ],
+  [
+   "Grevas da Tempestade",
+   "Estilo: lentidão",
+   "Botas do Andarilho + Elmo de Ferro",
+   "+8% Velocidade · +20% Res. a controle",
+   [
+    "Rastro Gelado",
+    "ao correr deixa um rastro de gelo que deixa lento (40%) quem passar"
+   ]
+  ],
+  [
+   "Presa Carmesim",
+   "Estilo: roubo de vida",
+   "Lâmina Sedenta + Presa Sedenta",
+   "+10% Dano físico · +1,2 Cura ao bater",
+   [
+    "Sangria",
+    "golpes fazem o inimigo sangrar por 3 s, e o sangue cura você"
+   ]
+  ],
+  [
+   "Machado Rubro",
+   "Estilo: roubo de vida",
+   "Lâmina Curta + Presa Sedenta",
+   "+14% Dano físico · +0,7 Cura ao bater",
+   [
+    "Banquete Rubro",
+    "cada abate cura 4% da vida máxima"
+   ]
+  ],
+  [
+   "Cálice Sanguíneo",
+   "Estilo: roubo de vida",
+   "Varinha de Aprendiz + Dardo de Seiva",
+   "+12% Dano mágico · +0,5 Cura ao atirar",
+   [
+    "Vampirismo Arcano",
+    "magias curam 8% do dano que causam"
+   ]
+  ],
+  [
+   "Olho do Falcão",
+   "Estilo: crítico",
+   "Mira do Caçador + Adaga de Precisão",
+   "+10% Chance crítica física · +40% Dano crítico físico",
+   [
+    "Olho Certeiro",
+    "a cada 5 s o próximo golpe ou tiro é crítico garantido"
+   ]
+  ],
+  [
+   "Orbe Ressonante",
+   "Estilo: crítico",
+   "Foco Arcano + Gema Arcana",
+   "+10% Chance crítica mágica · +40% Dano crítico mágico",
+   [
+    "Ressonância",
+    "críticos mágicos reduzem 0,5 s de todas as recargas"
+   ]
+  ],
+  [
+   "Moeda da Fortuna",
+   "Estilo: crítico",
+   "Adaga de Precisão + Gema Arcana",
+   "+6% Chance crítica física · +6% Chance crítica mágica",
+   [
+    "Sorte",
+    "cada crítico dá +3% de chance crítica por 3 s (acumula até +15%)"
+   ]
+  ],
+  [
+   "Coração do Titã",
+   "Estilo: escala",
+   "Coração de Carvalho + Cristal de Vida",
+   "+30 Vida máx.",
+   [
+    "Crescer",
+    "+1% de vida máx. a cada 10 abates (até +40%)"
+   ]
+  ],
+  [
+   "Grimório Vivo",
+   "Estilo: escala",
+   "Foco Arcano + Varinha de Aprendiz",
+   "+10% Dano mágico",
+   [
+    "Conhecimento",
+    "+0,5% de dano mágico por abate (até +30%); perde metade ao morrer"
+   ]
+  ],
+  [
+   "Coroa dos Mortos",
+   "Estilo: escala",
+   "Amuleto do Elo + Crânio Ritual / Chave Inglesa",
+   "+10% Dano de invocações/construções",
+   [
+    "Exército",
+    "+1% de dano e vida das invocações e construções a cada 5 abates (até +40%)"
+   ]
+  ],
+  [
+   "Botas Relâmpago",
+   "Estilo: mobilidade",
+   "Botas do Andarilho + Botas de Couro",
+   "+12% Velocidade · +4% Esquiva",
+   [
+    "Impulso",
+    "depois de esquivar, +30% de velocidade por 2 s"
+   ]
+  ],
+  [
+   "Sino do Tempo",
+   "Estilo: mobilidade",
+   "Ampulheta Rachada + Pena Leve",
+   "-8% Recarga · +6% Esquiva",
+   [
+    "Caçada",
+    "abates zeram a recarga da esquiva e curam 3% da vida"
+   ]
+  ]
+ ]
+}
