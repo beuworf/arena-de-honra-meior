@@ -1763,7 +1763,7 @@ const W=[
 {n:'Paladino',sp:7,tk:.8,dm:.9,par:0,dg:{d:.3,v:15,i:.4,c:.7},L:{d:.45,h:.45,r:3.4,m:1.4,b:7,a:1},H:{d:.45,h:.45,r:3.4,m:1.4,b:7,a:1},C:{LLL:{k:'S',d:.55,h:.4,r:4.4,m:2.2,b:11,a:1,pf:'lll',nm:'Tríplice Sagrado'},LLH:{k:'H',d:.55,h:.4,r:3.8,m:2.4,b:3,a:1,lf:1.6,pf:'llh',nm:'Martelo Ascendente'},LHH:{k:'G',d:.7,h:.5,r:4.4,m:3,b:12,a:1,st:1.4,brk:1,pf:'lhh',nm:'Julgamento'}}},
 {n:'Monge',sp:8.6,tk:1.1,dm:.75,par:1,dg:{d:.3,v:19,i:.45,c:.5},L:{d:.2,h:.4,r:2.3,m:.8,b:1,one:1},H:{d:.3,h:.4,r:3.2,m:.7,b:3,a:1},C:{LLL:{k:'T',d:.38,h:.35,r:3,m:1.3,b:0,one:1,lf:2,up:1,lg:.12,nm:'Punho Ascendente'},HHH:{k:'T',d:.35,h:.3,r:3,m:1.4,b:38,one:1,toss:1,lg:.15,nm:'Punhos do Dragão'},HHL:{k:'T',d:.35,h:.3,r:3.4,m:1.4,b:38,one:1,toss:1,lg:.15,nm:'Arremesso do Tigre'},LH:{k:'H',ac:'mKickR',d:.5,h:.35,r:3.4,m:1.6,b:12,a:1,nm:'Chute Circular'},LLH:{k:'T',ac:'mSpellS',d:.45,h:.25,r:5,m:1.8,b:14,st:1,lg:.1,nm:'Palma do Chi'},HLH:{k:'S',ac:'mKickSp',d:.6,h:.4,r:3.8,m:2,b:6,a:1,lf:1.4,nm:'Furacão'}}},
 {n:'Necromante',sp:7.4,tk:1.2,dm:1,par:0,dg:{d:.28,v:15,i:.4,c:.9},L:{d:.3,h:.4,r:2.4,m:1,b:3},H:{d:.3,h:.4,r:2.4,m:1,b:3},C:{}},
-{n:'Corrompido',sp:9.4,tk:.95,dm:.8,par:0,dg:{d:.28,v:17,i:.45,c:.55},L:{d:.26,h:.4,r:3.1,m:.9,b:4,a:1},H:{d:.26,h:.4,r:3.1,m:.9,b:4,a:1},C:{LLL:{k:'S',d:.45,h:.3,r:3.8,m:1.9,b:9,a:1,nm:'Ceifa Sombria'}}},
+{n:'Corrompido',sp:9.4,tk:.85,dm:1,par:0,dg:{d:.28,v:17,i:.45,c:.55},L:{d:.26,h:.4,r:3.1,m:1,b:4,a:1},H:{d:.26,h:.4,r:3.1,m:1,b:4,a:1},C:{LLL:{k:'S',d:.45,h:.3,r:3.8,m:1.9,b:9,a:1,nm:'Ceifa Sombria'}}},
 {n:'Xamã',sp:5.8,tk:1.05,dm:1,par:0,dg:{d:.28,v:16,i:.4,c:.6},L:{d:.2,h:.4,r:2.7,m:1.05,b:3},H:{d:.42,h:.5,r:3.1,m:2.3,b:10,a:1},C:{LLL:{k:'S',d:.4,h:.3,r:3.3,m:2,b:8,a:1,nm:'Golpe dos Ventos'},LLH:{k:'H',d:.5,h:.45,r:3.6,m:3.2,b:12,a:1,st:1,nm:'Martelo do Trovão'}}},
 {n:'Maquinista',sp:9,tk:1.05,dm:.8,par:0,dg:{d:.28,v:17,i:.4,c:.6},L:{d:.22,h:.4,r:2.3,m:.6,b:3},H:{d:.22,h:.4,r:2.3,m:.6,b:3},C:{}},
 {n:'Armadilheiro',sp:8.4,tk:1.05,dm:1,par:0,dg:{d:.28,v:18,i:.4,c:.55},L:{d:.2,h:.4,r:2.4,m:.75,b:3},H:{d:.28,h:.4,r:2.6,m:1.05,b:6},C:{LLL:{k:'H',d:.34,h:.4,r:2.6,m:1.5,b:7,tf:1,nm:'Golpe Oportunista'},LH:{k:'H',d:.32,h:.4,r:2.8,m:1.2,b:4,fx:'lc',nm:'Corte e Laço'},LLH:{k:'H',d:.36,h:.4,r:2.6,m:1.3,b:5,fx:'sb',nm:'Bomba no Bolso'},HL:{k:'L',d:.34,h:.4,r:3.2,m:1.2,b:6,a:1,fx:'rs',nm:'Rasteira'},HH:{k:'H',d:.4,h:.3,r:2.4,m:.8,b:4,fx:'fe',nm:'Flecha Explosiva'}},AC:{LL:{k:'L',d:.4,h:.25,r:2,m:.6,b:3,kf:5,nm:'Chuva de Facas'},H:{k:'H',d:.45,h:9,r:3.8,m:3,b:12,a:1,bm:1,nm:'Mergulho Explosivo'}}}];
@@ -3092,8 +3092,8 @@ function heroPickAnim(w,k,st){
     if(k=='L')return pick(alt?'dualCombo':(ck=='atkA'&&cT<.32?'atkB':'atkA'),0);
   }
   if(w==10){
-    if(k=='L')return pick(alt?'dualCombo':'mHook',0);
-    if(k=='S')return pick('dualCross',0);
+    if(k=='L')return pick(alt?'mDualCombo':'mSlashCombo',0);
+    if(k=='S')return pick('mSwCombo',0);
     if(k=='H')return pick('mZScratch',0);
     if(k=='G')return pick('mGround',0);
   }
@@ -7139,6 +7139,7 @@ function heroReset(v){if(!v||!v.mx)return;if(v.one)v.one.stop();v.one=null;v.ac=
 // por quadro: escolhe e mistura as animações do herói 3D local
 function heroAnim(v,dt,spd){const mDir=moveDirRel(p.mvx||0,p.mvz||0,p.f);if(p.att>0)spd=p.mvIn?Math.hypot(p.mvx,p.mvz):Math.min(spd,.3);   // golpe: as pernas seguem só o andar comandado (o avanço do golpe não vira corrida)
   const s={w:wi,att:dead?0:p.att,dur:p.dur||1,ht:p.ht,k:p.k,cl:p.cl,spd:p.mnt?0:spd,air:p.y>.2,dg:p.dg>0,dgT:p.dg,blk:p.blk,dead,hurt:p.fl>0&&!(v.pfl>0),shot:wi==3&&p.shA,ga:p.ga,gaT:p.gaT,pl:!!p.pl&&p.att>0,gy:-p.y/(pg.scale.y||1),rc:race,sx:sex,mDir,mvIn:!!p.mvIn,build:!!(p.mnt||(wi==12&&p.mqB)||(wi==13&&p.trH>.08)),chan:!!(p.rh>0||(wi==11&&p.zc)),lz:!!(wi==10&&p.lzOn)};
+  v.tw=wi==10&&p.att>0&&!p.lzOn&&(AN2.k=='L'||AN2.k=='S')?(AN2.d||1)*eio(Math.min(1,AN2.pr||0))*PI2*(AN2.k=='S'?2:1):0;
   v.pfl=p.fl;p.shA=0;p.ga=null;p.gaT=0;heroDrive(v,s,dt,pg)}
 // ---- Inimigos 3D (Quaternius: Fantasy Races e Bestiary, CC0) com as mesmas animações dos heróis
 // tipo -> [modelos sorteados, cor da pele, 1 = esqueleto pintado (2 = rei), chifres]
@@ -7398,11 +7399,15 @@ function hGrip(o,v,sd,kind,thr,up,gy){const ax=hgAxes(v,sd),S=HGS[kind];if(!ax||
   if(gy!=null){const m=gy+.03;if(HGV.y<m+.02)HGV.y=m+.02;HGW.set(0,S[1]==2?1:0,S[1]==2?0:1).applyQuaternion(o.quaternion);const dn=HGW.y<0;   // só a ponta que está para baixo é corrigida (as duas não brigam)
     if(S[1]==2)hgUp(o,HGV.y,HGA[dn?2:3],.57,m);else if(dn)hgUp(o,HGV.y,HGA[0],S[3]-S[2],m);else if(up>.5){const butt=HGV.y-HGW.y*(S[2]-S[4]);if(butt<m)HGV.y+=m-butt}else hgUp(o,HGV.y,HGA[1],S[2]-S[4],m)}
   o.position.copy(HGV).sub(HGW.set(0,0,S[2]).applyQuaternion(o.quaternion))}
+// Corrompido: gira a lâmina na mão (em volta do eixo da palma, com o pivô na empunhadura) — o giro das lâminas dos primeiros Corrompidos
+const TWV=new THREE.Vector3(),TWP=new THREE.Vector3(),TWQ=new THREE.Quaternion();
+function hTwirl(o,v,sd,ang){const ax=hgAxes(v,sd);if(!ax)return;const h=v.B[sd+'Hand'];h.getWorldQuaternion(HGT).normalize();o.parent.getWorldQuaternion(HGP).normalize().invert();
+  TWV.copy(ax.N).applyQuaternion(HGT).applyQuaternion(HGP).normalize();TWP.copy(ax.P);h.localToWorld(TWP);o.parent.worldToLocal(TWP);TWQ.setFromAxisAngle(TWV,ang);o.quaternion.premultiply(TWQ);o.position.sub(TWP).applyQuaternion(TWQ).add(TWP)}
 // escudo preso ao antebraço: a face pintada (-X do escudo) vira para fora (costas da mão), a alça (+X) fica do lado da mão; o lado de cima vai para o polegar
 function hgShield(o,v,sd){const ax=hgAxes(v,sd);if(!ax)return;const h=v.B[sd+'Hand'];if(!ax.qs){const X=ax.N.clone(),Y=ax.T.clone(),Z=new THREE.Vector3().crossVectors(X,Y);ax.qs=new THREE.Quaternion().setFromRotationMatrix(HGM.makeBasis(X,Y,Z));ax.Ps=ax.F.clone().multiplyScalar(-ax.len*.5).addScaledVector(ax.N,-ax.len*.55)}
   h.getWorldQuaternion(HGT).normalize();o.parent.getWorldQuaternion(HGP).normalize().invert();o.quaternion.copy(HGP).multiply(HGT).multiply(ax.qs).normalize();h.localToWorld(HGV.copy(ax.Ps));o.parent.worldToLocal(HGV);o.position.copy(HGV)}
 // armas de um herói 3D (jogador ou outro jogador): par = grupo do boneco, o1 = mão principal (esquerda do modelo), o2 = outra mão, osh = escudo
-function heroArms(v,w,par,o1,o2,osh,gy){par.updateMatrixWorld(true);const k=HGB[w];if(k){if(w==3){if(o2)hGrip(o2,v,'Right','bow',0,0,gy)}else{if(o1)hGrip(o1,v,'Left',k,v.thr||0,v.up||0,gy);if((w==2||w==5||w==10)&&o2)hGrip(o2,v,'Right',k,v.thr||0,0,gy)}}if(w==0&&osh)hgShield(osh,v,'Right')}
+function heroArms(v,w,par,o1,o2,osh,gy){par.updateMatrixWorld(true);const k=HGB[w];if(k){if(w==3){if(o2)hGrip(o2,v,'Right','bow',0,0,gy)}else{if(o1)hGrip(o1,v,'Left',k,v.thr||0,v.up||0,gy);if((w==2||w==5||w==10)&&o2)hGrip(o2,v,'Right',k,v.thr||0,0,gy);if(w==10&&v.tw){if(o1)hTwirl(o1,v,'Left',v.tw);if(o2)hTwirl(o2,v,'Right',v.tw)}}}if(w==0&&osh)hgShield(osh,v,'Right')}
 
 // ╔════════════════════════════════════════════════════════════════════════════════════════════════════
 // ║ §59 LAÇO PRINCIPAL: loop() → loopBody() a cada quadro
