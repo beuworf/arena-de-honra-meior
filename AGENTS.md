@@ -68,6 +68,7 @@ Este projeto é o **Arena de Honra**, um action RPG de horda feito em um único
 - Limite de dano dos chefes: `bossCap(d)` dentro de `hurt` (só `DIFS<2` e com `e.boss` vivo); classes à distância em `BCAPR`; janela de 0,3 s em `BCW`. Todo dano no jogador passa por `hurt`.
 - Cartão do chefe final: `bossCard(k)` monta `#bcard` (nomes em `BCN`, letras em `<i>` dentro de palavras `<b>`, só CSS); disparado no `fbTick` por `secFx({a:'bn',k})`, então chega ao convidado via `secOn`. Traduz o texto antes de quebrar em letras (`#bcard` é `.notr`).
 - Diagnóstico: `errLog` guarda os últimos erros em `arena_errs`; `arena_bc` marca se a aba estava jogando (para avisar quando ela fecha sozinha).
+- Balanceamento por classe: `SB` (base) × `SBS` (tabela por classe, `SBS0`) × `DIFK` (dificuldade), calculado em `sbOf()` → `SBC` [dano causado, dano recebido]. Entradas de `SBS`: `[causado, recebido, rampaRecebido?, rampaCausado?]`; as rampas usam `LV-5` (fase 5 = neutro, limitado à fase 12). `sbTick` aplica o dano causado em toda perda de vida dos inimigos (inclui torretas e venenos). Vida extra vira dano no Guardião/Paladino por `HPDG`/`HPD` (em `xApply` e no BOT).
 - Não use pausa, câmera lenta ou qualquer coisa que pare o tempo quando
   `NET.on` for verdadeiro.
 - Abrir com `#dbg` no fim da URL expõe `window.__dbg` (jogador, inimigos,
