@@ -8,7 +8,7 @@ import base64, json, os, zipfile, glob
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(raiz)
 saida = os.path.join('itch', 'arena-de-honra.zip')
-fixos = ['manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png', 'sw.js', 'modelos/CREDITOS.txt']
+fixos = ['manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png', 'sw.js', 'modelos/CREDITOS.txt', 'modelos/orc_vermelho.jpg', 'modelos/orc_azul.jpg', 'modelos/orcf_azul.jpg', 'modelos/elff_roxo.jpg', 'modelos/elfm_roxo.jpg', 'modelos/cabelo_2.jpg', 'modelos/cabelo_3.jpg', 'modelos/orc_areia.jpg', 'modelos/orcf_areia.jpg', 'modelos/orc_cinza.jpg', 'modelos/orcf_cinza.jpg', 'modelos/elff_bronze.jpg', 'modelos/elfm_bronze.jpg', 'modelos/elff_gelo.jpg', 'modelos/elfm_gelo.jpg']
 pastas = ['idiomas', 'sons', 'efeitos', 'previas']
 with zipfile.ZipFile(saida + '.tmp', 'w', zipfile.ZIP_DEFLATED) as z:
     html = open('index.html', encoding='utf-8').read()
