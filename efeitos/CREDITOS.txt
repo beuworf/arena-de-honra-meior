@@ -8,3 +8,13 @@ Efeitos visuais 2D / partículas (CC0 1.0, domínio público):
   slash_01.png, smoke_04.png, spark_05.png, star_08.png, twirl_01.png
 
 Aplicados como auras aditivas, rajadas, clarões de disparo, anéis de impacto e rastros em magias, projéteis, flechas, martelo do paladino, esferas de chi, orbes sombrios, cortes, chefes e torretas do maquinista.
+
+- cs5475 — Free Pixel Effects (github.com/cs5475/free-pixel-effects)
+  Licença: CC0 1.0 Universal (Domínio Público) — ver efeitos/pixel/LICENSE-free-pixel-effects.txt
+  Folhas de animação em efeitos/pixel/: magic-fire-48, magic-ice-48, magic-arcane-48, magic-poison-48,
+  explosion-fire-48-a, explosion-frost-48, explosion-toxic-48, hit-spark-arcane-32, hit-spark-frost-32
+  Usadas nas magias do Mago (fogo, gelo, sombra, onda) e nas invocações do Necromante.
+
+- Alexander Nikopoulos — VFEZ (github.com/alexnikop/vfez-godot), efeito "alpha dissolve", licença MIT
+  O shader de dissolver foi reescrito em GLSL para three.js (dsMat no index.html): os lacaios do
+  Necromante surgem e somem com borda verde brilhante. Texto da licença: efeitos/LICENSE-vfez.txt
