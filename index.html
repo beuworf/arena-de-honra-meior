@@ -2504,7 +2504,7 @@ const SB0=[[1.68,0.33,0],[1.98,0.69,0],[2.98,0.5,0],[1.72,0.84,0.11],[2.26,0.61,
 var SB=window.ARENA_SB||SB0;
 // ajuste extra por build [dano causado, dano recebido]; recalibrado em 01/12 com os itens do mercador: bot jogando bem, com a raça que mais combina e comprando os
 // itens recomendados, vence ~60% das vezes até o fim da fase 3 (30 partidas por classe, várias rodadas); vale também no cooperativo
-const SBS0=[[0.357,7.576,0.5],[0.671,1.454,0,0,0.26],[0.646,1.676],[1.321,0.77,0,0,0.04],[0.468,1.38,0,0,0.28],[2.09,1.494,0,0,0.28],[1.799,0.973,0,0,0.32],[0.432,3.571,0.5,0,0.25],[0.383,1.785],[0.455,1.97],[0.65,2.889,0,0,0.13],[0.545,2.333,0.12,0,0.1],[0.152,3.636,0.3,0.1],[1.148,2.216,0,0,0.02]],SBS=window.ARENA_SBS||SBS0,SBC=[1,1,0];
+const SBS0=[[0.357,7.576,0.5],[0.671,1.454,0,0,0.26,0.05],[0.646,1.676],[1.321,0.77,0,0,0.04],[0.468,1.38,0,0,0.28,0.25],[2.09,1.494,0,0,0.28,0.08],[1.799,0.973,0,0,0.32,0.2],[0.432,3.571,0.5,0,0.25,0.07],[0.383,1.785],[0.455,1.97],[0.65,2.889,0,0,0.13,0.28],[0.545,2.333,0.12,0,0.1],[0.152,3.636,0.3,0.1],[1.148,2.216,0,0,0.02]],SBS=window.ARENA_SBS||SBS0,SBC=[1,1,0];
 // dificuldade do solo: Fácil (mais dano, menos dano recebido, sem conquistas), Normal (o balanceamento) e Difícil (prêmio ao chegar na fase 6)
 var DIFS=(()=>{try{const v=localStorage.getItem('arena_dif');return v==='0'||v==='2'?+v:1}catch(e){return 1}})();const DIFK=[[1.35,.6],[1,1],[.85,1.35]],DIFN=['Fácil','Normal','Difícil'];
 // dificuldade em uso (no online é sempre Normal)
@@ -2513,7 +2513,8 @@ function difS(){return NET.on?1:DIFS}function achOff(){return difS()==0}
 // x[2] (opcional) = rampa do dano recebido por fase: classes que escalam muito com itens (tanques, sustento) levam menos dano no começo e mais no fim
 // x[3] (opcional) = rampa do dano causado: mais forte no começo, mais fraco no fim (ex.: torretas do Maquinista)
 // x[4] (opcional) = reforço do dano no fim da run: +x[4] por fase a partir da 6ª (fase 6 = +x, fase 9 = +4x; não mexe no começo)
-function sbOf(){const b=SB[wi]||[1,1,0];const x=SBS[wi]||[1,1],q=DIFK[difS()],lv=Math.min(LV,12)-5,rp=x[2]?Math.max(.35,1+x[2]*lv):1,ro=x[3]?Math.max(.35,1-x[3]*lv):1,lt=x[4]?1+x[4]*Math.max(0,lv):1;SBC[0]=b[0]*x[0]*q[0]*ro*lt;SBC[1]=b[1]*x[1]*q[1]*rp;SBC[2]=b[2];return SBC}
+// x[5] (opcional) = menos dano recebido no fim da run: dano ÷ (1+x[5] por fase a partir da 6ª) (fase 9 com 0,08 = ÷1,32)
+function sbOf(){const b=SB[wi]||[1,1,0];const x=SBS[wi]||[1,1],q=DIFK[difS()],lv=Math.min(LV,12)-5,rp=x[2]?Math.max(.35,1+x[2]*lv):1,ro=x[3]?Math.max(.35,1-x[3]*lv):1,lt=x[4]?1+x[4]*Math.max(0,lv):1,lr=x[5]?1/(1+x[5]*Math.max(0,lv)):1;SBC[0]=b[0]*x[0]*q[0]*ro*lt;SBC[1]=b[1]*x[1]*q[1]*rp*lr;SBC[2]=b[2];return SBC}
 // por quadro: aplica o balanceamento ao dano que os inimigos levaram neste quadro
 // ===== Resistências dos inimigos: [dano físico levado, dano mágico levado, resistência a controle] (1 = normal; controle > 1 = dura menos)
 // cada classe tem uma parte física/mágica do dano (PHS); o multiplicador final mistura as duas
