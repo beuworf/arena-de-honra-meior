@@ -1416,13 +1416,16 @@ function emGripKind(geo){if(!window.EGK){const m=new Map(),put=(k,l)=>l.forEach(
   return EGK.get(geo)||null}
 // posiciona a arma na mão do modelo 3D do inimigo
 function emGrip(c,ax,kd,s){
-  if(kd=='shield'){if(!ax.qsE){const X=ax.N.clone(),Y=ax.T.clone(),Z=new THREE.Vector3().crossVectors(X,Y);ax.qsE=new THREE.Quaternion().setFromRotationMatrix(HGM.makeBasis(X,Y,Z)).multiply(EGFY);ax.Ps=ax.F.clone().multiplyScalar(-ax.len*.5).addScaledVector(ax.N,-ax.len*.55)}
-    c.quaternion.copy(ax.qsE);c.position.copy(ax.Ps).multiplyScalar(s);return}
+  if(kd=='shield'){if(!ax.qs){const X=ax.N.clone(),Y=ax.T.clone(),Z=new THREE.Vector3().crossVectors(X,Y);ax.qs=new THREE.Quaternion().setFromRotationMatrix(HGM.makeBasis(X,Y,Z));ax.Ps=ax.F.clone().multiplyScalar(-ax.len*.5).addScaledVector(ax.N,-ax.len*.55)}
+    c.quaternion.copy(ax.qs);if(shFlip(c))c.quaternion.multiply(EGFY);c.position.copy(ax.Ps).multiplyScalar(s);return}
   if(kd=='palm'){if(!ax.qp){const Z=ax.N.clone(),X=ax.F.clone(),Y=new THREE.Vector3().crossVectors(Z,X);ax.qp=new THREE.Quaternion().setFromRotationMatrix(HGM.makeBasis(X,Y,Z))}
     c.quaternion.copy(ax.qp);c.position.copy(ax.P).multiplyScalar(s).addScaledVector(ax.N,.07);return}
   const S=HGS[kd],q=hgQuat(ax,kd,0),g=c.geometry,gz=EGZ.has(g)?EGZ.get(g):c.userData.kq||g===WG.eWand?0:(g===WG.staff||g===WG.staffN||g===WG.staffX)?S[2]+.7:S[2];c.quaternion.copy(q);c.position.copy(ax.P).multiplyScalar(s).sub(new THREE.Vector3(0,0,gz*c.scale.z).applyQuaternion(q));
   if(g===WG.sBlade)c.quaternion.multiply(EGFQ)}   // lâmina curva do esqueleto: o fio (lado de fora da curva) fica do lado dos nós dos dedos
-const EGFQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),Math.PI),EGFY=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI);   // EGFY: escudo dos NPCs com a face para fora
+const EGFQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),Math.PI),EGFY=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI);   // EGFY: vira o escudo do KayKit (face pintada do lado oposto dos escudos antigos)
+// escudos do KayKit (aço, brasão, espinhos, ossos...) têm a face pintada no +X; os antigos (Escudo, redondo, madeira) no -X
+const SHKN=['kShRound','kShSquare','kShBadge','kShSpikes','sShLA','sShLB','sShSA','sShSB'];
+function shFlip(o){let g=o&&o.geometry;if(!g&&o)o.traverse(c=>{if(!g&&c.isMesh)g=c.geometry});if(!g)return false;for(const n of SHKN){if(WG[n]===g)return true;const c=typeof LKG=='object'&&LKG&&LKG[n];if(c&&c.g===g)return true}return false}
 // equipamentos do KayKit nos NPCs: cada boneco sorteia os seus quando é criado (kq = mantém as cores, sem o tom de ferrugem dos inimigos)
 const eqPick=a=>a[Math.floor(Math.random()*a.length)];
 // prende uma arma na mão de um inimigo
@@ -7009,7 +7012,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão como .glb puro, sem base64/JSON (menos memória e CPU no celular)
-var MGLB=0;const SWV='0712e';
+var MGLB=0;const SWV='0712f';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';if(MGLB){try{const g=await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g.ok)return g}catch(e){}}const r=await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 const lsc=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
 // carrega bibliotecas de modelo 3D
@@ -7658,9 +7661,9 @@ function hGrip(o,v,sd,kind,thr,up,gy){const ax=hgAxes(v,sd),S=HGS[kind];if(!ax||
 const TWV=new THREE.Vector3(),TWP=new THREE.Vector3(),TWQ=new THREE.Quaternion();
 function hTwirl(o,v,sd,ang){const ax=hgAxes(v,sd);if(!ax)return;const h=v.B[sd+'Hand'];h.getWorldQuaternion(HGT).normalize();o.parent.getWorldQuaternion(HGP).normalize().invert();
   TWV.copy(ax.N).applyQuaternion(HGT).applyQuaternion(HGP).normalize();TWP.copy(ax.P);h.localToWorld(TWP);o.parent.worldToLocal(TWP);TWQ.setFromAxisAngle(TWV,ang);o.quaternion.premultiply(TWQ);o.position.sub(TWP).applyQuaternion(TWQ).add(TWP)}
-// escudo preso ao antebraço: a face pintada (-X do escudo) vira para fora (costas da mão), a alça (+X) fica do lado da mão; o lado de cima vai para o polegar
+// escudo preso ao antebraço: a face pintada (-X do escudo; +X nos do KayKit, ver shFlip) vira para fora (costas da mão), a alça (+X) fica do lado da mão; o lado de cima vai para o polegar
 function hgShield(o,v,sd){const ax=hgAxes(v,sd);if(!ax)return;const h=v.B[sd+'Hand'];if(!ax.qs){const X=ax.N.clone(),Y=ax.T.clone(),Z=new THREE.Vector3().crossVectors(X,Y);ax.qs=new THREE.Quaternion().setFromRotationMatrix(HGM.makeBasis(X,Y,Z));ax.Ps=ax.F.clone().multiplyScalar(-ax.len*.5).addScaledVector(ax.N,-ax.len*.55)}
-  h.getWorldQuaternion(HGT).normalize();o.parent.getWorldQuaternion(HGP).normalize().invert();o.quaternion.copy(HGP).multiply(HGT).multiply(ax.qs).normalize();h.localToWorld(HGV.copy(ax.Ps));o.parent.worldToLocal(HGV);o.position.copy(HGV)}
+  h.getWorldQuaternion(HGT).normalize();o.parent.getWorldQuaternion(HGP).normalize().invert();o.quaternion.copy(HGP).multiply(HGT).multiply(ax.qs);if(shFlip(o))o.quaternion.multiply(EGFY);o.quaternion.normalize();h.localToWorld(HGV.copy(ax.Ps));o.parent.worldToLocal(HGV);o.position.copy(HGV)}
 // armas de um herói 3D (jogador ou outro jogador): par = grupo do boneco, o1 = mão principal (esquerda do modelo), o2 = outra mão, osh = escudo
 function heroArms(v,w,par,o1,o2,osh,gy){par.updateMatrixWorld(true);const k=HGB[w];if(k){if(w==3){if(o2)hGrip(o2,v,'Right','bow',0,0,gy)}else{if(o1)hGrip(o1,v,'Left',k,v.thr||0,v.up||0,gy);if((w==2||w==5||w==10)&&o2)hGrip(o2,v,'Right',k,v.thr||0,0,gy);if(w==10&&v.tw){if(o1)hTwirl(o1,v,'Left',v.tw);if(o2)hTwirl(o2,v,'Right',v.tw)}}}if(w==0&&osh)hgShield(osh,v,'Right')}
 
