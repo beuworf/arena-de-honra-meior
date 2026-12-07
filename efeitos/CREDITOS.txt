@@ -13,7 +13,9 @@ Aplicados como auras aditivas, rajadas, clarões de disparo, anéis de impacto e
   Licença: CC0 1.0 Universal (Domínio Público) — ver efeitos/pixel/LICENSE-free-pixel-effects.txt
   Folhas de animação em efeitos/pixel/: magic-fire-48, magic-ice-48, magic-arcane-48, magic-poison-48,
   explosion-fire-48-a, explosion-frost-48, explosion-toxic-48, hit-spark-arcane-32, hit-spark-frost-32
-  Usadas nas magias do Mago (fogo, gelo, sombra, onda) e nas invocações do Necromante.
+  Usadas em todas as explosões, faíscas de acerto, críticos e magias do jogo. Versões roxa, verde, azul e
+  vermelha são geradas pelo jogo girando o matiz das folhas originais (nenhum arquivo extra).
+  Folhas incluídas: todas as .png de efeitos/pixel/.
 
 - Alexander Nikopoulos — VFEZ (github.com/alexnikop/vfez-godot), efeito "alpha dissolve", licença MIT
   O shader de dissolver foi reescrito em GLSL para three.js (dsMat no index.html): os lacaios do
