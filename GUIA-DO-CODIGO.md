@@ -146,7 +146,6 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | `arena_dif` | Dificuldade do solo |
 | `arena_botn`, `arena_botiq` | Quantidade e inteligência dos BOTs |
 | `arena_nm` | Nome no online |
-| `arena_dm` | O que fazer quando cair no online (espírito ou possessão) |
 | `arena_rj` | Sala para reconectar se a conexão cair |
 | `arena_premio_dif` | Prêmio do Difícil (destrava a raça Urso-trovão) |
 | `arena_errs`, `arena_bc` | Registro de erros (para investigar problemas) |

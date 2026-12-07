@@ -582,6 +582,24 @@
    "abates curam 3% da sua vida e 10% da vida dos lacaios"
   ],
   [
+   "erg",
+   "Engrenagem Dourada",
+   19,
+   {
+    "ct": 1,
+    "mn": 0.12,
+    "dp": 0.05
+   },
+   [
+    "ptr",
+    "chv"
+   ],
+   "Invocador",
+   "rea",
+   "Reaproveitar",
+   "25% de chance do upgrade de torreta sair de graça (as peças não são gastas)"
+  ],
+  [
    "eva",
    "Engrenagem Viva",
    36,

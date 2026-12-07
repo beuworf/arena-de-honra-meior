@@ -1,4 +1,4 @@
-# Sistema de itens (arquétipos): fonte única dos itens iniciais e dos 50 itens grandes.
+# Sistema de itens (arquétipos): fonte única dos itens iniciais e dos 51 itens grandes.
 # Gera o bloco de dados do index.html (entre os marcadores ITENS-INICIO/ITENS-FIM) e docs/itens.json (usado pelo PDF).
 # [id, nome, ícone, atributos, receita (componentes; 'a|b' = qualquer um dos dois), peso de preço, código da habilidade, crescimento por nível, limite do crescimento]
 import json,sys
@@ -41,6 +41,7 @@ BIG=[
  ['cle','Cetro da Legião',34,{'mn':.2,'dq':.05},['iae','cra|chv'],'Invocador','cmn','Comando','lacaios e construções a até 10 m atacam 15% mais rápido'],
  ['fms','Forja do Mestre',35,{'mn':.15,'ct':1,'cg':1,'dp':.05},['iae','ptr|nuc'],'Invocador','ofi','Oficina','torretas a até 10 m causam +20% de dano e golens a até 10 m ganham +25% de vida'],
  ['gal','Grilhão de Almas',75,{'mn':.15,'rg':.5,'dq':.05},['cra|chv','erv'],'Invocador','gri','Colheita de Almas','abates curam 3% da sua vida e 10% da vida dos lacaios'],
+ ['erg','Engrenagem Dourada',19,{'ct':1,'mn':.12,'dp':.05},['ptr','chv'],'Invocador','rea','Reaproveitar','25% de chance do upgrade de torreta sair de graça (as peças não são gastas)'],
  ['eva','Engrenagem Viva',36,{'mn':.12,'hp':20,'dp':.05},['chv|cra','cri'],'Invocador','man','Manutenção','lacaios, torretas e golens regeneram 2% da vida por segundo'],
  ['cma','Cajado da Maré',43,{'hl':.11,'rg':.4,'dq':.1},['irp','tal'],'Suporte','rel','Bênção','a cada 10 s cura 6% da vida sua e dos aliados perto'],
  ['tan','Totem Ancestral',42,{'hl':.07,'cd':.08,'dq':.08},['irp','eng'],'Suporte','amg','Proteção','a cada 10 s, o aliado mais ferido a até 12 m ganha um escudo'],
@@ -64,7 +65,7 @@ BIG=[
  ['cmo','Coroa dos Mortos',44,{'mn':.1,'dq':.05},['iae','cra|chv'],'Estilo: escala','exe','Exército','+1% de dano das invocações e construções a cada 3 abates (até +40%)'],
  ['bre','Botas Relâmpago',28,{'sp':.12,'ev':.04,'pc':.03},['iba','bot'],'Estilo: mobilidade','and','Impulso','depois de esquivar, +30% de velocidade por 2 s'],
  ['sti','Sino do Tempo',78,{'cd':.08,'ev':.06,'pc':.03},['iar','pen'],'Estilo: mobilidade','prd','Caçada','abates zeram a recarga da esquiva e curam 3% da vida']]
-assert len(BIG)==50 and len({b[0] for b in BIG})==50 and len({b[2] for b in BIG})==50
+assert len(BIG)==51 and len({b[0] for b in BIG})==51 and len({b[2] for b in BIG})==51
 ids={x[0] for x in BAS}|{x[0] for x in INI}
 for b in BIG:
     for q in b[4]:

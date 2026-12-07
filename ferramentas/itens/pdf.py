@@ -32,7 +32,7 @@ for r in d['iniciais']:
     usa=[b[1] for b in d['grandes'] if any(r[0] in q.split('|') for q in b[4])]
     F.append(row(r[2],[Paragraph(r[1],N),Spacer(1,2),Paragraph('<b>Status:</b> '+' · '.join(tx(k,v) for k,v in r[3].items()),At),Spacer(1,2),
         Paragraph('<b>Cresce por nível:</b> '+' · '.join(tx(k,v) for k,v in r[4].items())+(' (até '+' · '.join(tx(k,v) for k,v in r[5].items())+')' if r[5] else ''),Hab),Spacer(1,2),Paragraph('Vira: '+', '.join(usa),Mi)]))
-F+=[PageBreak(),Paragraph('Os 50 itens grandes',H2),Paragraph('Cada um é montado com 2 componentes (básicos ou o item inicial) mais pontos. Agrupados por arquétipo e estilo.',Sub)]
+F+=[PageBreak(),Paragraph('Os 51 itens grandes',H2),Paragraph('Cada um é montado com 2 componentes (básicos ou o item inicial) mais pontos. Agrupados por arquétipo e estilo.',Sub)]
 g0=None
 for i,b in enumerate(d['grandes'],1):
     if b[5]!=g0:g0=b[5];F.append(Paragraph(g0,st(f='Helvetica-Bold',fontSize=11,leading=14,textColor=CIN,spaceBefore=6,spaceAfter=4)))
