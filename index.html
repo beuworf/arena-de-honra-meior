@@ -1731,7 +1731,7 @@ function upd(dt){vxPlayer(dt);{const dh=p.hp-p.lhp;if(dh>.001&&RC.heal>1)p.hp=Ma
     if(CL.length&&!asP){let bd=Math.hypot(e.x-tg.x,e.z-tg.z);for(const c of CL)if(c.hp>0){const dd=Math.hypot(e.x-c.x,e.z-c.z);if(dd<bd){bd=dd;tg=c}}}
     if(wi==9&&!asP){let bd=Math.hypot(e.x-tg.x,e.z-tg.z);for(const m of MN)if(m.alive){const dd=Math.hypot(e.x-m.x,e.z-m.z)*(m.k=='s'?.5:1);if(dd<bd){bd=dd;tg=m}}if(!al.dead){const dd=Math.hypot(e.x-al.x,e.z-al.z);if(dd<bd){bd=dd;tg=NET.on&&NET.ally?NET.ally:al}}}
     if(MD.t>0&&MD.e&&MD.e.hp>0){if(e===MD.e){let b=99;for(const o of E)if(o!==e){const dd=Math.hypot(o.x-e.x,o.z-e.z);if(dd<b){b=dd;tg=o}}}else if(Math.hypot(e.x-MD.e.x,e.z-MD.e.z)<9)tg=MD.e}
-    if(BOT.l.length&&tg===p){let bd=dead?1e9:Math.hypot(e.x-p.x,e.z-p.z);for(const b of BOT.l)if(b.alive){const dd=Math.hypot(e.x-b.x,e.z-b.z)*1.05;if(dd<bd){bd=dd;tg=b}}}
+    if(BOT.l.length&&tg===p){let bd=dead?1e9:Math.hypot(e.x-p.x,e.z-p.z);for(const b of BOT.l)if(b.alive){const dd=Math.hypot(e.x-b.x,e.z-b.z)*1.05;if(dd<bd){bd=dd;tg=b}}for(const o of BKT)if(!o.nt&&o.hp>0){const dd=Math.hypot(e.x-o.x,e.z-o.z)*(o.tz||1);if(dd<bd){bd=dd;tg=o}}}
     if(NET.h&&(tg===p||NET.gh)){const wf_=asn?asw:mlw;let bd=NET.gh?1e9:Math.hypot(e.x-p.x,e.z-p.z)*wf_(wi,p.wf),bt=NET.gh?null:p;for(const r of NET.rp)if(r.alive&&!r.sh){const dd=Math.hypot(e.x-r.x,e.z-r.z)*wf_(r.w,r.wf);if(dd<bd){bd=dd;bt=r}}if(bt)tg=bt}
     if(NET.h&&!(asn&&isRng(tg===p?wi:tg.w,tg===p?p.wf:tg.wf))&&(tg===p||tg.remote)){let bd=tg===p&&NET.gh?1e9:Math.hypot(e.x-tg.x,e.z-tg.z);for(const r of NET.rp)for(const k in r.mns||{}){const o=r.mns[k];if(o.cl&&o.hp>0){const dd=Math.hypot(e.x-o.x,e.z-o.z);if(dd<bd){bd=dd;tg=o}}}}
     if(MS.npc&&MS.npc.alive&&MS.npc.av&&!MS.st&&!e.boss&&!(e.cf>0)){const n=MS.npc,dn=Math.hypot(e.x-n.x,e.z-n.z);if(dn<16&&dn<Math.hypot(e.x-tg.x,e.z-tg.z)*1.25)tg=n}
@@ -4090,7 +4090,7 @@ function nPl(){return NET.on?NET.n:1+BOT.l.length*.7}
 // salva quantidade e inteligência dos BOTs
 function botSave(){try{localStorage.setItem('arena_botn',BOT.n);localStorage.setItem('arena_botiq',BOT.iq)}catch(e){}}
 // remove os BOTs
-function botClear(){for(const b of BOT.l){if(b.av)S.remove(b.av);if(b.tag)b.tag.remove()}BOT.l.length=0;const el=$('botp');if(el)el.style.display='none'}
+function botClear(){bkClear();for(const b of BOT.l){if(b.av)S.remove(b.av);if(b.tag)b.tag.remove()}BOT.l.length=0;const el=$('botp');if(el)el.style.display='none'}
 // escolha de classe e raça de cada BOT (−1 = aleatória), salva no aparelho
 BOT.cfg=(()=>{try{const v=JSON.parse(localStorage.getItem('arena_botcfg')||'[]');if(Array.isArray(v))return [0,1,2].map(i=>({w:v[i]&&v[i].w>=0&&v[i].w<14?v[i].w|0:-1,rc:v[i]&&v[i].rc>=0&&v[i].rc<RACES.length?v[i].rc|0:-1}))}catch(e){}return [0,1,2].map(()=>({w:-1,rc:-1}))})();
 function botCfgSave(){try{localStorage.setItem('arena_botcfg',JSON.stringify(BOT.cfg))}catch(e){}}
@@ -4125,7 +4125,7 @@ function botStats(b){const S={};for(const sl of b.inv){const it=ITM[sl.id];if(!i
 // XP e pontos do BOT (só vivo); sobe de nível sozinho
 function botXp(b,a,pm){if(!b.alive||!(a>0))return;b.xp+=a;b.pt+=a*(pm==null?1:pm)*(1+(b.S.gp||0));let up=0;while(b.xp>=10+b.lv*8){b.xp-=10+b.lv*8;b.lv++;up=1}if(up){botStats(b);b.hp=Math.min(b.mx,b.hp+b.mx*.15);puff(b.x,1.6,b.z,10,0xffd35a,3,3,.5,.14)}}
 // abate: quem deu o golpe final ganha 100% (os outros vivos ganham 40%, como no cooperativo)
-function botKill(ee,a,pm,kb){for(const b of BOT.l)if(b.alive)botXp(b,a*(b===kb?1:.4),pm);if(kb){kb.kills++;if(kb.S.kh)kb.hp=Math.min(kb.mx,kb.hp+kb.S.kh*.5)}}
+function botKill(ee,a,pm,kb){const pcN=ee.boss?12:(ee.k=='b'||(ee.k&&ee.k[0]=='X')||ee.elm)?2:1;for(const b of BOT.l)if(b.alive){botXp(b,a*(b===kb?1:.4),pm);if(b.w==12)b.pc=(b.pc??12)+(b===kb?pcN:.35*pcN)}if(kb){kb.kills++;if(kb.S.kh)kb.hp=Math.min(kb.mx,kb.hp+kb.S.kh*.5)}}
 // dano causado pelo BOT: marca o golpe final, cura ao bater/atirar e postura dos chefes
 function botDealt(b,e,dm,pj){if(!(dm>0))return;if(e.hp<=0){e.bk=b;e.bkT=t}const h=pj?b.S.ls:b.S.lh;if(h&&t-b.lsT>.3){b.lsT=t;b.hp=Math.min(b.mx,b.hp+h)}if(e.k&&e.k[0]=='F'&&typeof bpAdd=='function')bpAdd(e,pj?.02:.035)}
 // custo de um item para o BOT (avançado: usa os componentes que ele já tem)
@@ -4143,7 +4143,7 @@ function botShop(b){let n=0;for(let k=0;k<8;k++){const id=botWant(b);if(!id){if(
       let j=-1,bs=1e9;b.inv.forEach((sl,i)=>{const it=ITM[sl.id];if(!it||it.r||keep.has(sl.id)||sl.id===STR[b.w])return;const v=itScore(sl.id,b.w);if(v<bs){bs=v;j=i}});if(j>=0){b.pt+=Math.floor(b.inv[j].sp*.7);b.inv.splice(j,1);botStats(b);continue}}break}
     if(!botBuy(b,id))break;n++}b.shopLV=LV;return n}
 // troca de fase: quem caiu volta (como no cooperativo), quem ficou de pé recupera um pouco; todos passam no mercador e chegam pelo portal
-function botStage(){let rv=0;BOT.l.forEach((b,i)=>{if(b.shopLV!==LV-1&&b.shopLV!==LV)botShop(b);if(!b.alive){b.alive=true;b.hp=b.mx;rv++}else b.hp=Math.min(b.mx,b.hp+40);b.x=p.x+(i-1)*2.2;b.z=p.z+2.5;b.wp=null;b.atT=0});if(rv)toast('🤖 Os BOTs caídos voltaram na nova fase');botUI()}
+function botStage(){let rv=0;BOT.l.forEach((b,i)=>{if(b.shopLV!==LV-1&&b.shopLV!==LV)botShop(b);if(!b.alive){b.alive=true;b.hp=b.mx;rv++}else b.hp=Math.min(b.mx,b.hp+40);b.x=p.x+(i-1)*2.2;b.z=p.z+2.5;b.wp=null;b.atT=0;b.bld=null;for(const o of BKT)if(o.b===b&&o.k.length==1){o.x=b.x+rnd(-1.5,1.5);o.z=b.z+rnd(-1.5,1.5)}});if(rv)toast('🤖 Os BOTs caídos voltaram na nova fase');botUI()}
 // BOT leva dano (esquiva e resistências dos itens dele)
 function botHurt(b,d){if(!b.alive||!(d>0))return;const S=b.S;if(S.ev&&Math.random()<Math.min(.5,S.ev))return;d*=1-Math.min(.6,((S.rp||0)+(S.rm||0))/2);d=Math.min(d,b.mx*.25);if(b.shd>0){const ab=Math.min(b.shd,d);b.shd-=ab;d-=ab;if(d<=0)return}b.hp-=d;b.fl=.15;
   if(b.hp<=0){b.hp=0;b.alive=false;b.atT=0;puff(b.x,1,b.z,12,0x888888,3,2,.6,.18);toast(b.nm+' 💀 caiu e só volta na próxima fase');botUI()}}
@@ -4156,10 +4156,11 @@ function botZone(f){if(f.nd)return;for(const b of BOT.l)if(b.alive&&botInZone(f,
 // Não teleporta nem renasce perto do jogador: caído fica caído até a próxima fase.
 function botTick(dt){if(!BOT.l.length)return;if(NET.on||cls<0){botClear();return}botTagUpd();const Q=BIQ[BOT.iq]||BIQ[1];
   for(const b of BOT.l){b.fl=(b.fl||0)-dt;
-    if(!b.alive){avUpd(b,dt);continue}
+    if(!b.alive){b.bld=null;avUpd(b,dt);continue}
     const S=b.S;if(S.rg)b.hp=Math.min(b.mx,b.hp+S.rg*dt);
     // alvo: o inimigo mais perto do próprio BOT; Esperta/Mestre preferem estandarte, curandeiro, invocador e chefe
     let q=null,bd=1e9;for(const e of E){if(!(e.hp>0)||e.dorm)continue;let d=Math.hypot(e.x-b.x,e.z-b.z);if(d>40)continue;if(BOT.iq>=2&&(e.k=='pb'||e.k=='h'||e.k=='v'))d*=.45;if(BOT.iq>=3&&e.boss)d*=.6;if(d<bd){bd=d;q=e}}
+    if(bkKit(b,dt,q,bd)){b.vx=b.x;b.vz=b.z;b.vf=b.f;avUpd(b,dt);continue}
     const rng=BRNG.includes(b.w),s=W[b.w].sp*.78*(b.slw>0?.5:1)*(b.auS>t?1.15:1)*(1+Math.min(.5,S.sp||0));let mx_=0,mz_=0;
     // desviar de áreas marcadas
     let esc=false;if(Math.random()<Q.dodge)for(const f of BX){if(f.go||!(f.warn>0)||f.t>=f.warn||!botInZone(f,b.x,b.z))continue;let ax=b.x-f.x,az=b.z-f.z;if(f.k=='zu'){ax=f.x-b.x;az=f.z-b.z}if(Math.hypot(ax,az)<.25){ax=1;az=.3}const l=Math.hypot(ax,az)||1;mx_=ax/l;mz_=az/l;if(f.k=='zl'){mx_=Math.cos(f.f);mz_=-Math.sin(f.f);if((b.x-f.x)*mx_+(b.z-f.z)*mz_<0){mx_=-mx_;mz_=-mz_}}esc=true;break}
@@ -4178,7 +4179,7 @@ function botTick(dt){if(!BOT.l.length)return;if(NET.on||cls<0){botClear();return
     b.x+=mx_*s*dt;b.z+=mz_*s*dt;{const o={x:b.x,z:b.z,k:'_',sz:1,rr:.5};bound(o);b.x=o.x;b.z=o.z}
     // ataques: dano pelo nível e pelos itens do próprio BOT
     b.cd-=dt;b.ab-=dt;const ph=PHS[b.w]==null?1:PHS[b.w],dS=ph*(S.dp||0)+(1-ph)*(S.dq||0)+(b.w==0||b.w==7?Math.max(0,S.hp||0)*(b.w==0?HPDG:HPD):0),cS=ph*(S.pc||0)*(.5+(S.pd||0))+(1-ph)*(S.qc||0)*(.5+(S.qd||0)),
-      lvm=(1+.12*(b.lv-1))*Q.dm*W[b.w].dm*(DIFS==0?1.2:DIFS==2?.85:1)*(b.auD>t?1.15:1)*(1+dS)*(1+cS),bm=e=>e&&e.boss?1+(S.bd||0):1,cdm=1/(1+Math.min(1,S.as||0));
+      lvm=(1+.12*(b.lv-1))*Q.dm*W[b.w].dm*(DIFS==0?1.2:DIFS==2?.85:1)*(b.auD>t?1.15:1)*(1+dS)*(1+cS),bm=e=>e&&e.boss?1+(S.bd||0):1,cdm=1/(1+Math.min(1,S.as||0));b.lvm=lvm;
     if(q&&b.cd<=0&&!(b.atT>0)){const d=Math.hypot(q.x-b.x,q.z-b.z);
       if(rng&&d<12){b.cd=Q.cd*(1+Math.random()*.3)*cdm;const a=Math.atan2(q.x-b.x,q.z-b.z);b.f=a;
         if(b.w==3){b.shA=1;shot(a,{ox:b.x,oz:b.z,oy:1.2,dmg:1.1*lvm*bm(q)*(1+(S.pj||0)),sp:30,t:.8,tg:BOT.iq>=2?q:null,scmb:1,bo:b})}
@@ -4190,7 +4191,86 @@ function botTick(dt){if(!BOT.l.length)return;if(NET.on||cls<0){botClear();return
     if(BHEAL.includes(b.w)&&b.ab<=0){const th=BOT.iq>=2?.7:.5;const low=(p.hp/PMX<th&&!dead&&Math.hypot(p.x-b.x,p.z-b.z)<10)||BOT.l.some(o=>o.alive&&o.hp/o.mx<th&&Math.hypot(o.x-b.x,o.z-b.z)<10);
       if(low){b.ab=(7-BOT.iq)*(1-Math.min(.4,S.cd||0));b.ga='spell';const hf=(.1+.03*BOT.iq)*(1+(S.hl||0));if(Math.hypot(p.x-b.x,p.z-b.z)<10&&!dead){p.hp=Math.min(PMX,p.hp+PMX*hf);ring(p.x,p.z,1.4,0x66ff88)}for(const o of BOT.l)if(o.alive&&Math.hypot(o.x-b.x,o.z-b.z)<10)o.hp=Math.min(o.mx,o.hp+o.mx*hf);sfx('heal');ring(b.x,b.z,10,0x66ff88)}else b.ab=1}
     b.vx=b.x;b.vz=b.z;b.vf=b.f;avUpd(b,dt)}
-  botUI()}
+  bkTick(dt);botUI()}
+// ---- Kit de classe dos BOTs (09/12): antes os BOTs só batiam ou atiravam. Agora cada um usa o que a classe tem de próprio:
+// Necromante invoca os 3 lacaios (zumbi, esqueleto mago e escudeiro; quem cai volta depois de um tempo), Maquinista monta torretas e golens
+// com peças próprias (ganha peças nos abates) e melhora as torretas, Xamã planta o totem do trovão e Armadilheiro arma armadilhas no caminho.
+// Tudo fica em BKT: inimigos miram nessas invocações/construções como nas do jogador; o dano usa o nível e os itens do BOT (b.lvm).
+var BKT=[],BKB=[];
+const BKMN={z:[.7,1,.9],m:[.4,.9,1.5],s:[1.2,.6,1.1]},   // lacaios: [vida (fração da vida do BOT), dano, recarga]
+  BKTO=[1,0,4,2,1,4],BKGO=[0,1,3];                         // ordem das torretas e dos golens que o BOT monta
+function bkOf(b,f){return BKT.filter(o=>o.b===b&&(!f||f(o)))}
+function bkDel(o,fx){const i=BKT.indexOf(o);if(i>=0)BKT.splice(i,1);if(o.g){if(fx)puff(o.x,.8,o.z,14,o.k.length==1?0x7cff8a:0x777777,4,4,.6,.16);S.remove(o.g)}}
+function bkClear(b){for(const o of BKT.slice())if(!b||o.b===b)bkDel(o);for(const q of BKB)pmRel(q.m);BKB.length=0}
+// cria a invocação/construção k do BOT b em x,z
+function bkAdd(b,k,x,z){let o;
+  if(k.length==1){const M=BKMN[k],mh=Math.round(b.mx*M[0]);o={b,k,x,z,f:b.f,hp:mh,mx:mh,cd:1,hits:0,mn:1,fl:0,g:mkMin(k),ar:k=='s'?.7:1,tz:k=='s'?.5:1};necFx(x,z,o.g)}
+  else if(k=='t'){o={b,k,x,z,f:0,hp:1e9,mx:1e9,nt:1,cd:.6,life:16,g:mkTot()};o.g.position.set(x,0,z);S.add(o.g);ring(x,z,2,0x7fe8ff);sfx('zap')}
+  else if(k[0]=='A'){const ty=+k[1];o={b,k,ty,x,z,f:0,hp:1e9,mx:1e9,nt:1,cd:.4,life:30,g:mkCons(k)};o.g.position.set(x,0,z);S.add(o.g);puff(x,.3,z,6,0xd8c8a0,2,2,.4,.12)}
+  else{const t_=k[0],ty=+k[1];o={b,k,t:t_,ty,x,z,f:b.f,lv:1,cd:.5,mn:1,fl:0,cs:1,sp:MQK[t_=='T'?ty:ty+7][3]};o.mx=o.hp=t_=='T'?Math.round(TRT[ty][2]*(1+.05*(b.lv-1))):Math.round(GLT[ty][0]*b.mx/100);o.ar=CSAR[k]||1;o.tz=t_=='G'?(ty==3?.4:ty==0?.6:1):1.1;
+    o.g=mkCons(k);o.g.position.set(x,0,z);o.g.rotation.y=b.f;S.add(o.g);csLook(o);if(o.g.rg)o.g.rg.scale.setScalar(bkR(o));ring(x,z,1.6,0xffd34d);puff(x,.6,z,14,0xd8b040,4,3,.5,.14);sfx('pick')}
+  o.lh=o.hp;BKT.push(o);return o}
+const bkR=o=>o.t=='T'?TRT[o.ty][0]*CSRL[(o.lv||1)-1]:0;
+// golpe de invocação/construção do BOT: conta para o BOT (pontos, golpe final)
+function bkHit(o,e,a,kb){const h0=e.hp;dmgE(e,a,kb||0,o.x,o.z);botDealt(o.b,e,h0-e.hp,1)}
+// inimigo mais perto de (x,z) até r (sem os dormindo)
+function bkNear(x,z,r){let q=null,bd=r;for(const e of E){if(!(e.hp>0)||e.dorm)continue;const d=Math.hypot(e.x-x,e.z-z);if(d<bd){bd=d;q=e}}return q}
+// lugar livre perto do BOT para montar (sem empilhar nas construções que já existem)
+function bkSpot(b){for(let i=0;i<12;i++){const an=b.f+(i%2?1:-1)*Math.ceil(i/2)*.7,r=1.8+(i>=6?1.2:0),x=b.x+Math.sin(an)*r,z=b.z+Math.cos(an)*r;if(!BKT.some(o=>o.cs&&Math.hypot(o.x-x,o.z-z)<1.7))return [x,z]}return [b.x+Math.sin(b.f)*1.8,b.z+Math.cos(b.f)*1.8]}
+// decisões do kit, por BOT (true = está ocupado montando e fica parado neste quadro)
+function bkKit(b,dt,q,bd){b.kcd=(b.kcd||0)-dt;
+  if(b.bld){const B=b.bld;B.t+=dt;b.ga='spell';if(Math.random()<dt*12)puff(B.x,.5,B.z,1,0xffd34d,2,2,.3,.08);
+    if(B.t>=B.T){b.bld=null;if(B.up){const c=B.up;if(BKT.includes(c)){c.lv++;c.mx*=c.lv<=3?1.5:1.3;c.hp=c.mx;csLook(c);if(c.g.rg)c.g.rg.scale.setScalar(bkR(c));ring(c.x,c.z,1.6,0xffd34d);puff(c.x,1.2,c.z,18,0xffd34d,5,4,.6,.14)}}else bkAdd(b,B.k,B.x,B.z)}return true}
+  if(b.kcd>0)return false;b.kcd=.8+Math.random()*.6;const fight=q&&bd<18,iq=BOT.iq;
+  if(b.w==9){ // Necromante: invoca o que falta (zumbi, escudeiro, mago); quem caiu volta depois de um tempo
+    b.nrv=b.nrv||{};for(const k of['z','s','m']){if(bkOf(b,o=>o.k==k).length||t<(b.nrv[k]||0))continue;if(!fight&&k!='z')continue;
+      b.ga='spell';bkAdd(b,k,b.x+Math.sin(b.f+(k=='m'?2.6:k=='s'?.4:-.6))*2.2,b.z+Math.cos(b.f+(k=='m'?2.6:k=='s'?.4:-.6))*2.2);b.kcd=1.4;break}}
+  else if(b.w==12){ // Maquinista: torretas perto da luta, depois golens, depois melhorias
+    b.pc=b.pc??12;const T=bkOf(b,o=>o.t=='T'),G=bkOf(b,o=>o.t=='G'),mT=Math.min(4,2+(b.lv>=8)+(b.lv>=16)),mG=b.lv>=10?2:b.lv>=4?1:0;
+    // torreta largada longe (o BOT andou para outra luta): desmonta e devolve metade das peças
+    if(T.length&&!T.some(c=>Math.hypot(c.x-b.x,c.z-b.z)<16)){const far=T.reduce((a,c)=>Math.hypot(c.x-b.x,c.z-b.z)>Math.hypot(a.x-b.x,a.z-b.z)?c:a);if(Math.hypot(far.x-b.x,far.z-b.z)>26){b.pc+=Math.floor((far.sp||4)/2);bkDel(far,1);return false}}
+    if(!fight&&T.length)return false;
+    const go=(k,cost,tm)=>{b.pc-=cost;const [x,z]=bkSpot(b);b.bld={k,x,z,t:0,T:tm};ring(x,z,1,0xffd34d);sfx('pick');return true};
+    if(T.length<mT){const ty=BKTO[T.length%BKTO.length],c=MQK[ty][3];if(b.pc>=c)return go('T'+ty,c,MQK[ty][4]*1.2)}
+    if(G.length<mG){const ty=BKGO[G.length%BKGO.length],c=MQK[ty+7][3];if(b.pc>=c)return go('G'+ty,c,MQK[ty+7][4])}
+    const up=T.filter(c=>c.lv<5&&Math.hypot(c.x-b.x,c.z-b.z)<7).sort((a,c)=>a.lv-c.lv)[0];if(up&&b.pc>=MQUP[up.lv-1]){b.pc-=MQUP[up.lv-1];b.bld={up,x:up.x,z:up.z,t:0,T:.8+.3*up.lv};return true}}
+  else if(b.w==11){ // Xamã: totem do trovão no meio da luta (um por vez)
+    if(fight&&bd<12&&!bkOf(b,o=>o.k=='t').length&&t>(b.ttT||0)){b.ttT=t+(14-iq*1.5);b.ga='spell';bkAdd(b,'t',(b.x+q.x)/2,(b.z+q.z)/2)}}
+  else if(b.w==13){ // Armadilheiro: arma armadilhas no caminho dos inimigos (até 3 no chão)
+    if(fight&&bd<10&&t>(b.taT||0)&&bkOf(b,o=>o.k[0]=='A').length<3){b.taT=t+(7-iq);const ty=[0,1,3][Math.random()*3|0],a=Math.atan2(q.x-b.x,q.z-b.z),r=Math.min(bd*.55,3.5);b.ga='spell';bkAdd(b,'A'+ty,b.x+Math.sin(a)*r,b.z+Math.cos(a)*r)}}
+  return false}
+// por quadro: invocações, construções, totens e armadilhas dos BOTs
+function bkTick(dt){
+  for(let i=BKB.length-1;i>=0;i--){const q=BKB[i];q.t-=dt;q.m.position.lerpVectors(q.a,q.c,1-q.t/q.T);q.m.position.y=1+Math.sin(Math.PI*(1-q.t/q.T))*2.5;q.m.rotation.x+=12*dt;fxTickRig(q.m,dt,q);
+    if(q.t<=0){pmRel(q.m);BKB.splice(i,1);for(const e of E)if(e.hp>0&&Math.hypot(e.x-q.c.x,e.z-q.c.z)<3.1)bkHit(q.o,e,q.dm,9);ring(q.c.x,q.c.z,3.1,0xff9a3a);puff(q.c.x,.6,q.c.z,16,0xff8a3a,6,5,.5,.16);fxBurn('fireBoom',q.c.x,1.1,q.c.z);sfx('boom')}}
+  for(let i=BKT.length-1;i>=0;i--){const o=BKT[i],b=o.b;if(!BOT.l.includes(b)){bkDel(o);continue}
+    if(o.hp<o.lh-.01)o.fl=.12;o.lh=o.hp;if(o.fl>0)o.fl-=dt;o.cd-=dt;
+    if(!b.alive&&!o.nt)o.hp-=o.mx*.15*dt;   // dono caído: tudo se desfaz em alguns segundos
+    if(o.life!=null){o.life-=dt;if(o.life<=0||!b.alive){bkDel(o,1);continue}}
+    if(o.hp<=0){if(o.k.length==1){(b.nrv=b.nrv||{})[o.k]=t+(18-2*BOT.iq);pxFx('explosion-toxic-48',o.x,.7,o.z,2.2,18)}bkDel(o,1);continue}
+    const dm=b.lvm||1;
+    if(o.k=='t'){if(o.g.gm){o.g.gm.position.y=1.82+Math.sin(t*3+o.x)*.07;o.g.gm.rotation.y+=dt*2}if(o.cd<=0){const q=bkNear(o.x,o.z,TRD+1);if(q){o.cd=1.2;bkHit(o,q,.75*dm,2);q.stun=Math.max(q.stun>0?q.stun:0,.25);zapFx([o.x,1.9,o.z,q.x,1.05*(q.sz||1),q.z])}else o.cd=.3}continue}
+    if(o.k[0]=='A'){o.g.rotation.y+=dt*.6;if(o.cd<=0){const q=bkNear(o.x,o.z,1.3);if(q){for(const e of E)if(e.hp>0&&Math.hypot(e.x-o.x,e.z-o.z)<2.6){bkHit(o,e,(o.ty==0?2.2:1.6)*dm,4);if(o.ty==1)e.burn=Math.max(e.burn>0?e.burn:0,4);if(o.ty==0)e.slow=Math.max(e.slow>0?e.slow:0,3);if(o.ty==3&&!e.boss)e.tv=Math.max(e.tv>0?e.tv:0,2.5)}
+        ring(o.x,o.z,2.6,TRPC[o.ty]);puff(o.x,.4,o.z,14,o.ty==1?0xff8a3a:0xc0b090,4,3,.5,.14);sfx(o.ty==1?'boom':'hit');bkDel(o);continue}o.cd=.15}continue}
+    if(o.t=='T'){csBar(o);const R=bkR(o),lm=csLm(o)*dm;const q=bkNear(o.x,o.z,R);if(!q||!o.g.hd)continue;const a=Math.atan2(q.x-o.x,q.z-o.z);o.g.hd.rotation.y=a-o.g.rotation.y;if(o.cd>0)continue;o.cd=TRT[o.ty][1];
+      if(o.ty==0){for(const e of E){if(!(e.hp>0))continue;const dx=e.x-o.x,dz=e.z-o.z,d=Math.hypot(dx,dz)||.01;if(d<R&&(dx*Math.sin(a)+dz*Math.cos(a))/d>.8){bkHit(o,e,.75*lm,0);e.burn=Math.max(e.burn>0?e.burn:0,3.5)}}puff(o.x+Math.sin(a)*1.4,1,o.z+Math.cos(a)*1.4,3,0xff7a2a,5,1,.35,.14,1,Math.sin(a)*6,Math.cos(a)*6)}
+      else if(o.ty==1){fxBurn('boltMuzzle',o.x+Math.sin(a)*.7,1.0,o.z+Math.cos(a)*.7);shot(a,{ox:o.x+Math.sin(a)*.6,oz:o.z+Math.cos(a)*.6,oy:1,fxKind:'bolt',dmg:1.05*lm,sp:34,t:.55,tg:q,keep:1,bo:b})}
+      else if(o.ty==2){const m=pmAcq(MQBG,MQM.dark);m.position.set(o.x,1,o.z);fxBurn('bombMuzzle',o.x+Math.sin(a)*.6,1.1,o.z+Math.cos(a)*.6);BKB.push({m,o,fxKind:'bomb',ft:.02,a:new THREE.Vector3(o.x,1,o.z),c:new THREE.Vector3(q.x,0,q.z),t:.55,T:.55,dm:2.6*lm})}
+      else if(o.ty==4){fxBurn('cryoMuzzle',o.x+Math.sin(a)*.7,1.0,o.z+Math.cos(a)*.7);shot(a,{ox:o.x+Math.sin(a)*.6,oz:o.z+Math.cos(a)*.6,oy:1,dmg:.6*lm,slow:4.5,weak:4.5,m:MI,sp:26,t:.6,tg:q,keep:1,bo:b})}
+      continue}
+    if(o.t=='G'){csBar(o);const G_=GLT[o.ty];let hm=null,hd=1e9;for(const c of BKT)if(c.b===b&&c.t=='T'){const d=Math.hypot(c.x-b.x,c.z-b.z);if(d<hd&&d<14){hd=d;hm=c}}
+      const hx=hm?hm.x:b.x,hz=hm?hm.z:b.z,q=bkNear(hx,hz,hm?Math.max(6,bkR(hm))+2:8);let tx=hx+Math.sin(i*2.1)*2,tz=hz+Math.cos(i*2.1)*2,mv=0;if(q){tx=q.x;tz=q.z}
+      const dx=tx-o.x,dz=tz-o.z,d=Math.hypot(dx,dz)||.01;if(d>(q?1.3:.6)){const s=G_[3]*dt;o.x+=dx/d*Math.min(s,d);o.z+=dz/d*Math.min(s,d);mv=1}o.f=Math.atan2(dx,dz);
+      if(q&&d<1.6&&o.cd<=0){o.cd=G_[2];o.sw=.25;if(o.ty==1){for(const e of E)if(e.hp>0&&Math.hypot(e.x-q.x,e.z-q.z)<2.3){bkHit(o,e,G_[1]*dm,8);if(!e.boss)e.stun=Math.max(e.stun>0?e.stun:0,1.2)}ring(q.x,q.z,2.3,0xa05a3a)}else bkHit(o,q,G_[1]*dm,o.ty==0?5:3)}
+      const g=o.g;g.position.set(o.x,0,o.z);g.rotation.y=o.f;if(g.md){glAnim(g,dt,mv?G_[3]:0,o.sw>0&&!o.swA,o.fl>0&&!o.flA,0);o.swA=o.sw>0;o.flA=o.fl>0}else if(g.aR){const sw=o.sw>0?2.4*o.sw/.25:0;g.aR.rotation.x=g.aL.rotation.x=-sw;const ph=t*9+i;g.lL.rotation.x=mv?Math.sin(ph)*.6:0;g.lR.rotation.x=mv?-Math.sin(ph)*.6:0}if(o.sw>0)o.sw-=dt;continue}
+    // lacaios do Necromante: zumbi e escudeiro na frente, mago atrás atirando
+    const M=BKMN[o.k],q=bkNear(b.x,b.z,o.k=='m'?14:11);let mvd=0;
+    if(q){const d=Math.hypot(q.x-o.x,q.z-o.z);o.f=Math.atan2(q.x-o.x,q.z-o.z);
+      if(o.k=='m'){if(d>11){mvTo(o,q.x,q.z,5.5,dt);mvd=1}else if(o.cd<=0){o.cd=M[2];shot(o.f,{ox:o.x,oz:o.z,oy:1.3,dmg:M[1]*dm,g:SG,m:MF,sp:22,t:.8,tg:q,keep:1,bo:b})}}
+      else if(d>1.5){mvTo(o,q.x,q.z,o.k=='s'?5:6.5,dt);mvd=1}else if(o.cd<=0){o.cd=M[2];o.hits++;const big=o.k=='z'&&o.hits%4==0;bkHit(o,q,M[1]*dm*(big?2:1),o.k=='s'?6:4);if(big){q.bleed=Math.max(q.bleed>0?q.bleed:0,3);ring(o.x,o.z,1.4,0x6aff6a)}if(o.k=='s'&&!q.boss)q.stun=Math.max(q.stun>0?q.stun:0,.4)}}
+    else{const ox=b.x+Math.sin(b.f+(o.k=='m'?3.1:o.k=='s'?.7:-.7))*2.4,oz=b.z+Math.cos(b.f+(o.k=='m'?3.1:o.k=='s'?.7:-.7))*2.4;if(Math.hypot(ox-o.x,oz-o.z)>1){mvTo(o,ox,oz,Math.hypot(b.x-o.x,b.z-o.z)>8?9:6,dt);mvd=1}}
+    {const r={x:o.x,z:o.z,k:'_',sz:1,rr:.5};bound(r);o.x=r.x;o.z=r.z}
+    o.g.position.set(o.x,0,o.z);o.g.rotation.y=o.f;minion3d(o,dt)}}
 // painel dos BOTs: nome, classe, nível, pontos, itens e vida
 function botUI(){let el=$('botp');if(!el){el=document.createElement('div');el.id='botp';el.className='notr';document.body.appendChild(el)}if(!BOT.l.length||NET.on){el.style.display='none';return}el.style.display='block';
   const h=BOT.l.map(b=>'<div><span>'+(b.alive?'':'💀 ')+b.nm+'<em> · '+I18N.t(W[b.w].n)+'</em> · '+I18N.t('Nv')+' '+b.lv+'<em> · ⭐'+Math.floor(b.pt)+'</em> · 🎒'+b.inv.length+'</span><i><b style="width:'+Math.round(100*Math.max(0,b.hp)/b.mx)+'%;background:'+(b.alive?'#5fd16a':'#666')+'"></b></i></div>').join('');if(el.__h!==h){el.__h=h;el.innerHTML=h}}
