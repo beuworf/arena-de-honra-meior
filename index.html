@@ -367,7 +367,7 @@ html.frot body{position:fixed;left:0;top:0;width:var(--fw,100vh);height:var(--fh
   var U=window.ARENA_SAVE_URL||'https://beuworf.github.io/arena-de-honra-meior/save.html',O=null,ls=null,q=[],done=0,fr=null,id=0,cb={},pend={},rem=null,asked=0,ft=0,stl=0;
   try{O=new URL(U,location.href).origin;ls=window.localStorage}catch(e){}
   function go(){if(done)return;done=1;var f;while(f=q.shift())f()}
-  window.__svRun=function(f){if(done)f();else q.push(f)};
+  window.__svRun=function(f){if(done)f();else q.push(f)};window.__svMrg=function(k,a,b){return mrg(k,a,b)};
   if(!ls||!O||O===location.origin||!(location.protocol=='https:'||window.ARENA_SAVE_URL)){go();return}
   var SP=Storage.prototype,oSet=SP.setItem,oRem=SP.removeItem,oGet=SP.getItem;
   function K(k){return typeof k=='string'&&k.indexOf('arena_')==0&&k.indexOf('arena__')!=0}
@@ -1764,7 +1764,7 @@ function upd(dt){vxPlayer(dt);{const dh=p.hp-p.lhp;if(dh>.001&&RC.heal>1)p.hp=Ma
 }
 
 // ---- Entrada: teclado e mouse
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName=='INPUT')return;K[e.code]=1;
+addEventListener('keydown',e=>{if(e.target&&(e.target.tagName=='INPUT'||e.target.tagName=='TEXTAREA'))return;K[e.code]=1;
   if(e.code=='KeyJ'&&!e.repeat)p.bl=.25;
   if(e.code=='KeyK'&&!e.repeat)p.bh=.25;if(e.code=='KeyL'&&!e.repeat)p.bs=.25;if(e.code=='KeyE'&&!e.repeat)p.br=.25;
   if(e.code=='Space'&&!e.repeat)jump();
@@ -3606,12 +3606,45 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AC)AC.s
 // ║ kt() recebe as teclas; setUI() desenha a tela de configurações.
 // ╚════════════════════════════════════════════════════════════════════════════════════════════════════
 // teclado: guarda teclas apertadas (e trata a troca de teclas nas configurações)
-function kt(e){if(e.__s)return;if(e.target&&e.target.tagName=='INPUT')return;
+function kt(e){if(e.__s)return;if(e.target&&(e.target.tagName=='INPUT'||e.target.tagName=='TEXTAREA'))return;
   if(listen&&listen[0]=='k'&&e.type=='keydown'){if(e.code!='Escape'){const a=listen[1];for(const k in KB)if(KB[k]==e.code&&k!=a)KB[k]=KB[a];KB[a]=e.code}listen=null;saveSet();setUI();e.stopImmediatePropagation();e.preventDefault();return}
   const a=ACT.find(x=>KB[x[0]]===e.code);
   if(a){if(a[2]===e.code)return;e.stopImmediatePropagation();e.preventDefault();const n=new KeyboardEvent(e.type,{code:a[2],key:e.key,repeat:e.repeat,bubbles:true,cancelable:true});n.__s=1;dispatchEvent(n);return}
   if(ACT.some(x=>x[2]===e.code&&KB[x[0]]!==e.code)){e.stopImmediatePropagation();e.preventDefault()}}
 const kn=c=>String(c).replace('Key','').replace('Digit','').replace('Arrow','').replace('ShiftLeft','Shift'),gname=i=>GN[GM2[i]!==undefined?GM2[i]:i]||('B'+(GM2[i]!==undefined?GM2[i]:i));
+// ---- Código de save (09/12): copia o progresso (conquistas, recordes, desbloqueios, aparência, BOTs e configurações) num texto.
+// Colado em outro aparelho ou navegador, conquistas e recordes se somam ao que já existe; o resto é trocado. Sem servidor e sem senha.
+// Ficam de fora as chaves internas (arena__*), o registro de erros, o aviso de travamento, a reconexão e o pacote de idioma.
+const SVX={arena_errs:1,arena_rj:1,arena_bc:1,arena_lpk:1},SVDEV=['ql','res','sh','gr','wx','p1','ol','fx','cj'],SVC={m:'',code:'',msg:''};
+function svHash(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
+function svExp(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('arena_')==0&&k.indexOf('arena__')!=0&&!SVX[k])o[k.slice(6)]=localStorage.getItem(k)}}catch(e){}
+  const j=JSON.stringify({v:1,d:o}),b=btoa(unescape(encodeURIComponent(j)));return 'ARENA1-'+b+'-'+svHash(j)}
+// lê o código (aceita espaços e quebras de linha no meio); devolve o objeto de chaves ou null
+function svRead(c){c=String(c||'').replace(/\s+/g,'');const m=c.match(/^ARENA1-([A-Za-z0-9+/=]+)-([a-z0-9]+)$/);if(!m)return null;
+  try{const j=decodeURIComponent(escape(atob(m[1])));if(svHash(j)!==m[2])return null;const o=JSON.parse(j);if(!o||o.v!==1||!o.d||typeof o.d!='object')return null;
+    const d={};for(const k in o.d)if(/^[a-z0-9_]+$/.test(k)&&k[0]!='_'&&!SVX['arena_'+k]&&typeof o.d[k]=='string')d['arena_'+k]=o.d[k];return d}catch(e){return null}}
+function svImp(c){const d=svRead(c);if(!d)return 0;const mg=window.__svMrg;
+  for(const k in d){let v=d[k];const l=localStorage.getItem(k);
+    if(k=='arena_ach'||k=='arena_rec')v=mg?mg(k,l,v):v;
+    // idioma e configurações gráficas e de toque são do aparelho: ficam as daqui
+    else if(k=='arena_lang'&&l)continue;
+    else if(k=='arena_set'&&l)try{const A=JSON.parse(l),B=JSON.parse(v);for(const f of SVDEV)if(f in A)B[f]=A[f];else delete B[f];v=JSON.stringify(B)}catch(e){}
+    try{localStorage.setItem(k,v)}catch(e){}}
+  return 1}
+function svUI(){let h='<div class="row"><b>Código de save</b><span class="btn" data-svc="c">Copiar código</span><span class="btn" data-svc="p">Colar código</span><span style="font-size:12px;opacity:.8">leva conquistas, desbloqueios e configurações para outro aparelho ou navegador</span></div>';
+  if(SVC.m)h+='<div class="row" style="flex-direction:column;align-items:stretch;width:min(520px,92vw)"><textarea id="svt" rows="4" spellcheck="false" autocomplete="off" style="width:100%;box-sizing:border-box;font:12px monospace;word-break:break-all;background:rgba(20,21,26,.9);color:var(--ink);border:1.5px solid var(--ink-border);border-radius:8px;padding:6px"'+(SVC.m=='c'?' readonly':'')+'></textarea>'
+    +'<div class="row">'+(SVC.m=='p'?'<span class="btn" data-svc="l">Carregar</span>':'')+'<span class="btn" data-svc="x">Fechar</span></div>'+(SVC.msg?'<div class="row" id="svm" style="font-size:12px">'+SVC.msg+'</div>':'')+'</div>';
+  return h}
+function svAfter(){const t=$('svt');if(!t)return;t.value=SVC.code;if(SVC.m=='c'){t.focus();t.select()}}
+function svClick(a){
+  if(a=='x'){SVC.m='';SVC.code='';SVC.msg=''}
+  else if(a=='c'){SVC.m='c';SVC.code=svExp();SVC.msg='Selecione o texto e copie.';
+    const ok=()=>{SVC.msg='Copiado! Guarde este texto num lugar seguro.';if(scr=='set')setUI()};
+    try{navigator.clipboard.writeText(SVC.code).then(ok,()=>{})}catch(e){}}
+  else if(a=='p'){if(SVC.m!='p')SVC.code='';SVC.m='p';SVC.msg='Cole o código aqui e toque em Carregar.'}
+  else if(a=='l'){const t=$('svt');if(t)SVC.code=t.value;if(!svImp(SVC.code)){SVC.msg='Código inválido. Confira se copiou o texto inteiro.';return 0}
+    SVC.msg='Progresso carregado! Recarregando…';setTimeout(()=>location.reload(),900);return 1}
+  return 0}
 // desenha a tela de Configurações
 function setUI(){const lk=a=>listen&&listen[0]=='k'&&listen[1]==a,lg=a=>listen&&listen[0]=='g'&&listen[1]==a;
   let h='<div class="row"><b>Qualidade gráfica</b>'+QLN.map((n,i)=>'<span class="btn'+(QL==i?' on':'')+'" data-ql="'+i+'">'+n+'</span>').join('')+'<span style="font-size:12px;opacity:.8">recomendada para este aparelho: '+QLN[QLR]+'</span></div><div class="row" style="font-size:12px;opacity:.8">Ajusta de uma vez resolução, contorno, sombras, efeitos, grama, árvores 3D e o detalhe dos inimigos. Depois dá para mudar cada item abaixo.</div>';
@@ -3633,13 +3666,15 @@ function setUI(){const lk=a=>listen&&listen[0]=='k'&&listen[1]==a,lg=a=>listen&&
   h+='<div class="row"><b>Música</b><span class="btn" data-mvol="-1">−</span><span>'+Math.round(MUSV*100)+'%</span><span class="btn" data-mvol="1">+</span><b>Efeitos</b><span class="btn" data-fvol="-1">−</span><span>'+Math.round(SFXV*100)+'%</span><span class="btn" data-fvol="1">+</span></div><div class="row" style="font-size:12px;opacity:.8">Dica: zere a música para ouvir a sua ou conversar no Discord; os efeitos têm volume próprio.</div>';
   h+='<div class="row"><b>Controles</b><span style="font-size:12px;opacity:.8">toque num botão e pressione a nova tecla</span></div>';
   h+=ACT.map(a=>'<div class="row"><b>'+a[1]+'</b><span class="btn'+(lk(a[0])?' on':'')+'" data-kb="'+a[0]+'">'+(lk(a[0])?'pressione...':kn(KB[a[0]]))+'</span>'+(a[3]!==null?'<span class="btn'+(lg(a[0])?' on':'')+'" data-gp="'+a[0]+'">'+(lg(a[0])?'aperte...':'Controle: '+gname(a[3]))+'</span>':'')+'</div>').join('');
-  h+='<div class="row"><span class="btn" data-reset="1">Restaurar padrão</span></div>';$('sc').innerHTML=h}
-$('set').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lko],[data-ql],[data-fpv],[data-bt],[data-hs],[data-an],[data-atk],[data-sens],[data-vr],[data-vup],[data-vdel],[data-cj],[data-led],[data-cm],[data-sh],[data-ol],[data-gr],[data-ps],[data-res],[data-vol],[data-mvol],[data-fvol],[data-mute],[data-kb],[data-gp],[data-reset],#sbk');if(!t)return;
-  if(t.id=='sbk'){listen=null;saveSet();showScr('menu');return}
+  h+=svUI()+'<div class="row"><span class="btn" data-reset="1">Restaurar padrão</span></div>';$('sc').innerHTML=h;svAfter()}
+$('set').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lko],[data-ql],[data-fpv],[data-bt],[data-hs],[data-an],[data-atk],[data-sens],[data-vr],[data-vup],[data-vdel],[data-cj],[data-led],[data-cm],[data-sh],[data-ol],[data-gr],[data-ps],[data-res],[data-vol],[data-mvol],[data-fvol],[data-mute],[data-kb],[data-gp],[data-reset],[data-svc],#sbk');if(!t)return;
+  if(t.id=='sbk'){listen=null;SVC.m='';saveSet();showScr('menu');return}
+  if(t.dataset.svc){svClick(t.dataset.svc);setUI();return}
   if(t.dataset.ql){qlApply(+t.dataset.ql)}else if(t.dataset.hs){HUDS=+t.dataset.hs;hudScale()}else if(t.dataset.an){ACHN=ACHN?0:1}else if(t.dataset.fpv){FPSV=FPSV?0:1;$('fps').textContent=''}else if(t.dataset.bt){BTNV=+t.dataset.bt;btApply()}else if(t.dataset.atk){ATKV=ATKV?0:1}else if(t.dataset.sens){SENS=Math.round(Math.max(.25,Math.min(3,SENS+(+t.dataset.sens)*(SENS<1||(SENS==1&&+t.dataset.sens<0)?.125:.25)))*1000)/1000}else if(t.dataset.vr){VRV=VRV?0:1;if(VRV&&!VRMS.v&&!VRMS.boot)vrmBoot();vrmShow()}else if(t.dataset.vup){$('vfile').click()}else if(t.dataset.vdel){IDB('del','vrm').then(()=>{VRMS.custom=0;vrmBoot()})}else if(t.dataset.cj){CJV=CJV?0:1;document.body.classList.toggle('cjoff',!CJV)}else if(t.dataset.led){ledOpen();return}else if(t.dataset.lko){lkOpen(true,1);return}if(t.dataset.cm){CAMV=CAMV?0:1;camApply()}else if(t.dataset.sh){SHV=SHV?0:1;shApply()}else if(t.dataset.ol){OLV=OLV?0:1}else if(t.dataset.fx){FXV=FXV?0:1}else if(t.dataset.wx){WXV=WXV?0:1;try{if(scr=='play'&&cls>=0)pal(LV-1)}catch(e){}}else if(t.dataset.gr){GRV=GRV?0:1;GRS.forEach(m=>m.visible=!!GRV);{const c=THM.cur;THM.cur=-1;setTheme(c<0?0:c)}}else if(t.dataset.ps){PS1V=PS1V?0:1;PSU.uPs.value=PS1V}else if(t.dataset.res){RES=+t.dataset.res;rs()}else if(t.dataset.vol){VOL=Math.max(0,Math.min(1,Math.round((VOL+.1*+t.dataset.vol)*10)/10));sfx('pick');musVol()}else if(t.dataset.mvol){MUSV=Math.max(0,Math.min(1,Math.round((MUSV+.1*+t.dataset.mvol)*10)/10));musStart();musVol()}else if(t.dataset.fvol){SFXV=Math.max(0,Math.min(1,Math.round((SFXV+.1*+t.dataset.fvol)*10)/10));musVol();sfx('pick')}else if(t.dataset.mute){MUTE=!MUTE;musVol()}
   else if(t.dataset.kb)listen=['k',t.dataset.kb];else if(t.dataset.gp)listen=['g',t.dataset.gp];
   else if(t.dataset.reset){ACT.forEach(a=>KB[a[0]]=a[2]);for(const k in GM2)delete GM2[k];VOL=.6;MUTE=false;RES=320;PS1V=0;PSU.uPs.value=0;GRV=1;GRS.forEach(m=>m.visible=true);CAMV=OLV=FXV=CJV=1;ATKV=0;SENS=1;HUDS=1;ACHN=0;hudScale();document.body.classList.remove('cjoff');SHV=matchMedia('(pointer:coarse)').matches?0:1;camApply();shApply();rs()}
   saveSet();setUI()});
+$('set').addEventListener('input',e=>{if(e.target.id=='svt'&&SVC.m=='p')SVC.code=e.target.value});
 // ---- Conquistas: sistema puramente de mérito próprio (100 conquistas, zero impacto no combate ou atributos)
 /* ACH_PURE_START */
 
