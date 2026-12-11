@@ -3,46 +3,51 @@
 Este arquivo é o combinado com o dono do jogo. Qualquer sessão que for continuar o balanceamento
 **lê este plano primeiro**, depois o diário no fim do arquivo, e segue da última etapa marcada.
 O balanceamento anterior (rodadas 1–10, meta "chegar à fase 5") fica de lado: os números novos
-são achados do zero para a meta abaixo.
+são achados do zero para o objetivo abaixo.
 
-## 1. Meta
+## 1. Objetivo (nas palavras do dono)
 
-| Dificuldade | Chance de passar cada fase |
-|---|---|
-| Fácil | **80%** |
-| Normal (Médio) | **50%** |
-| Difícil | **40%** |
+> Jogando bem, qualquer classe chega à **fase 9** com um pouco de dificuldade. Sem esforço,
+> morre em qualquer fase. O jogo tem que ser justo e recompensar habilidade: o jogador sente que
+> tem poder, mas precisa pensar um pouco. Fácil demais é entediante, difícil demais é injusto.
 
-- **Definição:** de quem *começa* a fase N, essa porcentagem passa dela (vence o chefe final do
-  cenário e abre o portal). Vale para as fases 1 a 8 (os 8 cenários); da 9 em diante a curva
-  continua no mesmo ritmo.
-  - Consequência, para ficar registrada: no Difícil só ~16% das runs chegam à fase 3 e ~2,5% à
-    fase 5; no Fácil ~21% chegam à fase 8.
-  - Se o dono preferir medir pela run inteira (ex.: "40% das runs chegam à fase 8"), só a tabela da
-    seção 3 muda; o resto do plano vale igual.
-- **Folga aceita:** a média de todas as classes fica a ±5 pontos da meta em cada fase; cada classe
-  fica a ±10 pontos da meta (no Normal: entre 40% e 60%).
-- **Regra das classes:** nenhuma classe pode sobrar de força, e todas têm que ser jogáveis. Classe
-  fora da faixa de ±10 é ajustada antes de mexer na curva das fases.
-- Corações (vidas extras) contam como parte do jogo: perder um coração e seguir na fase não é derrota.
+Não há uma porcentagem cravada. Para o robô conseguir medir, usamos a **régua** abaixo (é
+interna, pode ser mexida se o dono sentir diferente jogando). "Fase 9" = vencer os 8 cenários e
+entrar no primeiro de novo.
+
+| Dificuldade | Robô **bom** chega à fase 9 | Robô **descuidado** |
+|---|---|---|
+| Fácil | quase sempre (≥ 80% das runs) | morre em média entre as fases 3 e 4 |
+| Normal | com esforço (40–70% das runs) | morre em média entre as fases 1 e 3, quase nunca chega à 9 (< 5%) |
+| Difícil | às vezes (15–35% das runs) | morre na fase 1 ou 2 |
+
+- **Robô bom:** esquiva quando o inimigo avisa o golpe, mantém distância certa, usa o kit da
+  classe, bebe poção na hora. **Robô descuidado:** anda até o inimigo e aperta golpes, não esquiva,
+  não usa poção. A diferença entre os dois é a "recompensa da habilidade": ela tem que ser grande.
+- **Toda classe** precisa caber na régua do robô bom no Normal (nenhuma abaixo de 30% nem acima de
+  80% de chegar à fase 9): nenhuma sobra de força e todas são jogáveis.
+- **Sensação de poder:** inimigo comum morre rápido (poucos golpes); o perigo vem dos golpes
+  avisados, dos elites e dos chefes, que punem quem não presta atenção. Na dúvida entre "inimigo
+  com mais vida" e "inimigo que bate mais forte", prefira bater mais forte e ter menos vida.
+- **Justo:** nenhuma fase pode ser um muro. Se o robô bom morre muito mais numa fase do que nas
+  vizinhas, aquela fase é aliviada (curva suave, sem picos).
+- Corações (vidas extras) contam como parte do jogo.
 
 ### Classes diretas × classes de estratégia (pedido do dono)
 
 Classe direta se joga bem só batendo, esquivando e usando as habilidades; classe de estratégia
 precisa de preparo (posicionar, montar, combinar). O robô simples joga uma classe direta quase como
-uma pessoa, mas joga uma de estratégia bem pior que quem a domina. Por isso elas são medidas de
-jeitos diferentes:
+uma pessoa, mas joga uma de estratégia bem pior que quem a domina. Por isso:
 
-| Tipo | Classes | Como mede | Faixa aceita |
-|---|---|---|---|
-| **Direta** | Guardião, Disciplinado, Berserk, Caçador Arqueiro, Caçador Selvagem, Paladino, Monge, Corrompido | robô simples | meta ±10 |
-| **Estratégia** | Caçador Assassino, Mago, Necromante, Xamã, Maquinista, Armadilheiro | robô **estratégico** (usa o kit direito: torretas e armadilhas antes da onda, totens em triângulo, troca de elemento, lacaios na frente, golpe pelas costas) **e** robô simples | estratégico: meta ±10 · simples: no mínimo meta −20 |
+| Tipo | Classes | "Robô bom" dessa classe |
+|---|---|---|
+| **Direta** | Guardião, Disciplinado, Berserk, Caçador Arqueiro, Caçador Selvagem, Paladino, Monge, Corrompido | robô bom comum |
+| **Estratégia** | Caçador Assassino, Mago, Necromante, Xamã, Maquinista, Armadilheiro | robô **estratégico**: usa o kit direito (torretas e armadilhas antes da onda, totens em triângulo, troca de elemento, lacaios na frente, golpe pelas costas) |
 
-- A classe de estratégia bem jogada fica na mesma faixa das diretas (não sobra de força), e jogada
-  de forma direta ainda é jogável (iniciante não fica travado), só que um pouco abaixo da meta.
-- O ajuste de força (`SBS0`/`LVK`) dessas classes é calibrado pelo robô **estratégico**.
-- A divisão da tabela pode ser trocada pelo dono; mudar uma classe de coluna só muda qual robô
-  manda no ajuste dela.
+- O ajuste de força das classes de estratégia é calibrado pelo robô estratégico (bem jogada, fica
+  igual às diretas). Jogada do jeito simples ela fica abaixo, mas o robô bom comum ainda tem que
+  chegar pelo menos à fase 5 em média com ela (iniciante não fica travado).
+- O dono pode trocar uma classe de coluna; só muda qual robô manda no ajuste dela.
 
 ## 2. O que pode e o que não pode mudar
 
@@ -61,49 +66,48 @@ mexendo no kit, **pergunte ao dono antes**.
 
 ## 3. Como medir (laboratório `tools/lab-fases.js`)
 
-- Robô em Playwright que joga pelo jogador de verdade (andar, golpes, habilidades da classe,
-  esquiva quando o inimigo avisa o golpe, poção com pouca vida), sem desenhar a tela, com o tempo
-  do jogo acelerado (`__T.step`).
-- **Uma partida = uma fase.** O robô começa direto na fase N com o **estado típico de chegada**
-  (nível, itens, corações, despertares) e joga até vencer o chefe final do cenário (vitória) ou
-  morrer sem coração (derrota). Limite de 15 min de jogo por fase (acabou o tempo = derrota).
-- **Estado típico de chegada:** medido uma vez na etapa 1: runs completas no Fácil, guardando o
-  estado ao entrar em cada fase; usa-se a mediana. Fica em `docs/bal11-chegada.json`.
+- Robô em Playwright que joga pelo jogador de verdade, sem desenhar a tela, com o tempo do jogo
+  acelerado (`__T.step`). Três jeitos de jogar: **bom**, **estratégico** (só classes de
+  estratégia) e **descuidado**.
+- **Run completa:** começa na fase 1 e vai até morrer ou entrar na fase 9 (para aí). Compra na loja
+  com a mesma lógica dos BOTs aliados (`botWant`/`botBuy`). Grava a fase alcançada, o tempo, o
+  nível, a causa de cada morte e o tempo médio para matar um inimigo comum.
+- **Atalho para as fases do fim:** para ajustar as fases 6–8 sem jogar a run toda, o robô pode
+  começar direto na fase N com o **estado típico de chegada** (nível, itens, corações,
+  despertares), medido nas runs completas e guardado em `docs/bal11-chegada.json`. A verificação
+  final é sempre com runs completas.
 - Tabelas injetadas sem editar o jogo: `window.ARENA_FASEK`, `window.ARENA_SBS`,
   `window.ARENA_LVK` (o jogo lê essas variáveis se existirem).
-- Resultados de cada partida vão linha a linha para `docs/bal11-partidas.jsonl`
-  (classe, fase, dificuldade, tabelas usadas, vitória, tempo, nível, causa da morte). Nada se perde
-  se a sessão cair; a próxima continua lendo o arquivo.
-- Estimativa: modelo logístico juntando todas as partidas,
-  `logit(vitória) = força da classe + dificuldade da fase + efeito do ajuste`, para não precisar
-  de 100 partidas por casela. Mostra a taxa estimada e o intervalo de confiança.
+- Cada run vai, linha a linha, para `docs/bal11-runs.jsonl` (classe, robô, dificuldade, tabelas
+  usadas, fase alcançada, mortes por fase, tempos). Nada se perde se a sessão cair.
 - Máquina com 4 núcleos: 3 navegadores em paralelo. Rodar em segundo plano e **não matar jobs de
   balanceamento em andamento**.
-- O robô é uma referência: joga pior que uma pessoa boa. Depois do balanceamento, o dono testa e,
-  se estiver fácil ou difícil demais, mexe-se só num fator geral por dificuldade.
+- O robô é uma referência. No fim, o dono testa; se sentir fácil ou difícil demais, mexe-se num
+  fator geral por dificuldade e anota aqui.
 
 ## 4. Etapas (marcar no diário ao terminar cada uma)
 
-1. **Laboratório:** escrever `tools/lab-fases.js` (robô simples para todas e robô estratégico
-   para as 6 classes de estratégia), ligar no jogo as tabelas `FASEK`/`LVK` (com os
-   valores de hoje, sem mudar o jogo) e conferir que o robô vence e perde de verdade (taxa entre
-   10% e 90% em alguma fase). Medir o estado típico de chegada.
-2. **Retrato de hoje:** Normal, 14 classes × 8 fases, ~6 partidas por casela (~670 partidas).
-   Sai a força de cada classe e a dificuldade de cada fase do jeito que está.
-3. **Classes na faixa:** ajustar `SBS0` (e `LVK` se a classe cai só no fim) até toda classe ficar a
-   ±10 pontos da média, no Normal. Refazer a medição só das classes mexidas.
-4. **Curva das fases no Normal:** ajustar `FASEK[Normal]` fase a fase até cada fase dar 50% ±5.
-5. **Fácil e Difícil:** achar `FASEK[Fácil]` (80%) e `FASEK[Difícil]` (40%) com 4 classes de
-   referência (uma de cada tipo: Guardião, Arqueiro, Mago, Necromante), depois conferir as 14 com
-   poucas partidas.
+1. **Laboratório:** escrever `tools/lab-fases.js` (robôs bom, estratégico e descuidado), ligar no
+   jogo as tabelas `FASEK`/`LVK` com os valores de hoje (sem mudar o jogo) e conferir que o robô
+   bom joga de verdade (passa da fase 1 quase sempre) e o descuidado morre cedo.
+2. **Retrato de hoje (Normal):** 14 classes × robô bom/estratégico, ~8 runs cada, mais o
+   descuidado em 4 classes. Sai: fase média, % que chega à 9, em que fases cada classe morre,
+   tempo para matar inimigo comum. Guardar o estado típico de chegada.
+3. **Curva das fases no Normal:** ajustar `FASEK[Normal]` até o robô bom de uma classe média ficar
+   na régua, sem fase-muro e com o descuidado morrendo cedo (inimigos com pouca vida e dano alto
+   nos golpes avisados).
+4. **Classes na faixa:** ajustar `SBS0` (e `LVK` se a classe cai só no fim) até toda classe ficar
+   entre 30% e 80% de chegar à fase 9 com o robô bom/estratégico.
+5. **Fácil e Difícil:** achar `FASEK[Fácil]` e `FASEK[Difícil]` com 4 classes de referência
+   (Guardião, Arqueiro, Mago, Necromante), depois conferir as 14 com poucas runs.
 6. **Verificação final:** rodada completa nas 3 dificuldades, relatório
-   `docs/balanceamento-rodada11.md` (tabela por classe e fase), README ("Novidades"), AGENTS,
-   publicação e zip.
+   `docs/balanceamento-rodada11.md`, README ("Novidades"), AGENTS, publicação e zip. Pedir ao dono
+   para jogar e dizer se a sensação bate.
 
 ## 5. Como continuar numa sessão nova
 
 1. Ler este arquivo inteiro e o diário abaixo.
-2. `docs/bal11-partidas.jsonl` tem todas as partidas já jogadas; o lab soma em cima delas.
+2. `docs/bal11-runs.jsonl` tem todas as runs já jogadas; o lab soma em cima delas.
 3. Os valores em teste ficam em `docs/bal11-tabelas.json`; só vão para o `index.html` quando a
    etapa fecha.
 4. Commit e push a cada etapa (repositório de teste e principal), com o diário atualizado.
@@ -111,7 +115,9 @@ mexendo no kit, **pergunte ao dono antes**.
 ## 6. Diário
 
 - **11/12** — Plano combinado. Ajustes liberados pelo dono: inimigos por fase, força de cada
-  classe e crescimento por nível. Meta e folga das classes anotadas como padrão (o dono não
-  respondeu essas duas perguntas; dá para trocar). Próximo: etapa 1.
-- **11/12** — Dono pediu que classes diretas e de estratégia sejam medidas diferente: entrou a
-  tabela "Classes diretas × classes de estratégia" (seção 1) e o robô estratégico na etapa 1.
+  classe e crescimento por nível.
+- **11/12** — Dono pediu que classes diretas e de estratégia sejam medidas diferente (robô
+  estratégico para as 6 de estratégia).
+- **11/12** — Dono trocou a meta de porcentagem por fase pelo objetivo "jogando bem, qualquer
+  classe chega à fase 9 com um pouco de dificuldade; sem esforço, morre em qualquer fase". O plano
+  passou a medir runs completas com robô bom × descuidado (régua na seção 1). Próximo: etapa 1.
