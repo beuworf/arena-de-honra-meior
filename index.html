@@ -1538,7 +1538,8 @@ const TCHW=matchMedia('(pointer:coarse)').matches?1.6:1;
 function atk(k,bo){if(!bo)softLock();if(wi==1&&k=='H'&&!bo&&p.y<=.2&&!(CD.stg>0)){const q=stgTgt();if(q){stinger(q);return}}
   let q=null,bd=7;
   for(const e of E){if(e.hp<=0)continue;const d=Math.hypot(e.x-p.x,e.z-p.z)-(wi==8&&p.y>.2&&e.lf>0?3:0);if(d<bd){bd=d;q=e}}
-  if(q)p.f=Math.atan2(q.x-p.x,q.z-p.z);else if(Math.hypot(mx,mz)>.2)p.f=Math.atan2(mx,mz);
+  // Maquinista no PC (sem toque): sem virar sozinho para o inimigo, para a chave de fenda acertar a torreta que ele quer consertar
+  if(q&&!(wi==12&&!bo&&!SLK_ON))p.f=Math.atan2(q.x-p.x,q.z-p.z);else if(Math.hypot(mx,mz)>.2)p.f=Math.atan2(mx,mz);
   const air=p.y>.2,seq0=p.ct>0?p.seq:'';p.seq=(seq0+k).slice(-3);if(TUT.on)tutAtk(k,seq0);p.k=k;p.n^=1;
   const w=W[wi];let c={...(k=='H'?w.H:w.L)};p.cl=null;p.mhq=null;
   let mv='W'+wi+':'+(air?'A':'')+k+(seq0?'>'+p.seq:'');
