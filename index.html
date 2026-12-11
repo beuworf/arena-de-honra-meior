@@ -1439,7 +1439,7 @@ const K={},J={x:0,z:0};let tb=0,tO=0,tT=0,tL2=0,tR2=0;
 const push=(o,r)=>{for(const b of OB){const dx=o.x-b[0],dz=o.z-b[1],m=b[2]+r,d2=dx*dx+dz*dz;if(d2<m*m&&d2>1e-6){const k=(m-Math.sqrt(d2))/Math.sqrt(d2);o.x+=dx*k;o.z+=dz*k}}};
 var BNDR=62;const bound=o=>{const d=Math.hypot(o.x,o.z);if(d>BNDR){o.x*=BNDR/d;o.z*=BNDR/d}};
 let HPT0='';const hpTx=()=>{const ht=Math.max(0,Math.ceil(p.hp))+' / '+Math.round(PMX);if(HPT0!==ht){HPT0=ht;$('hpt').textContent=ht}};
-const hud=()=>{$('hp').style.width=Math.max(0,p.hp)/PMX*100+'%';hpTx();$('k').textContent=kills;$('hand').textContent=W[wi].n+(wi==6?' '+EL[el]:wi==3?' '+ARW[arw][0]+' '+ARW[arw][1]:'')};
+const hud=()=>{$('hp').style.width=Math.max(0,p.hp)/PMX*100+'%';hpTx();$('k').textContent=kills;$('hand').textContent=W[wi].n+(wi==6?' '+EL[el]:wi==3?' '+ARW[arw][0]+' '+ARW[arw][1]+arwHud():'')};
 
 
 // ╔════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -1637,7 +1637,7 @@ function dodge(){if(p.dgr){sepMash();return}if(p.mnt){mntDash();return}if(wi==12
   p.dg=W[wi].dg.d;p.dcd=W[wi].dg.c*(RC.dcd||1);if(hasP('san')&&t>=(PAS.san||0))pasWind();p.inv=W[wi].dg.i;p.dv=W[wi].dg.v;p.att=0;sl.material.opacity=0;if(wi==6){p.mdh=new Set();p.mdCmv=cmbAction('MDASH:'+el,'DASH')}
   p.dir=Math.hypot(mx,mz)>.2?Math.atan2(mx,mz):p.f;p.f=p.dir;puff(p.x,.1,p.z,7,0xcdb58a,2,1.2,.45,.15,.4,-Math.sin(p.dir)*2,-Math.cos(p.dir)*2)
   // Arqueiro: a esquiva é o salto do caçador — parado, salta para longe do inimigo mais perto; e sempre atira uma flecha do tipo atual nele
-  if(wi==3){const q=nearest(14);if(Math.hypot(mx,mz)<=.2&&q)p.dir=Math.atan2(p.x-q.x,p.z-q.z);p.dv=Math.max(p.dv,30);p.vy=Math.max(p.vy||0,5);p.inv=Math.max(p.inv,.35);if(q){p.f=aim(q);shot(p.f,arwMod({dmg:.8,tg:q,sp:34,t:.8,cmv:cmbAction('DGSHOT','DASH')}));if(AWK>=4&&!(CD.awr>0)){CD.awr=5;awRain(q.x,q.z)}}}}
+  if(wi==3){const q=nearest(14);if(Math.hypot(mx,mz)<=.2&&q)p.dir=Math.atan2(p.x-q.x,p.z-q.z);p.dv=Math.max(p.dv,30);p.vy=Math.max(p.vy||0,5);p.inv=Math.max(p.inv,.35);if(q){p.f=aim(q);shot(p.f,arwMod({dmg:.8,tg:q,sp:34,t:.8,cmv:cmbAction('DGSHOT'+arwB(''),arwB('DASH'))}));if(AWK>=4&&!(CD.awr>0)){CD.awr=5;awRain(q.x,q.z)}}}}
 // pulo (Espaço/✕); desce da montaria; Mago no ar = salto heroico
 function jump(){if(p.mnt){mntOff();return}if(NET.gh&&NET.on){ghX();return}if(dead||NET.gh||p.stn>0)return;if(wi==2&&p.y>.3&&!p.hlv){if(CD.hl>0){toast('Salto heroico em recarga: '+Math.ceil(CD.hl)+' s');return}heroLeap();return}if(wi==11){if(p.wf){wolfOff();return}if(p.y>.3){wolfOn();return}}if(wi==10&&p.y>.3&&!(p.gi>0)&&pst>=100){pst=0;p.vy=-22;p.gsl=1;p.inv=.6;return}if(wi==9&&p.y>.3&&!p.vg){p.vg=1;if(CD.vu>0){toast('Demônio voador em recarga: '+Math.ceil(CD.vu)+' s');return}vultSummon();return}
   if(wi==5&&p.y>.3&&!p.tp){const q=nearest(30),a=q?Math.atan2(p.x-q.x,p.z-q.z):p.f+Math.PI;p.x+=Math.sin(a)*9;p.z+=Math.cos(a)*9;bound(p);p.tp=1;return}
@@ -1703,7 +1703,7 @@ function rsReset(){RSUM={dt:{bas:0,cmb:0,hab:0,inv:0},dr:{},kb:null}}
 // nome do inimigo para o resumo
 function rsName(e){if(!e)return 'Perigos e ataques em área';if(e.mz)return 'Zumbi';let n=ENN[e.k];if(!n&&e.k[0]=='F'){const b=BCN[e.k.slice(0,2)];if(b)n=b[0].toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())}return n||(e.boss?'Chefe':'Outro inimigo')}
 // categoria de uma ação do jogador
-function rsCat(a){if(!a)return 'bas';if((a.move||'').includes(':C:'))return 'cmb';return /^(L|H|PRJ|AL|AH)$/.test(a.btn)?'bas':'hab'}
+function rsCat(a){if(!a)return 'bas';if((a.move||'').includes(':C:'))return 'cmb';return /^(L|H|PRJ|AL|AH)(~\d)?$/.test(a.btn)?'bas':'hab'}
 // soma o dano que você deu (chamado pelo número de dano)
 function rsDeal(e,a){const c=DSRC||rsCat(DCMV||p.cmv);DCMV=null;if(c=='x'||NET.gh||!(a>0)||!E.includes(e))return;RSUM.dt[c]+=a}
 // soma o dano que você levou e guarda quem deu
@@ -1729,7 +1729,7 @@ function hurt(n,nx,nz){if(NET.gh)return;if(FUR.k>1&&PAS.faT===t)n*=FUR.k;PAS.hur
 function deathMsg(sub){const d=$('dmsg');d.querySelector('small').textContent=sub;d.style.display='flex';d.style.animation='none';void d.offsetWidth;d.style.animation='dmIn 2.8s forwards';clearTimeout(deathMsg.t);deathMsg.t=setTimeout(()=>{d.style.display='none'},2850)}
 // reinicia a run do zero (fase 1, limpa inimigos, combos, BOTs, construções)
 function restart(){MAERUN=0;MASEEN.clear();vdClear();rsReset();hrtReset();if(QSN)for(const q in QSN)delete QSN[q];achFlushEnd(0);botClear();achRunReset();cmbClearState(CMB_S);CMB_MSG='';CMB_MSGT=0;cmbUI();MQ.pc=12;if(typeof heroReset=='function')heroReset(VRMS&&VRMS.v);SEC.done=0;FBS.ph=0;FBS.done=0;FBS.t=0;phObClear();xReset();BX.forEach(f=>{if(Array.isArray(f.sp))f.sp.forEach(m=>S.remove(m));if(f.b)S.remove(f.b)});SF.forEach(f=>S.remove(f.m));SF.length=0;LZ.forEach(m=>m.visible=false);BX.forEach(f=>{f.pm?pmRel(f.w):S.remove(f.w);f.r&&f.r.isMesh&&S.remove(f.r)});BX.length=0;p.stn=0;E.forEach(enRelE);E.length=0;dyClear();
-  Object.assign(p,{x:0,z:0,hp:100,att:0,dg:0,inv:0,dcd:0,bl:0,bh:0,ct:0,y:0,vy:0,blk:0,pl:0,ax:0});xApply();p.hp=PMX;VND.flt='';kills=0;dead=false;pj.visible=false;pst=100;an.alive=true;an.hp=an.max;an.mode=0;an.dash=0;an.en=100;prClear();CL.forEach(c=>S.remove(c.g));CL.length=0;MD.t=0;p.sh=0;p.kn=null;for(const k in CD)CD[k]=0;awClear();AWK=0;LV=1;LT=0;bigOn=0;bossOn=0;sp=0;bsp=0;mntOff(1);phmClear();PHM.lv=0;msClear(1);portClear();onClear();pal(0);HG.forEach(h=>S.remove(h.m));HG.length=0;palClear();al.shT=0;p.rh=0;AQ.length=0;ob=0;mnClear();totClear();NET.gh=0;pg.visible=true;p.shd=0;p.zmb=0;p.mk=0;RC.spd=(RACES[race].m.spd||1);NET.em={};epClear();rpvClear();vfxClear();DR.forEach(d=>S.remove(d.m));DR.length=0;al.dead=false;al.zombie=0;al.mk=0;al.hp=al.max;al.rv=0;al.g.scale.y=1;al.g.visible=false;if(!NET.on){al.dead=true;al.x=al.z=9999;al.hp=0}gear();$('over').style.display='none'}
+  Object.assign(p,{x:0,z:0,hp:100,att:0,dg:0,inv:0,dcd:0,bl:0,bh:0,ct:0,y:0,vy:0,blk:0,pl:0,ax:0});xApply();p.hp=PMX;VND.flt='';kills=0;dead=false;pj.visible=false;pst=100;an.alive=true;an.hp=an.max;an.mode=0;an.dash=0;an.en=100;prClear();CL.forEach(c=>S.remove(c.g));CL.length=0;MD.t=0;p.sh=0;p.kn=null;for(const k in CD)CD[k]=0;awClear();AWK=0;ARQ.fill(ARQM);ARQ[0]=0;ARQT.fill(0);ARQA=0;LV=1;LT=0;bigOn=0;bossOn=0;sp=0;bsp=0;mntOff(1);phmClear();PHM.lv=0;msClear(1);portClear();onClear();pal(0);HG.forEach(h=>S.remove(h.m));HG.length=0;palClear();al.shT=0;p.rh=0;AQ.length=0;ob=0;mnClear();totClear();NET.gh=0;pg.visible=true;p.shd=0;p.zmb=0;p.mk=0;RC.spd=(RACES[race].m.spd||1);NET.em={};epClear();rpvClear();vfxClear();DR.forEach(d=>S.remove(d.m));DR.length=0;al.dead=false;al.zombie=0;al.mk=0;al.hp=al.max;al.rv=0;al.g.scale.y=1;al.g.visible=false;if(!NET.on){al.dead=true;al.x=al.z=9999;al.hp=0}gear();$('over').style.display='none'}
 // tecla C: reinicia a fase e volta para a seleção de classe (só depois de morrer)
 function reset(){if(dead)openC()}
 
@@ -1750,7 +1750,7 @@ function upd(dt){vxPlayer(dt);{const dh=p.hp-p.lhp;if(dh>.001&&RC.heal>1)p.hp=Ma
   if(wb&&!p.blk&&p.att>0&&p.hit&&p.dg<=0&&(wi<2||wi==7||wi==8)&&!(p.c&&(p.c.m>=2.5||p.c.k=='G'))){p.att=0;p.mhq=null;p.ga=null;p.bcT=t}
   if(wb&&!p.blk&&p.att<=0&&p.dg<=0&&!(p.gbT>t)){p.blk=1;p.pw=W[wi].par?.25*TCHW:0;if(p.ga&&(wi<2||wi==7||wi==8))p.ga=null}
   if(!wb||p.att>0||p.dg>0)p.blk=0;
-  hold(dt);autoAtk();{const cSpd=cmbSpd();CDR=(1+(wi==11&&p.wf?0:XL.cd)+(RC.cd||0)+MAB.cd)*cSpd;for(const k in CD)CD[k]-=dt*CDR}if(RC.wrg&&!dead&&!NET.gh&&p.hp>0)p.hp=Math.min(PMX,p.hp+PMX*RC.wrg*dt);if(XL.rg&&!dead&&!NET.gh&&p.hp>0)p.hp=Math.min(PMX,p.hp+XL.rg*dt);if((RC.rg||MAB.rg)&&!dead&&!NET.gh&&p.hp>0)p.hp=Math.min(PMX,p.hp+PMX*(RC.rg+MAB.rg)*dt);pst=Math.min(100,pst+(wi==10?0:14)*dt);p.bs-=dt;p.br-=dt;p.knT-=dt;if(p.reg>0){p.reg-=dt;p.hp=Math.min(PMX,p.hp+3*dt)}anUpd(dt);projUpd(dt);holyUpd(dt);palHold(dt);palUpd(dt);orbUpd(dt);p.rh-=dt;p.act-=dt;aqUpd(dt);mnUpd(dt);tmUpd(dt);nHold(dt);allyUpd(dt);epUpd(dt);drUpd(dt);fxUpd(dt);corrUpd(dt);xamUpd(dt);TWS=0;awTick(dt);mqUpd(dt);TWS=0;trUpd(dt);pasTick(dt);auTick(dt);ccTick(dt);if(p.glide>0){p.glide-=dt;p.vy=Math.max(p.vy-2*dt,-1)}else p.vy-=26*dt;p.y+=p.vy*dt;if(p.hlv){p.x+=p.hlv.vx*dt;p.z+=p.hlv.vz*dt;bound(p)}
+  hold(dt);autoAtk();{const cSpd=cmbSpd();CDR=(1+(wi==11&&p.wf?0:XL.cd)+(RC.cd||0)+MAB.cd)*cSpd;for(const k in CD)CD[k]-=dt*CDR}if(RC.wrg&&!dead&&!NET.gh&&p.hp>0)p.hp=Math.min(PMX,p.hp+PMX*RC.wrg*dt);if(XL.rg&&!dead&&!NET.gh&&p.hp>0)p.hp=Math.min(PMX,p.hp+XL.rg*dt);if((RC.rg||MAB.rg)&&!dead&&!NET.gh&&p.hp>0)p.hp=Math.min(PMX,p.hp+PMX*(RC.rg+MAB.rg)*dt);pst=Math.min(100,pst+(wi==10?0:14)*dt);p.bs-=dt;p.br-=dt;p.knT-=dt;if(p.reg>0){p.reg-=dt;p.hp=Math.min(PMX,p.hp+3*dt)}anUpd(dt);projUpd(dt);holyUpd(dt);palHold(dt);palUpd(dt);orbUpd(dt);p.rh-=dt;p.act-=dt;aqUpd(dt);mnUpd(dt);tmUpd(dt);nHold(dt);allyUpd(dt);epUpd(dt);drUpd(dt);fxUpd(dt);corrUpd(dt);xamUpd(dt);TWS=0;awTick(dt);arwTick(dt);mqUpd(dt);TWS=0;trUpd(dt);pasTick(dt);auTick(dt);ccTick(dt);if(p.glide>0){p.glide-=dt;p.vy=Math.max(p.vy-2*dt,-1)}else p.vy-=26*dt;p.y+=p.vy*dt;if(p.hlv){p.x+=p.hlv.vx*dt;p.z+=p.hlv.vz*dt;bound(p)}
   if(p.y<=0){if(p.hlv){const h=p.hlv;p.hlv=null;h.cb()}if(p.vy<-5)puff(p.x,.1,p.z,9,0xcdb58a,2.6,1.6,.5,.16,.4);p.y=0;p.vy=0;p.tp=0;p.vg=0;p.mA=0;if(p.gsl){p.gsl=0;giantOn()}if(p.pl){p.pl=0;strike();hs=.08;shake=.7;if(wi==13&&p.c&&p.c.bm)trAirBoom()}}
   if(p.dg>0){p.dg-=dt;if(p.dg<=0&&TCHW>1)p.dgg=.14;p.x+=Math.sin(p.dir)*p.dv*dt;p.z+=Math.cos(p.dir)*p.dv*dt;if(wi==6&&p.mdh)mageDash()}
   else if(p.att>0){
@@ -2794,8 +2794,22 @@ function boom(x,z,r,m,kb,cmv,scmb){if(TWS)for(const e of E)if(e.hp>0&&Math.hypot
 // Arqueiro: tipos de flecha (△ ou 1–5 troca). Valem na rajada, no cone e na flecha do salto (esquiva).
 // comum +15% de dano · explosiva: área 2,4 m (chefes resistem) · atordoante: atordoa 0,55 s (chefe só fica lento) · perfurante: atravessa 2 a mais e voa mais rápido · envenenada: veneno sempre
 const ARW=[['➶','Flecha comum'],['💥','Flecha explosiva'],['💫','Flecha atordoante'],['➹','Flecha perfurante'],['☠️','Flecha envenenada']],ARWC=[0xffffff,0xff7a2a,0xffe27a,0xc8d0dc,0x5ac83a];var arw=0;
-function arwSet(n){if(n<0||n>=ARW.length)return;arw=n;toast(ARW[n][0]+' '+ARW[n][1]);hud();ring(p.x,p.z,1,ARWC[n])}
-function arwMod(o){if(wi!=3)return o;const k=arw;if(AWK>=3){if(k==1)o={...o,frg:1};else if(k==3)o={...o,pc:(o.pc||1)+1};else if(k==4)o={...o,pd:1}}if(k==0)return {...o,dmg:o.dmg*1.15};if(k==1)return {...o,dmg:o.dmg*.85,aoe:2.4,bx:1,burn:o.burn||1.5};if(k==2)return {...o,dmg:o.dmg*.85,stn:.55};if(k==3)return {...o,pc:(o.pc||1)+2,sp:(o.sp||30)*1.25,dmg:o.dmg*1.05};return {...o,dmg:o.dmg*.8,psn:1}}
+function arwSet(n){if(n<0||n>=ARW.length)return;if(n&&ARQ[n]<=0){toast('⏳ '+ARW[n][0]+' '+ARW[n][1]+': recarregando');return}ARQA=0;arw=n;toast(ARW[n][0]+' '+ARW[n][1]);hud();ring(p.x,p.z,1,ARWC[n])}
+// munição das flechas especiais: cada aljava tem ARQM flechas; a que não está em uso recarrega sozinha
+var ARQM=12,ARQ=[0,12,12,12,12],ARQT=[0,0,0,0,0],ARQA=0;
+// gasta uma flecha especial; se a aljava esvaziar, troca para a próxima que tiver flechas (ou a comum)
+function arwUse(){if(!arw||NET.gh)return;ARQ[arw]=Math.max(0,ARQ[arw]-1);if(!ARQ[arw]){ARQT[arw]=0;const o=arw;let n=0;for(let i=1;i<=4;i++){const k=1+((o-1+i)%4);if(ARQ[k]>0){n=k;break}}toast(ARW[o][0]+' acabou! → '+ARW[n][0]+' '+ARW[n][1]);arw=n;ARQA=n?0:1;ring(p.x,p.z,1,ARWC[n])}hud()}
+// recarga: aljava vazia volta cheia em 8 s; aljava pela metade ganha 1 flecha a cada 0,8 s (só as que não estão em uso)
+function arwTick(dt){if(wi!=3)return;let ch=0;for(let k=1;k<=4;k++){if(k==arw||ARQ[k]>=ARQM)continue;ARQT[k]+=dt;if(ARQ[k]==0){if(ARQT[k]>=8){ARQ[k]=ARQM;ARQT[k]=0;ch=1;if(ARQA&&!arw){arw=k;ARQA=0;toast(ARW[k][0]+' '+ARW[k][1]+' recarregada');ring(p.x,p.z,1,ARWC[k])}}}else if(ARQT[k]>=.8){ARQT[k]=0;ARQ[k]++;ch=1}}if(ch)hud()}
+// △: próxima flecha, pulando as aljavas vazias
+function arwCyc(){let n=arw;for(let i=0;i<5;i++){n=(n+1)%5;if(!n||ARQ[n]>0)break}arwSet(n)}
+// texto das aljavas no HUD
+function arwHud(){if(!ARQ)return '';return (arw?' '+ARQ[arw]+'/'+ARQM:'')+'  '+[1,2,3,4].filter(k=>k!=arw).map(k=>ARW[k][0]+(ARQ[k]?ARQ[k]:'⏳')).join(' ')}
+// botão do combo de um tiro do arqueiro: cada tipo de flecha conta como golpe diferente
+function arwB(b){return arw?b+'~'+arw:b}
+// aplica o efeito da flecha atual no tiro e gasta a munição
+function arwMod(o){const r=arwMod0(o);if(wi==3)arwUse();return r}
+function arwMod0(o){if(wi!=3)return o;const k=arw;if(AWK>=3){if(k==1)o={...o,frg:1};else if(k==3)o={...o,pc:(o.pc||1)+1};else if(k==4)o={...o,pd:1}}if(k==0)return {...o,dmg:o.dmg*1.15};if(k==1)return {...o,dmg:o.dmg*.85,aoe:2.4,bx:1,burn:o.burn||1.5};if(k==2)return {...o,dmg:o.dmg*.85,stn:.55};if(k==3)return {...o,pc:(o.pc||1)+2,sp:(o.sp||30)*1.25,dmg:o.dmg*1.05};return {...o,dmg:o.dmg*.8,psn:1}}
 // estocada em avanço até o alvo
 function stab(){const q=nearest(14),a=aim(q),D=q?Math.min(Math.hypot(q.x-p.x,q.z-p.z),9):6,sx=Math.sin(a),cz=Math.cos(a),cmv=cmbAction('STAB','S'),mul=cmbMul();let any=0;
   for(const e of E){if(e.hp<=0)continue;const rx=e.x-p.x,rz=e.z-p.z,pr=rx*sx+rz*cz;if(pr>-1&&pr<D+1&&Math.abs(rx*cz-rz*sx)<2){e.bleed=6;e.hp-=.8*mul;eHit(e,.34,.1);any=1}}
@@ -2809,8 +2823,8 @@ function command(){if(an.en<30)return toast('Animal sem energia');const q=neares
 function arch(){
   if(wi==3){
     if(p.bs>0)atk('L','S');
-    else if(p.bh>0){p.bh=0;if(!(CD.aw>0)){CD.aw=.25;arwSet((arw+1)%ARW.length)}}
-    else if(p.br>0&&CD.cone<=0){const a=aim(ptarget(14)),cmv=cmbAction('CONE','E');p.f=a;for(let i=-2;i<=2;i++)shot(a+i*.22,arwMod({dmg:.6,slow:3,cmv}));CD.cone=3.5;p.br=0;shake=.2}
+    else if(p.bh>0){p.bh=0;if(!(CD.aw>0)){CD.aw=.25;arwCyc()}}
+    else if(p.br>0&&CD.cone<=0){const a=aim(ptarget(14)),cmv=cmbAction('CONE'+arwB(''),arwB('E'));p.f=a;for(let i=-2;i<=2;i++)shot(a+i*.22,arwMod({dmg:.6,slow:3,cmv}));CD.cone=3.5;p.br=0;shake=.2}
     else if(p.bl>0&&CD.sh<=0)volley()
   }else if(wi==4){
     if(p.bs>0)atk('L','S');else if(p.bh>0)atk('H');
@@ -3129,7 +3143,7 @@ function palBlk(){if(p.bl>0){p.bl=0;if(!(CD.psp>0))palSpiral();else toast('Marte
 // ---- Arco em combo (3+3+3) e Monge
 const AQ=[];let ob=0,orbT=0;
 // Arqueiro: rajada de flechas em sequência (3+3+3)
-function volley(){const q=ptg(22);if(!q)return toast('Sem alvo');p.bl=0;const n=p.act>0?(p.ac%3)+1:1,cmv=cmbAction('VOLLEY#'+n,'L'),sp=cmbSpd();p.ac=n;p.act=1.1;p.f=aim(q);CD.sh=.34;for(let i=0,nv=AWK>=2?5:3;i<nv;i++)AQ.push({t:i*.07/sp,q,last:n==3&&i==nv-1,cmv})}
+function volley(){const q=ptg(22);if(!q)return toast('Sem alvo');p.bl=0;const n=p.act>0?(p.ac%3)+1:1,cmv=cmbAction('VOLLEY#'+n+arwB(''),arwB('L')),sp=cmbSpd();p.ac=n;p.act=1.1;p.f=aim(q);CD.sh=.34;for(let i=0,nv=AWK>=2?5:3;i<nv;i++)AQ.push({t:i*.07/sp,q,last:n==3&&i==nv-1,cmv})}
 // por quadro: dispara as flechas agendadas da rajada
 function aqUpd(dt){for(let i=AQ.length-1;i>=0;i--){const a=AQ[i];a.t-=dt;if(a.t<=0){AQ.splice(i,1);if(a.o){if(!dead&&!NET.gh)shot(a.an,{...a.o});continue}if(a.q.hp>0)shot(aim(a.q),arwMod({dmg:a.last?.9:.55,tg:a.q,sp:34,t:.8,psn:a.last&&Math.random()<.4?1:0,cmv:a.cmv,scmb:a.scmb}))}}}
 const glv=[faL,faR].map(f=>add(new THREE.SphereGeometry(.13,6,5),L(0xc03030),0,-.4,0,f)),band=add(new THREE.TorusGeometry(.22,.03,4,8),L(0xc03030),0,.1,0,hd);band.rotation.x=Math.PI/2;
@@ -7471,7 +7485,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão como .glb puro, sem base64/JSON (menos memória e CPU no celular)
-const SWV='1112c';
+const SWV='1112d';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};
