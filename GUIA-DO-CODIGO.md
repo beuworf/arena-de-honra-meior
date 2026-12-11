@@ -3,7 +3,7 @@
 Este guia explica como o jogo está organizado. Serve para quando você abrir o `index.html` e quiser
 entender ou mudar alguma coisa. Ele não substitui o código; mostra **onde procurar**.
 
-> **Dica principal:** o script do jogo está dividido em **63 seções numeradas (§01 … §63)**.
+> **Dica principal:** o script do jogo está dividido em **64 seções numeradas (§01 … §64)**.
 > No começo do script tem um índice com todas elas. Para pular para uma seção, procure (Ctrl+F) por `§34`,
 > por exemplo. Cada função também tem um comentário de uma linha logo acima dizendo o que ela faz.
 
@@ -43,7 +43,7 @@ Do começo para o fim:
 6. **BODY**: as telas em HTML (abertura, HUD, botões de toque, seleção de classe, menu, configurações,
    créditos, bestiário, lobby, ranking, pausa). Quase tudo é preenchido depois pelo JavaScript.
 7. **SCRIPT "Tela deitada à força"**: gira a imagem quando o celular está em pé.
-8. **three.js r128** (o motor 3D) e o **SCRIPT PRINCIPAL**, com as seções §01…§63.
+8. **three.js r128** (o motor 3D) e o **SCRIPT PRINCIPAL**, com as seções §01…§64.
 
 ---
 
@@ -219,6 +219,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 61 | Animais 3D | `QDM`, `qdLoad` |
 | 62 | Jogador caído no online | `ghDie`, `posStart` |
 | 63 | Animais do cenário e aquecimento | `AMB`, `ambBuild`, `preWarm` |
+| 64 | Despertares das classes (níveis 10/17/24/30; no arquivo fica antes da §63) | `AWL`, `AWT`, `AWK`, `awCheck`, `awStrike`, `awTick`, `awSlash` |
 
 ---
 

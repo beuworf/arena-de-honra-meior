@@ -7,7 +7,7 @@ Este projeto é o **Arena de Honra**, um action RPG de horda feito em um único
 
 - Tudo fica em `index.html`: CSS no `<style>`, HTML do HUD e dos menus, e um
   único IIFE em `<script>`. O script principal começa com um índice e é dividido em
-  seções numeradas (caixas `// ╔═══ … // ║ §NN TÍTULO`), de §01 a §63; dentro delas há
+  seções numeradas (caixas `// ╔═══ … // ║ §NN TÍTULO`), de §01 a §64; dentro delas há
   subseções `// ---- Nome`. Toda função de primeiro nível tem um comentário de uma linha acima.
   Ao criar um sistema novo, ponha-o na seção certa (ou crie uma seção nova e acrescente no índice
   e em `GUIA-DO-CODIGO.md`) e comente as funções novas do mesmo jeito.
@@ -92,6 +92,8 @@ Este projeto é o **Arena de Honra**, um action RPG de horda feito em um único
   `NET.on` for verdadeiro.
 - Abrir com `#dbg` no fim da URL expõe `window.__dbg` (jogador, inimigos,
   `spawn`, `hurt`) para testes automáticos.
+
+- Despertares das classes (§64): os níveis ficam em `AWL`, os nomes e descrições em `AWT[w]` (traduzir nos 5 idiomas ao mudar) e o nível atual em `AWK` (0 no PvP e no menu). Cada despertar entra no código como `if(AWK>=n&&wi==W)…` no próprio sistema da classe ou em `awStrike`/`awTick`; os projéteis novos usam os campos `rc`, `rt`, `frg` e `pd` do `projUpd`.
 
 ## Como testar
 

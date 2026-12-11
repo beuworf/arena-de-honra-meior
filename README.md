@@ -356,6 +356,12 @@ em **Configurações**.
   - **✕ possui o alvo:** o inimigo comum mais perto do espírito (até 10 m) ganha um círculo roxo e uma seta; ✕ possui esse inimigo e a câmera passa a seguir o corpo. ✕ de novo solta o corpo (ele se desfaz) e você volta a ser espírito; quando a possessão acaba ou o corpo cai, você também volta a ser espírito (3 s para possuir de novo). Possui o inimigo comum (chefes e especiais não); por 25 s ele luta a favor do grupo com os comandos do jogador (andar e ○/□ atacar, mirando o inimigo mais perto), não toma dano e fica com uma aura roxa. Com o corpo possuído: **○** é o ataque básico do inimigo (golpe com avanço curto, ou tiro nos que atacam de longe) e **□** o especial do tipo, com recarga mostrada na tela — **investida** (guerreiros, escudeiros e grandalhões), **rajada** de 3 tiros (arqueiros, feiticeiros, ninjas, atiradores e bruxos), **cura do grupo** (curandeiro) e **explosão** (kamikaze, encerra a possessão). Os abates contam no ranking e dão XP para quem caiu; depois dá para possuir outro.
   - Como espírito ou possuindo, se o **Necromante** marcar o jogador caído, ele volta na hora como **zumbi**.
 - **Novidades de 11/12:**
+  - **Despertares das classes:** nos níveis **10, 17, 24 e 30** cada classe desperta um poder novo, com tela de anúncio e um anel de aura em volta do herói (os outros jogadores do online também veem). Os cartões da seleção mostram os 4 despertares de cada classe. Não vale no PvP.
+    - **Guerreiros (Guardião, Disciplinado, Berserk):** o 3º golpe dos combos solta um corte de ar que voa e atravessa (azul, branco ou vermelho), e cada um evolui do seu jeito: onda do escudo e explosão dourada no Guardião, ricochete e leque de 5 cortes no Disciplinado, sangue contagioso, machados bumerangue e fúria rubra no Berserk.
+    - **Xamã:** o raio muda de cor e fica mais forte: azul (+3 m de alcance e estrondo), roxo (cadeia em 7 inimigos, totens em 5), dourado (raios do céu e lobo com trovão) e branco (triângulo elétrico entre 3 totens e cadeia em até 12). O dano base do raio também subiu.
+    - **Arqueiro:** flechas mais rápidas, rajada de 5, flechas especiais melhores e chuva de flechas. **Selvagem:** fera alfa, lança bumerangue, golpe em área do animal e vínculo selvagem. **Assassino:** leque de 5 facas, sombra gêmea, crítico pelas costas e execução sombria.
+    - **Mago:** magias maiores, elementos vivos, fusão de elementos (vapor, chama negra, gelo sombrio, miragem) e arquimago. **Paladino:** martelo que volta, chama que cura, onda de luz e juízo. **Monge:** onda e dragão de chi, tremor celeste e transe iluminado.
+    - **Necromante:** matilha maior, ossos explosivos, horda infernal e inimigos que levantam como zumbis. **Corrompido:** ondas triplas, olhar partido, poça corrompida e gigante ancestral. **Maquinista:** escudo ao consertar, munição especial, engrenagens afinadas e sobrecarga. **Armadilheiro:** bolso fundo, reação em cadeia, lâminas e pólvora e campo minado.
   - **Cada classe com o seu visual (modelos 3D):** chapéus, elmos, capas, aljava e bomba de verdade, modelos 3D livres (KayKit, CC0), presos à cabeça, às costas ou à cintura do herói e coloridos por classe:
     - **Guardião:** elmo de cavaleiro e capa azul. **Paladino:** elmo dourado e capa branca. **Mago:** chapéu de mago e capa roxa. **Necromante:** chapéu e capa escuros. **Caçador Assassino:** capa escura.
     - **Berserk:** gorro de urso. **Corrompido:** gorro de urso roxo. **Maquinista:** elmo de cobre. **Caçador Arqueiro:** aljava nas costas. **Armadilheiro:** bomba de fumaça na cintura. Capa só em quem combina; as outras classes seguem com a roupa de sempre.
@@ -570,7 +576,7 @@ principal do `index.html` tem um índice no começo e está dividido em 63 seç�
 
 ```
 index.html             o jogo inteiro (HTML + CSS + JS, three.js r128 e PeerJS via CDN)
-GUIA-DO-CODIGO.md      guia de leitura do código: arquivos, seções §01–§63, variáveis principais e receitas
+GUIA-DO-CODIGO.md      guia de leitura do código: arquivos, seções §01–§64, variáveis principais e receitas
 manifest.webmanifest   dados do app instalável
 icon.svg               ícone
 ohmygame.json          tipo do projeto para o OhMyGame
