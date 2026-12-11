@@ -26,6 +26,24 @@ são achados do zero para a meta abaixo.
   fora da faixa de ±10 é ajustada antes de mexer na curva das fases.
 - Corações (vidas extras) contam como parte do jogo: perder um coração e seguir na fase não é derrota.
 
+### Classes diretas × classes de estratégia (pedido do dono)
+
+Classe direta se joga bem só batendo, esquivando e usando as habilidades; classe de estratégia
+precisa de preparo (posicionar, montar, combinar). O robô simples joga uma classe direta quase como
+uma pessoa, mas joga uma de estratégia bem pior que quem a domina. Por isso elas são medidas de
+jeitos diferentes:
+
+| Tipo | Classes | Como mede | Faixa aceita |
+|---|---|---|---|
+| **Direta** | Guardião, Disciplinado, Berserk, Caçador Arqueiro, Caçador Selvagem, Paladino, Monge, Corrompido | robô simples | meta ±10 |
+| **Estratégia** | Caçador Assassino, Mago, Necromante, Xamã, Maquinista, Armadilheiro | robô **estratégico** (usa o kit direito: torretas e armadilhas antes da onda, totens em triângulo, troca de elemento, lacaios na frente, golpe pelas costas) **e** robô simples | estratégico: meta ±10 · simples: no mínimo meta −20 |
+
+- A classe de estratégia bem jogada fica na mesma faixa das diretas (não sobra de força), e jogada
+  de forma direta ainda é jogável (iniciante não fica travado), só que um pouco abaixo da meta.
+- O ajuste de força (`SBS0`/`LVK`) dessas classes é calibrado pelo robô **estratégico**.
+- A divisão da tabela pode ser trocada pelo dono; mudar uma classe de coluna só muda qual robô
+  manda no ajuste dela.
+
 ## 2. O que pode e o que não pode mudar
 
 **Pode mexer (combinado com o dono):**
@@ -66,7 +84,8 @@ mexendo no kit, **pergunte ao dono antes**.
 
 ## 4. Etapas (marcar no diário ao terminar cada uma)
 
-1. **Laboratório:** escrever `tools/lab-fases.js`, ligar no jogo as tabelas `FASEK`/`LVK` (com os
+1. **Laboratório:** escrever `tools/lab-fases.js` (robô simples para todas e robô estratégico
+   para as 6 classes de estratégia), ligar no jogo as tabelas `FASEK`/`LVK` (com os
    valores de hoje, sem mudar o jogo) e conferir que o robô vence e perde de verdade (taxa entre
    10% e 90% em alguma fase). Medir o estado típico de chegada.
 2. **Retrato de hoje:** Normal, 14 classes × 8 fases, ~6 partidas por casela (~670 partidas).
@@ -94,3 +113,5 @@ mexendo no kit, **pergunte ao dono antes**.
 - **11/12** — Plano combinado. Ajustes liberados pelo dono: inimigos por fase, força de cada
   classe e crescimento por nível. Meta e folga das classes anotadas como padrão (o dono não
   respondeu essas duas perguntas; dá para trocar). Próximo: etapa 1.
+- **11/12** — Dono pediu que classes diretas e de estratégia sejam medidas diferente: entrou a
+  tabela "Classes diretas × classes de estratégia" (seção 1) e o robô estratégico na etapa 1.
