@@ -1536,10 +1536,11 @@ function stgUpd(dt){const s=p.stg,st=Math.min(s.rem,34*dt),fx=Math.sin(p.f),fz=M
 // toque no celular: janelas de reflexo 60% maiores (parry, reflexo de projétil) e 0,14 s de folga depois da esquiva contando como esquiva perfeita
 const TCHW=matchMedia('(pointer:coarse)').matches?1.6:1;
 function atk(k,bo){if(!bo)softLock();if(wi==1&&k=='H'&&!bo&&p.y<=.2&&!(CD.stg>0)){const q=stgTgt();if(q){stinger(q);return}}
-  let q=null,bd=7;
-  for(const e of E){if(e.hp<=0)continue;const d=Math.hypot(e.x-p.x,e.z-p.z)-(wi==8&&p.y>.2&&e.lf>0?3:0);if(d<bd){bd=d;q=e}}
-  // Maquinista no PC (sem toque): sem virar sozinho para o inimigo, para a chave de fenda acertar a torreta que ele quer consertar
-  if(q&&!(wi==12&&!bo&&!SLK_ON))p.f=Math.atan2(q.x-p.x,q.z-p.z);else if(Math.hypot(mx,mz)>.2)p.f=Math.atan2(mx,mz);
+  // ajuda de mira do golpe: no toque, vira para o inimigo mais perto (7 m); no PC (sem toque) é bem mais suave: só puxa se o inimigo
+  // estiver quase na frente (~25° da direção que o jogador aponta) e a até 4 m; o Maquinista no PC não tem ajuda (a chave acerta a torreta certa)
+  const pcA=!bo&&!SLK_ON,ia=Math.hypot(mx,mz)>.2?Math.atan2(mx,mz):p.f;let q=null,bd=pcA?4:7;
+  for(const e of E){if(e.hp<=0)continue;const d=Math.hypot(e.x-p.x,e.z-p.z)-(wi==8&&p.y>.2&&e.lf>0?3:0);if(pcA){const ea=Math.atan2(e.x-p.x,e.z-p.z);if(Math.abs(Math.atan2(Math.sin(ea-ia),Math.cos(ea-ia)))>.44)continue}if(d<bd){bd=d;q=e}}
+  if(q&&!(wi==12&&pcA))p.f=Math.atan2(q.x-p.x,q.z-p.z);else if(Math.hypot(mx,mz)>.2)p.f=Math.atan2(mx,mz);
   const air=p.y>.2,seq0=p.ct>0?p.seq:'';p.seq=(seq0+k).slice(-3);if(TUT.on)tutAtk(k,seq0);p.k=k;p.n^=1;
   const w=W[wi];let c={...(k=='H'?w.H:w.L)};p.cl=null;p.mhq=null;
   let mv='W'+wi+':'+(air?'A':'')+k+(seq0?'>'+p.seq:'');
@@ -3048,7 +3049,7 @@ function palChgVis(k){if(k<0){if(PCH.m)PCH.m.visible=false;return}if(!PCH.m){PCH
   const m=PCH.m;m.visible=true;m.position.set(p.x,.1,p.z);m.scale.setScalar((4+3*k)*(.92+.08*Math.sin(t*14)));m.material.color.setHex(k>=1?0xffffff:0xffe27a);m.material.opacity=.3+.25*k;
   if(FXV&&Math.random()<.5+k*.4)puff(p.x+rnd(-.7,.7),.2,p.z+rnd(-.7,.7),1,k>=1?0xffffff:0xffe27a,.4,3+2*k,.5,.14,-.2)}
 // solta o porradão carregado do Paladino (○ segurado)
-function palCharge(k){const asp=(1+RC.as)*cmbSpd();let q=null,bd=8;for(const e of E){if(e.hp<=0)continue;const d=Math.hypot(e.x-p.x,e.z-p.z);if(d<bd){bd=d;q=e}}if(q)p.f=Math.atan2(q.x-p.x,q.z-p.z);
+function palCharge(k){const asp=(1+RC.as)*cmbSpd();const pcA=!SLK_ON,ia=Math.hypot(mx,mz)>.2?Math.atan2(mx,mz):p.f;let q=null,bd=pcA?4:8;for(const e of E){if(e.hp<=0)continue;const d=Math.hypot(e.x-p.x,e.z-p.z);if(pcA){const ea=Math.atan2(e.x-p.x,e.z-p.z);if(Math.abs(Math.atan2(Math.sin(ea-ia),Math.cos(ea-ia)))>.44)continue}if(d<bd){bd=d;q=e}}if(q)p.f=Math.atan2(q.x-p.x,q.z-p.z);else if(pcA&&Math.hypot(mx,mz)>.2)p.f=ia;
   const c={d:.42/asp,h:.5,r:4+3*k,m:(3+4*k)*W[7].dm,b:14,a:1,st:1+1.2*k,pf:'chg',pk:k};p.cmv=cmbAction('PALCHG','HOLD');cmbName(k>=.99?'Porradão Sagrado Máximo':'Porradão Sagrado');p.c=c;p.dur=p.att=c.d;p.ht=c.h;p.hit=0;p.lg=0;p.k='G';p.n^=1;p.seq='';p.hc=0;p.ct=0;p.bl=p.bh=p.bs=0;sl.scale.setScalar(1.7);sl.material.opacity=.8;sfx('swing')}
 // efeito extra na hora do impacto dos combos novos e do porradão (chamado no fim de strike)
 function palPf(c,any){const fx=Math.sin(p.f),fz=Math.cos(p.f);
