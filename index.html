@@ -2779,7 +2779,9 @@ const ERS={r:[1.1,.95,.9],c:[1.15,.8,1],b:[.85,1.15,1.4],k:[.9,1.1,1],e:[.85,1.1
 // parte física do dano de cada classe (Guardião … Armadilheiro): 1 = só físico, 0 = só mágico
 const PHS=[1,1,1,1,1,1,0,.5,1,.3,.5,.4,1,1];
 // multiplicador de dano que o inimigo e leva da classe atual
-function eRes(e){const r=ERS[e.k];if(!r)return 1;const ph=PHS[wi]??1;return ph*r[0]+(1-ph)*r[1]}
+// parte física do dano agora (o Xamã é todo mágico na forma humana — raio, totens — e todo físico como lobo)
+function phNow(){return wi==11?(p.wf?1:0):PHS[wi]??1}
+function eRes(e){const r=ERS[e.k];if(!r)return 1;const ph=phNow();return ph*r[0]+(1-ph)*r[1]}
 // dano extra do sexo no golpe final de cada combo (qualquer classe): ♂ +10% físico, ♀ +10% mágico (o tipo conta na resistência do inimigo)
 // a janela PAS.finT abre quando sai um combo com nome; nas classes sem combos (Mago, Necromante, Maquinista), a cada 3 acertos de combo
 function eSexB(e){if(!(PAS.finT>t))return 0;const r=ERS[e.k];return .1*(r?(sex?r[1]:r[0]):1)}
@@ -7485,7 +7487,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão como .glb puro, sem base64/JSON (menos memória e CPU no celular)
-const SWV='1112d';
+const SWV='1112e';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};
