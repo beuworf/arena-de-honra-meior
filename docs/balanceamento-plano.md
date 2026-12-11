@@ -75,11 +75,13 @@ uma pessoa, mas joga uma de estratégia bem pior que quem a domina. Por isso:
    para ajudar classe que fica fraca no fim sem mexer no começo.
 
 **Não mexe:** kit das classes (recargas, danos das habilidades, despertares), quantidade de
-inimigos, ondas, corações, itens e preços da loja, online e PvP. Se uma classe só ficar jogável
-mexendo no kit, **pergunte ao dono antes**.
+inimigos, ondas, corações, itens e preços da loja, online e PvP.
+**Exceção combinada:** se uma classe só ficar jogável mexendo no kit, pode mexer até ±20% no dano ou
+na recarga de habilidades dessa classe, anotando no diário e contando ao dono. Mais que isso: perguntar.
 
 ## 3. Como medir (laboratório `tools/lab-fases.js`)
 
+- O robô joga sempre com a raça **Humano** (neutra), decisão do dono.
 - Robô em Playwright que joga pelo jogador de verdade, sem desenhar a tela, com o tempo do jogo
   acelerado (`__T.step`). Três jeitos de jogar: **bom**, **estratégico** (só classes de
   estratégia) e **descuidado**.
@@ -121,6 +123,10 @@ mexendo no kit, **pergunte ao dono antes**.
    `docs/balanceamento-rodada11.md`, README ("Novidades"), AGENTS, publicação e zip. Pedir ao dono
    para jogar e dizer se a sensação bate.
 
+**Publicação:** só no fim (etapa 7). Até lá os valores ficam em `docs/bal11-tabelas.json` e no
+repositório de teste; o artefato, o zip do itch e o repositório principal só recebem o balanceamento
+pronto (decisão do dono).
+
 ## 5. Como continuar numa sessão nova
 
 1. Ler este arquivo inteiro e o diário abaixo.
@@ -141,4 +147,7 @@ mexendo no kit, **pergunte ao dono antes**.
 - **11/12** — Dono pediu para olhar o cooperativo também: entrou a seção "Cooperativo online" e a
   etapa 6.
 - **11/12** — Dono aprovou o plano e decidiu: online só um pouquinho mais fácil que o solo Normal
-  (+5 a +10 pontos de chegar à fase 9), quase imperceptível. Próximo: etapa 1.
+  (+5 a +10 pontos de chegar à fase 9), quase imperceptível.
+- **11/12** — Decisões do dono: robô joga de Humano; kit pode mudar até ±20% se a classe ficar
+  injogável (anotar aqui); publicar só no fim. Começo agendado para sábado 12/12 às 17h (Brasília),
+  quando o limite de uso reinicia. Próximo: etapa 1.
