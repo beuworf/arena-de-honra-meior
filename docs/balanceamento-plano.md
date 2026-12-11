@@ -33,6 +33,19 @@ entrar no primeiro de novo.
   vizinhas, aquela fase é aliviada (curva suave, sem picos).
 - Corações (vidas extras) contam como parte do jogo.
 
+### Cooperativo online (pedido do dono)
+
+Hoje o coop é sempre Normal, usa a mesma curva base do solo e escala só a **vida** (+25% por
+jogador a mais) e o **tamanho das ondas** (+50% por jogador a mais) — o dano dos inimigos não
+cresce com mais gente, e quem cai é revivido pelos aliados ou na troca de fase. Ele não é medido
+desde a rodada 5 (`docs/bal3-2p.json`…`bal5-2p.json`).
+
+Régua do coop: um grupo de robôs bons chega à fase 9 tão bem quanto o robô bom sozinho no Normal,
+ou um pouco mais fácil (reviver faz parte da graça); grupo descuidado continua morrendo cedo; passar
+de 2 para 3 jogadores não pode deixar nem mais fácil nem mais difícil. Ajustes só do lado dos
+inimigos: vida e quantidade por jogador e, se precisar, dano por jogador a mais (tabela
+`COOPK[n] = [vida, dano, ondas]`).
+
 ### Classes diretas × classes de estratégia (pedido do dono)
 
 Classe direta se joga bem só batendo, esquivando e usando as habilidades; classe de estratégia
@@ -100,7 +113,10 @@ mexendo no kit, **pergunte ao dono antes**.
    entre 30% e 80% de chegar à fase 9 com o robô bom/estratégico.
 5. **Fácil e Difícil:** achar `FASEK[Fácil]` e `FASEK[Difícil]` com 4 classes de referência
    (Guardião, Arqueiro, Mago, Necromante), depois conferir as 14 com poucas runs.
-6. **Verificação final:** rodada completa nas 3 dificuldades, relatório
+6. **Cooperativo:** com o Normal pronto, runs reais de 2 e 3 jogadores (vários navegadores na mesma
+   sala pelo servidor MQTT local, robô bom em cada um, classes sorteadas). Ajustar `COOPK` até
+   bater a régua do coop.
+7. **Verificação final:** rodada completa nas 3 dificuldades, relatório
    `docs/balanceamento-rodada11.md`, README ("Novidades"), AGENTS, publicação e zip. Pedir ao dono
    para jogar e dizer se a sensação bate.
 
@@ -120,4 +136,6 @@ mexendo no kit, **pergunte ao dono antes**.
   estratégico para as 6 de estratégia).
 - **11/12** — Dono trocou a meta de porcentagem por fase pelo objetivo "jogando bem, qualquer
   classe chega à fase 9 com um pouco de dificuldade; sem esforço, morre em qualquer fase". O plano
-  passou a medir runs completas com robô bom × descuidado (régua na seção 1). Próximo: etapa 1.
+  passou a medir runs completas com robô bom × descuidado (régua na seção 1).
+- **11/12** — Dono pediu para olhar o cooperativo também: entrou a seção "Cooperativo online" e a
+  etapa 6. Próximo: etapa 1.
