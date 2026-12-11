@@ -1301,7 +1301,7 @@ var LKE=0,LKS=0;function lkUI(){const el=APV.on&&$('apl')?$('apl'):$('lkp');if(!
 function lkSet(k,v,d){if(k=='f5'){F5O=F5O?0:1;try{localStorage.setItem('arena_f5o',F5O)}catch(e){}lkUI();return}if(k=='cl'){LKE=((v%W.length)+W.length)%W.length;lkUI();return}const o=lkGet(LKE),L=LKW[LKE];const n=k=='a'?(L&&L.a.length||1):k=='b'?(L&&L.b?L.b.length:1):k=='ou'?LKO.length:k=='ar'?ARMN.length+1:k=='st'?STI.length+1:LKC.length;let i=((v%n)+n)%n;const lockMsg=j=>{toast('🔒 Precisa da conquista "'+lkAchNm(lkReq(k,j,LKE))+'"');sfx('pick')};
   if(d){let j=i,c=0;while(!lkOk(k,j,LKE)&&c<n){j=((j+d)%n+n)%n;c++}if(j===o[k]&&c>0)return lockMsg(i);i=j}else if(!lkOk(k,i,LKE))return lockMsg(i);o[k]=i;LK[LKE]=o;lkSave();if(LKE==wi)lkRefresh();lkUI()}
 // reaplica a aparência no herói e avisa os outros jogadores no online
-function lkRefresh(){lkApply(wi);const v=VRMS.v;if(v&&v.hero){heroCloth(v,cls<0&&APV.on?clsOf(APV.w):cls)}if(NET.on)npres({lk:lkStr(wi)})}
+function lkRefresh(){lkApply(wi);const v=VRMS.v;if(v&&v.hero){heroCloth(v,cls<0&&APV.on?clsOf(APV.w):cls);heroClsAcc(v,cls<0?(APV.on?APV.w:-1):wi)}if(NET.on)npres({lk:lkStr(wi)})}
 // abre/fecha o painel antigo de aparência
 function lkOpen(on,fromSet){const el=$('lkp');if(!el)return;if(on){LKS=fromSet?1:0;LKE=wi}el.style.display=on?'flex':'none';if(on)lkUI();else if(LKS)setUI()}
 // ===== Aparência na seleção de classe (solo): etapa 4, opções à esquerda e o herói 3D de verdade à direita =====
@@ -1312,7 +1312,7 @@ function apGo(w,pv){MAEV=0;APV.on=1;APV.w=w;APV.pv=pv;APV.cv=null;stg=4;csel=0;w
 // monta o herói 3D da prévia com a classe que está sendo escolhida
 function apHero(){const c0=cls;cls=clsOf(APV.w);try{if(typeof vrmClass=='function'&&VRMS.boot)vrmClass()}catch(e){}cls=c0;APV.cv=null;try{lkApply(APV.w)}catch(e){}}
 // garante que a prévia 3D está com a roupa e os acessórios da classe certa
-function apFix(){const v=VRMS.v;if(v&&v.hero&&APV.cv!==v){APV.cv=v;try{outfit(v,clsOf(APV.w));heroCloth(v,clsOf(APV.w))}catch(e){}}try{vrmShow()}catch(e){}}
+function apFix(){const v=VRMS.v;if(v&&v.hero&&APV.cv!==v){APV.cv=v;try{outfit(v,clsOf(APV.w));heroCloth(v,clsOf(APV.w));heroClsAcc(v,APV.w)}catch(e){}}try{vrmShow()}catch(e){}}
 // desenha o painel da etapa de aparência (armas, roupas, cores)
 function apUI(){const el=$('cls');el.classList.add('ap');$('ct').textContent='Aparência: '+W[APV.w].n;$('sxr').innerHTML='';$('cc').innerHTML='<div id="apl"></div>';lkUI();$('bk').style.display='block'}
 // sai do modo de aparência
@@ -7458,7 +7458,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão como .glb puro, sem base64/JSON (menos memória e CPU no celular)
-const SWV='1112a';
+const SWV='1112b';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};
@@ -7472,7 +7472,7 @@ async function vrmParse(buf){await vrmLibs();const g=await new Promise((ok,no)=>
   v.scene.rotation.y=Math.PI;const h=new THREE.Box3().setFromObject(v.scene).getSize(new THREE.Vector3()).y||1.6;v.scene.scale.setScalar(1.9/h);
   v.scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>{if(m.uniforms&&m.uniforms.color&&!m.userData.c0){m.userData.c0=m.uniforms.color.value.clone();if(m.uniforms.shadeColor)m.userData.s0=m.uniforms.shadeColor.value.clone()}})});return v}
 // usa modelo VRM
-function vrmUse(v,own){if(VRMS.v&&VRMS.v!==v)pg.remove(VRMS.v.scene);pg.add(v.scene);VRMS.v=v;VRMS.own=own;outfit(v,own?-1:cls);heroCloth(v,cls);vrmShow();
+function vrmUse(v,own){if(VRMS.v&&VRMS.v!==v)pg.remove(VRMS.v.scene);pg.add(v.scene);VRMS.v=v;VRMS.own=own;outfit(v,own?-1:cls);heroCloth(v,cls);heroClsAcc(v,own||cls<0?-1:wi);vrmShow();
   vst('Modelo: '+((v.meta&&v.meta.title)||'sem nome')+((v.meta&&v.meta.author)?' ('+v.meta.author+')':'')+(own?' · próprio da classe':''))}
 // carrega VRM do usuário
 async function vrmLoad(buf){const v=await vrmParse(buf);if(VRMS.cv&&VRMS.cv!==v)try{pg.remove(VRMS.cv.scene);THREE.VRMUtils.deepDispose(VRMS.cv.scene)}catch(e){}VRMS.cv=v;vrmUse(v,0)}
@@ -7653,10 +7653,10 @@ function armApply(v,k){if(!v||!v.hero)return;k=k|0;if(v.armK===k&&(k==0||v.arm))
   Promise.all([armBase(),armSet(id)]).then(()=>{if(v.armK!==k)return;const G=armFit(v,id),bm=armBody(v);if(!G||!bm)return;v.arm=G.map(o=>{const m=new THREE.SkinnedMesh(o.g,ARM.mat);m.frustumCulled=false;m.castShadow=true;m.userData.arm=1;bm.parent.add(m);m.bind(bm.skeleton,bm.bindMatrix);return m});
     armHide(v)}).catch(e=>console.warn('armadura',e))}
 // com armadura: roupa simples por baixo e sem cabelo (o capacete cobre)
-function armHide(v){v.armOn=1;for(const pk in v.parts)v.parts[pk].forEach(o=>o.visible=HP4.includes(pk));for(const n in v.hair)v.hair[n].visible=false}
-function armOff(v){if(v.arm){v.arm.forEach(m=>m.parent&&m.parent.remove(m));v.arm=null}if(v.armOn){v.armOn=0}v.armK=0}
+function armHide(v){v.armOn=1;for(const pk in v.parts)v.parts[pk].forEach(o=>o.visible=HP4.includes(pk));for(const n in v.hair)v.hair[n].visible=false;if(v.cac)for(const g of v.cac)if(g.userData.hat)g.visible=false}
+function armOff(v){if(v.arm){v.arm.forEach(m=>m.parent&&m.parent.remove(m));v.arm=null}if(v.armOn){v.armOn=0;if(v.cac)heroAccVis(v)}v.armK=0}
 // cabelo do herói
-function heroHair(v){const hs=HHAIR[race][sex?1:0],hood=v.parts.R_Hood&&v.parts.R_Hood[0].visible;for(const n in v.hair)v.hair[n].visible=hs.includes(n)&&(!hood||n=='Hair_Beard')&&!v.armOn}
+function heroHair(v){const hs=HHAIR[race][sex?1:0],hood=v.parts.R_Hood&&v.parts.R_Hood[0].visible||v.hatOn;for(const n in v.hair)v.hair[n].visible=hs.includes(n)&&(!hood||n=='Hair_Beard')&&!v.armOn}
 // roupa da classe (c<0: menu, roupa de camponês sem tingir)
 function heroCloth(v,c,lk){if(!v||!v.hero)return;const [ps,col,amt]=HOUT[c]||HOUTN;for(const k in v.parts)v.parts[k].forEach(o=>o.visible=ps.includes(k));
   for(const k of['RoupaR','RoupaP']){const m=v.mats[k];if(m){m.userData.u.uCls.value.setHex(col);m.userData.u.uAmt.value=amt}}if(c>=0)lkCloth(v,lk||(v===VRMS.v||!VRMS.v?lkGet(wi):null));heroHair(v)}
@@ -8222,7 +8222,7 @@ function bowIK(v){const a=v.A.bow,B=v.B,lo=B.LeftLowerArm,lu=B.LeftUpperArm,le=B
 function avGrip(g,R,r){heroArms(g.hv,g.w,g,R.sw,R.sw2,R.sh2,-(r?(r.vy??r.y)||0:0)/(g.scale.y||1))}
 // herói 3D de jogador remoto
 function avHero(g,pr){const sx=pr.sx?1:0,v0=HERO.g[sx];if(!v0){if(VRV&&!HERO.p[sx]&&typeof heroGet=='function')heroGet(sx).catch(()=>{});return}if(!THREE.SkeletonUtils)return;
-  const v=heroClone(v0),w=g.w,c=clsOf(w),sv={race,sex};race=g.rc%RN;sex=sx;try{heroRace(v);heroCloth(v,c,lkParse(g.lk))}finally{race=sv.race;sex=sv.sex}
+  const v=heroClone(v0),w=g.w,c=clsOf(w),sv={race,sex};race=g.rc%RN;sex=sx;try{heroRace(v);heroCloth(v,c,lkParse(g.lk));heroClsAcc(v,w)}finally{race=sv.race;sex=sv.sex}
   v.w=w;g.add(v.scene);v.scene.position.y=v.dy||0;g.hv=v;const R=g.R;R.body.visible=R.legL.visible=R.legR.visible=false}
 // animação do herói remoto
 function avHeroAnim(r,v,dt,spd){if(!v.A)return;const g=v.scene.parent,y=(r.vy??r.y)||0,ak=r.ak,s={w:v.w,att:ak&&r.alive?Math.max(0,r.atT||0):0,dur:ak?ak.dur||.4:1,ht:ak?ak.ht:.4,k:ak?ak.k:'L',cl:ak?ak.cl:'',spd,air:y>.2,dg:!!r.dg,blk:r.blk,dead:!r.alive,
@@ -8386,6 +8386,35 @@ function posAI(e,dt){const peer=e.pss,me=peer===NET.mid,r=me?null:NET.rp.find(q=
   if((I.a||0)>e.pa0&&e.rng){e.pa0=I.a;posShoot(e,peer,0)}
   if((I.a||0)>e.pa0){e.pa0=I.a;e.wind=.25;e.sw=.25;{const q=posNear(e,5);if(q){const dx=q.x-e.x,dz=q.z-e.z,d=Math.hypot(dx,dz)||.01,st=Math.min(Math.max(0,d-1.3),2.2);e.x+=dx/d*st;e.z+=dz/d*st;bound(e)}}{let q=null,bd=3.2;for(const o of E){if(o===e||o.hp<=0||o.pss)continue;const d=Math.hypot(o.x-e.x,o.z-e.z);if(d<bd){bd=d;q=o}}if(q)e.g.rotation.y=Math.atan2(q.x-e.x,q.z-e.z)}const f=e.g.rotation.y,fx=Math.sin(f),fz=Math.cos(f);let n=0;
     for(const o of E){if(o===e||o.hp<=0||o.pss)continue;const dx=o.x-e.x,dz=o.z-e.z,d=Math.hypot(dx,dz)||.01;if(d<2.6&&(dx*fx+dz*fz)/d>-.2){const a=1.4+e.dm*.05;o.hp-=a;if(o.hq!==undefined)o.hq-=a;if(o.dlh!==undefined)o.dlh-=a;o.fl=.12;o.kx=dx/d*7;o.kz=dz/d*7;dmgNum(o,a);stAdd(peer,o,a);n++}}if(n){shake=Math.max(shake,.1);sfx('hit')}}}
+// ---- Acessórios 3D das classes (chapéus, elmos e capas do "KayKit Character Pack: Adventurers", Kay Lousberg, CC0): modelos/acessorios.json
+// no formato de equip.json, nas unidades do KayKit com a origem no osso (cabeça ou peito). Cada classe tem [peça, osso, tinta] (CACC);
+// 'q' é a aljava e 'b' a bomba de fumaça do equip.json (osso 'h' cabeça, 'c' peito, 'q' quadril). Elmo/chapéu escondem o cabelo (menos a barba) e somem com armadura (que tem capacete).
+var XAG={ok:0,g:{},q:new Set(),m:{}};
+const CACC={0:[['aKnightHelm','h',0xffffff],['aKnightCape','c',0x3a5ad8]],2:[['aBarbHat','h',0xffffff]],3:[['q','c',0xffffff]],5:[['aRogueCape','c',0x3a3a48]],
+  6:[['aMageHat','h',0xffffff],['aMageCape','c',0x7a4ad8]],7:[['aKnightHelm','h',0xffe7a0],['aKnightCape','c',0xfff0c8]],9:[['aMageHat','h',0x6a5a7a],['aMageCape','c',0x3e3050]],
+  10:[['aBarbHat','h',0xc890ff]],12:[['aKnightHelm','h',0xd08850]],13:[['b','q',0xffffff]]}; // capa só em quem combina (Guardião, Assassino, Mago, Paladino, Necromante)
+function acMat(c){return XAG.m[c]||(XAG.m[c]=new THREE.MeshLambertMaterial({color:c,vertexColors:true,side:THREE.DoubleSide}))}
+(async()=>{try{await window.__late;const r=await fetch('modelos/acessorios.json');if(!r.ok)return;const J=await r.json(),d=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+  for(const k in J.m){const [p,n,c,x]=J.m[k],P=new Int16Array(d(p)),N=new Int8Array(d(n)),C=new Uint8Array(d(c)),pf=new Float32Array(P.length),nf=new Float32Array(N.length),cf=new Float32Array(C.length);
+    for(let i=0;i<P.length;i++){pf[i]=P[i]/1e4;nf[i]=N[i]/127;cf[i]=C[i]/255}
+    if(/Cape$/.test(k))for(let i=0;i<cf.length;i+=3){const l=Math.min(1,(cf[i]*.3+cf[i+1]*.59+cf[i+2]*.11)*1.9+.12);cf[i]=cf[i+1]=cf[i+2]=l} // capa em cinza: a cor vem da classe
+    const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(pf,3));q.setAttribute('normal',new THREE.BufferAttribute(nf,3));q.setAttribute('color',new THREE.BufferAttribute(cf,3));q.setIndex(new THREE.BufferAttribute(new Uint16Array(d(x)),1));q.computeBoundingSphere();XAG.g[k]=q}
+  for(let i=0;i<60&&!(WG.kQuiver&&WG.kQuiver.attributes.position);i++)await new Promise(r=>setTimeout(r,200)); // espera a aljava/bomba do equip.json
+  XAG.ok=1;for(const v of XAG.q)heroClsAcc(v,v.cw);XAG.q.clear()}catch(e){console.warn('acessórios',e)}})();
+// veste os acessórios da classe w no herói v (w<0: nenhum)
+function heroClsAcc(v,w){if(!v||!v.hero||!v.B||!v.B.Head)return;v.cw=w;if(!XAG.ok){XAG.q.add(v);return}
+  if(v.cac&&v.cacW===w){heroAccVis(v);return}if(v.cac)v.cac.forEach(o=>o.parent&&o.parent.remove(o));v.cac=[];v.cacW=w;v.hatOn=0;
+  const ch=v.B.UpperChest||v.B.Chest||v.B.Spine;
+  for(const [k,b,c] of CACC[w]||[]){const g=new THREE.Group();g.rotation.y=Math.PI;g.userData.racc=1;let m;
+    if(k=='q'||k=='b'){const G=WG[k=='q'?'kQuiver':'kSmoke'];if(!G||!G.attributes.position)continue;m=new THREE.Mesh(G,acMat(c));
+      if(k=='q'){m.scale.setScalar(.55);m.position.set(.07,.06,-.19);m.rotation.set(.3,0,-.5)}else{m.scale.setScalar(.42);m.position.set(.15,-.02,.12)}}
+    else{const G=XAG.g[k];if(!G)continue;m=new THREE.Mesh(G,acMat(c));
+      if(b=='h'){const H={aKnightHelm:[.18,.045,-.01],aBarbHat:[.18,.06,0],aMageHat:[.17,.07,0]}[k]||[.18,.05,0];m.scale.setScalar(H[0]);m.position.set(0,H[1],H[2]);g.userData.hat=1;v.hatOn=1}
+      else{m.scale.set(.44,.72,.5);m.position.set(0,.09,-.02)}}
+    m.frustumCulled=false;m.castShadow=true;g.add(m);(b=='h'?v.B.Head:b=='q'?(v.B.Hips||ch):ch).add(g);v.cac.push(g)}
+  heroAccVis(v)}
+// com armadura (tem capacete), some o chapéu/elmo da classe; o cabelo some com chapéu/elmo
+function heroAccVis(v){if(!v.cac)return;let hat=0;for(const g of v.cac)if(g.userData.hat){g.visible=!v.armOn;if(g.visible)hat=1}v.hatOn=hat;heroHair(v)}
 // necromante: passiva — a cada 10 abates, 3 zumbis próprios surgem e atacam os inimigos por perto
 var NKC=0;function necKill(){if(wi!=9||NET.gh)return;NKC++;if(NKC<10)return;NKC=0;for(let i=0;i<3;i++){const a=i/3*PI2+p.f,x=p.x+Math.sin(a)*2,z=p.z+Math.cos(a)*2,g=mkMin('z');S.add(g);TM.push({k:'zz',x,z,t:12,cd:.3,g,f:a});ring(x,z,1.2,0x7cff8a);g.position.set(x,0,z);necFx(x,z,g,1)}puff(p.x,1,p.z,20,0x7cff8a,5,4,.6,.15);toast('🧟 Passiva: 3 zumbis se levantaram!')}
 // carregamento em duas etapas: a abertura espera só o herói do sexo escolhido; o resto baixa com o menu já na tela (window.__late),
