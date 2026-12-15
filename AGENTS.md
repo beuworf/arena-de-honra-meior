@@ -93,7 +93,7 @@ Este projeto é o **Arena de Honra**, um action RPG de horda feito em um único
 - Abrir com `#dbg` no fim da URL expõe `window.__dbg` (jogador, inimigos,
   `spawn`, `hurt`) para testes automáticos.
 
-- Despertares das classes (§64): os níveis ficam em `AWL`, os nomes e descrições em `AWT[w]` (traduzir nos 5 idiomas ao mudar) e o nível atual em `AWK` (0 no PvP e no menu). Cada despertar entra no código como `if(AWK>=n&&wi==W)…` no próprio sistema da classe ou em `awStrike`/`awTick`; os projéteis novos usam os campos `rc`, `rt`, `frg` e `pd` do `projUpd`.
+- Despertares das classes (§64): os níveis ficam em `AWL`, os nomes e descrições em `AWT[w]` (traduzir nos 5 idiomas ao mudar) e o nível atual em `AWK` (0 no PvP e no menu). Cada despertar entra no código como `if(AWK>=n&&wi==W)…` no próprio sistema da classe ou em `awStrike`/`awTick`; os projéteis novos usam os campos `rc`, `rt`, `frg` e `pd` do `projUpd`. Os despertares 40–90 (AWK 5..10) ficam em `AWT2` (entra no fim de `AWT`) e passam por `awStrike2`, `awKill2`, `awTick2`, `awFoe` (golpe chegando), `awHurt`/`awLow`/`awSave` (dano recebido, vida baixa, queda), `awDK` (multiplicador do dano do jogador, dentro de `pasMul`) e `awSpd`; o que é "1 vez por fase" usa `awOnce(k)`. O nível máximo é 99 (`xGain`), que mostra `awLegend`.
 
 ## Como testar
 

@@ -151,3 +151,6 @@ pronto (decisão do dono).
 - **11/12** — Decisões do dono: robô joga de Humano; kit pode mudar até ±20% se a classe ficar
   injogável (anotar aqui); publicar só no fim. Começo agendado para sábado 12/12 às 17h (Brasília),
   quando o limite de uso reinicia. Próximo: etapa 1.
+- **15/12** — O agendamento de sábado não chegou a rodar (nada da etapa 1 foi feito). Antes do
+  balanceamento, o dono pediu e entraram os **despertares dos níveis 40 a 90** (6 por classe) e o
+  **nível máximo 99** (Lenda, sem poder). O balanceamento mede o jogo já com eles. Próximo: etapa 1.

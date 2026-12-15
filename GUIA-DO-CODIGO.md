@@ -219,7 +219,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 61 | Animais 3D | `QDM`, `qdLoad` |
 | 62 | Jogador caído no online | `ghDie`, `posStart` |
 | 63 | Animais do cenário e aquecimento | `AMB`, `ambBuild`, `preWarm` |
-| 64 | Despertares das classes (níveis 10/17/24/30; no arquivo fica antes da §63) | `AWL`, `AWT`, `AWK`, `awCheck`, `awStrike`, `awTick`, `awSlash` |
+| 64 | Despertares das classes (níveis 10/17/24/30/40/50/60/70/80/90) e Lenda do nível 99; no arquivo fica antes da §63 | `AWL`, `AWT`, `AWT2`, `AWK`, `awCheck`, `awStrike`, `awStrike2`, `awTick`, `awTick2`, `awFoe`, `awHurt`, `awSave`, `awDK`, `awLegend` |
 
 ---
 
