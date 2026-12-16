@@ -23,10 +23,10 @@
 <meta name="apple-mobile-web-app-title" content="Arena de Honra">
 <title>Arena de Honra</title>
 <meta name="description" content="Action RPG de horda em 3D low-poly no navegador, com 8 classes, 8 raças e multiplayer online.">
-<meta name="theme-color" content="#141519">
+<meta name="theme-color" content="#2e2924">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alegreya+Sans:wght@500;700;800&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -352,6 +352,74 @@ html.frot body{position:fixed;left:0;top:0;width:var(--fw,100vh);height:var(--fh
 #awk p{margin:0;color:#fff;font-size:clamp(13px,2.2vw,17px);line-height:1.35}
 @keyframes awIn{0%{opacity:0;transform:translateX(-50%) scale(.6)}8%{opacity:1;transform:translateX(-50%) scale(1.08)}14%{transform:translateX(-50%) scale(1)}86%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1)}}
 .cb .awl{display:block;font-style:normal;font-size:10.5px;color:#ffd35a;opacity:.92;margin-top:4px;line-height:1.3}
+
+/* ══ Tema "Ferro e areia" (16/12): a interface vem do mundo do jogo — placas de ferro batido da arena, areia do chão e
+   o pixel dos cenários. Cantos de pixel (borda dura sem canto, feita com sombras), chanfro em duas faixas no lugar de degradê,
+   sombra dura sem desfoque. Cinzel só nos títulos (é a letra do logo); texto e números em Alegreya Sans (números de largura fixa). */
+:root{--iron:#2e2924;--iron-hi:#40382f;--soot:#1a1511;--sand:#d8b06a;--sand-dk:#9c7535;--blood:#a3301f;--bone:#eee3cc;--bone-dim:#b3a78f;
+  --fb:'Alegreya Sans',system-ui,sans-serif;--fn:'Alegreya Sans',system-ui,sans-serif;
+  --ink:var(--bone);--muted:var(--bone-dim);--gold:var(--sand);--gold-hi:#ecca85;--gold-dk:var(--sand-dk);--ink-border:var(--soot);--bg:#14100d;--bg3:#2a2520;
+  --stone-card:linear-gradient(180deg,var(--iron-hi) 0 2px,var(--iron) 2px);
+  --gold-grad:linear-gradient(180deg,#ecca85 0 2px,var(--sand) 2px calc(100% - 4px),var(--sand-dk) calc(100% - 4px));
+  --stone-scrim:repeating-conic-gradient(#28231f 0 25%,#2b2622 0 50%) 0 0/4px 4px;
+  --px:0 -2px 0 var(--soot),0 2px 0 var(--soot),-2px 0 0 var(--soot),2px 0 0 var(--soot);
+  --px-drop:0 -2px 0 var(--soot),0 2px 0 var(--soot),-2px 0 0 var(--soot),2px 0 0 var(--soot),0 6px 0 rgba(10,7,5,.55)}
+html,body{font-family:var(--fb)}
+/* placas: botões do menu, filtros, botões das telas, voltar, cartões de classe */
+.mi,.bf,.btn,.bk,.cb{border:0!important;border-radius:0!important;background:var(--stone-card);box-shadow:var(--px-drop)!important;text-shadow:none;font-family:var(--fb)}
+.mi:hover,.bf:hover,.btn:hover,.bk:hover,.cb:hover{filter:none;transform:none;background:linear-gradient(180deg,#524840 0 2px,var(--iron-hi) 2px)}
+.mi.on,.bf.on,.btn.on,.cb.on{background:var(--gold-grad)!important;color:var(--soot)!important;box-shadow:var(--px-drop)!important}
+.mi:active,.bf:active,.btn:active,.bk:active{transform:translateY(2px);box-shadow:var(--px)!important}
+.mi:focus-visible,.btn:focus-visible,.bk:focus-visible,.bf:focus-visible,.cb:focus-visible{outline:2px solid var(--bone);outline-offset:4px}
+/* menu: uma ação principal, os modos online numa fileira, o resto pequeno e quieto */
+#mb:not(.sub){display:grid;grid-template-columns:repeat(6,1fr);gap:8px 8px;width:min(470px,calc(var(--vw,1vw)*92))}
+#mb:not(.sub)>.mi{grid-column:span 3;padding:7px 8px;font-size:14px;font-weight:700}
+#mb:not(.sub)>.mi.rj,#mb:not(.sub)>[data-m="0"]{grid-column:1/-1}
+#mb:not(.sub)>[data-m="0"]{padding:12px 16px;font-size:21px;font-weight:800;letter-spacing:.01em}
+#mb:not(.sub)>[data-m="1"],#mb:not(.sub)>[data-m="2"],#mb:not(.sub)>[data-m="3"]{grid-column:span 2;padding:9px 6px;font-size:15px}
+#mb:not(.sub)>[data-m="8"]{grid-column:1/-1;background:none!important;box-shadow:none!important;color:var(--bone-dim);font-weight:500;padding:3px}
+#mb:not(.sub)>[data-m="8"].on{color:var(--sand)!important;text-decoration:underline;text-underline-offset:4px}
+#mb .msh{font-family:var(--fb);font-size:14px;color:var(--bone-dim);opacity:1}
+/* telas cheias (conquistas, bestiário, configurações): fundo de ferro com pontilhado de pixel */
+#bst,#ach,#set{background:var(--stone-scrim)}
+#mt2,#mt3,.mt3{color:var(--bone);text-shadow:0 3px 0 var(--soot);letter-spacing:.03em}
+/* conquistas */
+.ac,.bc{border:0!important;border-radius:0!important;background:var(--iron);box-shadow:var(--px-drop)!important}
+.ac{border-left:6px solid #5c5248!important;padding-left:11px}
+.ac:has(.r1){border-left-color:#4f86a8!important}.ac:has(.r2){border-left-color:#8a63b8!important}.ac:has(.r3){border-left-color:var(--sand)!important}.ac:has(.r4){border-left-color:var(--blood)!important}
+.ac.on{background:linear-gradient(180deg,#4a3f2c 0 2px,#3a3226 2px)!important}
+.ac-c{text-transform:none;letter-spacing:0;font-weight:500;color:var(--bone-dim)}
+.ac-r,.ac-r[class*=r]{background:none!important;border:0!important;padding:0!important;font-size:12px;font-weight:700}
+.ac-r.r0{color:#b9ad98!important}.ac-r.r1{color:#7fb6d8!important}.ac-r.r2{color:#b993e6!important}.ac-r.r3{color:var(--sand)!important}.ac-r.r4{color:#e0624d!important}
+.ac-bar,#achBar{height:6px;border-radius:0!important;border:0!important;background:var(--soot)!important}
+.ac-bar i,.ac.on .ac-bar i,#achBarI{border-radius:0;background:repeating-linear-gradient(90deg,var(--sand) 0 6px,transparent 6px 8px)!important}
+#achTop{color:var(--bone)}
+/* aviso de conquista */
+#achPop{border-radius:0!important;border:0!important;background:var(--iron)!important;box-shadow:var(--px-drop)!important}
+#achPop .ap-i{border-radius:0;border:0;background:var(--soot)}
+#achPop .ap-k{text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;color:var(--sand)}
+/* HUD: combo e avisos em placa de ferro; números em pixel */
+#cmb{border-radius:0!important;border:0!important;background:rgba(46,41,36,.92)!important;box-shadow:var(--px)!important}
+#hpt,#cmbCnt,#cmbMul,.ac-f span,#achTop span,#lv{font-family:var(--fn)!important;font-variant-numeric:tabular-nums;letter-spacing:0}
+#hpt{font-weight:800}
+#toast{border-radius:0;background:rgba(26,21,17,.62);border-left:3px solid var(--sand)}
+#bb{border-radius:0;box-shadow:var(--px)}
+/* resto das telas e do HUD no mesmo tema */
+#achSum{border:0!important;border-radius:0!important;background:var(--iron)!important;box-shadow:var(--px-drop)!important}
+#lng button{border:0!important;border-radius:0!important;background:var(--stone-card)!important;box-shadow:var(--px)!important}
+#lng button.on{background:var(--gold-grad)!important;color:var(--soot)!important}
+#mnm{border:0!important;border-radius:0!important;background:var(--soot)!important;box-shadow:var(--px),inset 0 2px 0 rgba(0,0,0,.5)!important;color:var(--bone)}
+#mnm:focus{box-shadow:0 -2px 0 var(--sand),0 2px 0 var(--sand),-2px 0 0 var(--sand),2px 0 0 var(--sand)!important}
+#fsb{border:0!important;border-radius:0!important;background:var(--stone-card)!important;box-shadow:var(--px-drop)!important}
+#lv{border-radius:0;background:rgba(26,21,17,.7);box-shadow:var(--px)}
+#tut{border:0!important;border-radius:0!important;background:rgba(46,41,36,.9)!important;box-shadow:var(--px-drop)!important;text-shadow:none}
+#tut .th b{color:var(--sand)}
+/* despertar: o nome do poder é o título; a cor da classe fica numa faixa, sem brilho */
+#awk{border:0!important;border-radius:0!important;background:var(--iron)!important;box-shadow:var(--px-drop),inset 0 4px 0 var(--awc,var(--sand))!important;padding:14px 22px 16px}
+#awk i{font-size:15px;font-weight:700;letter-spacing:0;color:var(--bone-dim);text-shadow:none}
+#awk b{font-family:var(--fd);font-weight:800;text-shadow:0 3px 0 var(--soot);margin:2px 0}
+#awk small{color:var(--bone-dim)}
+@media (prefers-reduced-motion:reduce){.mi:active,.bf:active,.btn:active,.bk:active{transform:none}}
 </style>
 <style>
 /* ═══════════ BOTÕES DE IDIOMA (tela inicial) ═══════════ */
@@ -1549,11 +1617,12 @@ function enRelE(e){if(!e)return;if(e.pssA){e.g.remove(e.pssA);e.pssA.material.di
 // limpa as animações de morte que ainda estão na tela
 function dyClear(){for(const d of DY){if(d.rig)ENP.release(d.rig);else{S.remove(d.g);d.m&&d.m.dispose&&d.m.dispose()}}DY.length=0}
 // curva de dificuldade por fase: [vida, dano, inimigos a mais por fase]. O solo tem curva própria (calibrada no laboratório de bots);
-// o cooperativo mantém a curva original.
-const DIF_ON=[.5,.3,2],DIF_SOLO=window.ARENA_DIF||[.5,.3,2];function difK(){return NET.on?DIF_ON:DIF_SOLO}
+// o cooperativo usa uma curva um tico mais suave (vida e dano crescem ~6% menos por fase: na fase 9 fica ~5% abaixo do solo),
+// de propósito quase imperceptível — no online a prioridade é a diversão do grupo.
+const DIF_ON=[.47,.28,2],DIF_SOLO=window.ARENA_DIF||[.5,.3,2];function difK(){return NET.on?DIF_ON:DIF_SOLO}
 // curva de dificuldade por fase (além do crescimento normal): multiplica vida × dano dos inimigos (metade em cada).
-// Começo leve; da fase 5 em diante aperta. Meta (laboratório 12/2026): Fácil ~80% chegam à fase 6 e ~60–70% à 9; Normal (e cooperativo) ~60% à 6 e ~35–40% à 9; Difícil ~40% à 6 e ~35% à 9. Depois da 8: +12% por fase.
-const PHK0=[1,1,1.05,1.05,1.4,1.45,1.45,1.45],PHK=window.ARENA_PHK||PHK0;
+// Começo leve; da fase 5 em diante aperta. Meta (laboratório 12/2026): Fácil ~80% chegam à fase 6 e ~60–70% à 9; Normal (e cooperativo) ~60% à 6 e ~35–40% à 9; Difícil ~40% à 6 e ~35% à 9. Depois da 8: +12% por fase. (15/12: fases 7 e 8 subiram para 1,55 e 1,70 — no laboratório ninguém morria nelas e o fim da run ficava sem desafio.)
+const PHK0=[1,1,1.05,1.05,1.4,1.45,1.55,1.7],PHK=window.ARENA_PHK||PHK0;
 function phK(){const n=PHK.length,k=PHK[Math.min(LV,n)-1]*(LV>n?Math.pow(1.12,LV-n):1);return Math.sqrt(k)}
 // cria o objeto de um inimigo do tipo k na posição (sx, sz): vida, dano, velocidade, boneco
 function mkE(k,sx,sz){const K=EK[k],rig=ENP.acquire(k,sx,sz),{g,m,aL,aR,lL,lR}=rig;orcTone(rig,k);for(const c of g.children.slice())if(c.userData.elA)g.remove(c);
@@ -1719,13 +1788,13 @@ function rsShow(){const el=$('runsum');if(!el)return;const dr=Object.entries(RSU
   if(RSUM.kb&&dead)h+='<i><span>Golpe final</span>: '+(RSUM.kb.el?'<span>Elite</span> ':'')+'<span>'+RSUM.kb.n+'</span> <em>'+R(RSUM.kb.d)+' de dano</em></i>';
   if(tot>0){h+='<i><span>De onde veio o seu dano</span>:</i><i class="rsb">';for(const [k,nm,c] of [['bas','Básico','#e8e2d0'],['cmb','Combos','#ffd35a'],['hab','Habilidades','#7ac8ff'],['inv','Invocações','#9ae07a']]){const pc=R(D[k]/tot*100);if(pc>0)h+='<u style="color:'+c+'"><span>'+nm+'</span> '+pc+'%</u>'}h+='</i>'}
   el.innerHTML=h;el.style.display=dr.length||tot>0?'block':'none'}
-function hurt(n,nx,nz){if(NET.gh)return;if(FUR.k>1&&PAS.faT===t)n*=FUR.k;PAS.hurtT=t;if(n>=PMX*.15)p.hbT=t;if(n>0&&XL.hs&&XL.hs.size){if(hasP('due')&&PAS.dueE&&PAS.fa===PAS.dueE&&PAS.faT===t)n*=.85;if(hasP('ina')&&(CMB_S.hits|0)>=3){n*=.85;PAS.inaK=t}}if(n>=PMX*.1&&hasP('esb')&&t>=(PAS.esb||0)){PAS.esb=t+25;const x=n*1.5;for(const e of E)if(e.hp>0&&!e.dorm&&Math.hypot(e.x-p.x,e.z-p.z)<4){e.hp-=x;dmgNum(e,x,1)}lring(p.x,p.z,4,0xd8a040);puff(p.x,1,p.z,18,0xd8a040,6,3,.4,.14);toast('🪞 Revide!')}if(n>0&&hasP('esn')&&PAS.fa&&PAS.faT===t&&PAS.fa.hp>0){const x=n*.25;PAS.fa.hp-=x;dmgNum(PAS.fa,x,0)}if(n>0&&hasP('bas')&&PAS.fe&&PAS.feT===t&&PAS.fe.hp>0){const x=n*.35;PAS.fe.hp-=x;dmgNum(PAS.fe,x,0)}if(n>0&&hasP('esa')&&PAS.fe&&PAS.feT===t&&PAS.fe.hp>0){const q=PAS.fe,x=n*.4;q.hp-=x;dmgNum(q,x,0);if(!q.boss)q.slow=Math.max(q.slow>0?q.slow:0,1.5);puff(q.x,1,q.z,6,0xb8c0c8,4,2,.3,.1)}if(n>0&&hasP('col')&&t>=(PAS.col||0)&&p.hp-n<PMX*.3){PAS.col=t+60;PAS.colP=1}if(p.mnt&&n>PMX*.12){mntOff();toast('Você caiu da montaria!')}if(AWK>=5){n=awHurt(n);if(n<=0)return}if(p.shd>0){const ab=Math.min(p.shd,n);p.shd-=ab;n-=ab;if(n<=0)return}achR.hits++;cmbBreak();p.awIl=0;sfx('hurt');{let d=n*sbOf()[1]*RC.res*(1-MAB.res)*W[wi].tk*(wi==10&&p.gi>0?.7:1)*(wi==9&&NM.s&&NM.s.alive&&Math.hypot(NM.s.x-p.x,NM.s.z-p.z)<4?.6:1);d=bossCap(d)*gbRes();hrtPf(-d/PMX*150);if(p.msh>0&&d>0){const ab=Math.min(p.msh,d);p.msh-=ab;d-=ab;p.mshT=t;if(ab>0){puff(p.x,1.2,p.z,5,0xc8d0dc,4,2,.3,.1);sfx('parry')}}rsTake(Math.min(d,Math.max(0,p.hp)));p.hp-=d;if(AWK>=5)awLow()}p.fl=.15;shake=.4;{const kb=((wi==11&&p.wf)||PAS.inaK===t?0:1.2)*xcc();p.x+=nx*kb;p.z+=nz*kb};hud();
+function hurt(n,nx,nz){if(NET.gh)return;if(FUR.k>1&&PAS.faT===t)n*=FUR.k;PAS.hurtT=t;if(n>=PMX*.15)p.hbT=t;if(n>0&&XL.hs&&XL.hs.size){if(hasP('due')&&PAS.dueE&&PAS.fa===PAS.dueE&&PAS.faT===t)n*=.85;if(hasP('ina')&&(CMB_S.hits|0)>=3){n*=.85;PAS.inaK=t}}if(n>=PMX*.1&&hasP('esb')&&t>=(PAS.esb||0)){PAS.esb=t+25;const x=n*1.5;for(const e of E)if(e.hp>0&&!e.dorm&&Math.hypot(e.x-p.x,e.z-p.z)<4){e.hp-=x;dmgNum(e,x,1)}lring(p.x,p.z,4,0xd8a040);puff(p.x,1,p.z,18,0xd8a040,6,3,.4,.14);toast('🪞 Revide!')}if(n>0&&hasP('esn')&&PAS.fa&&PAS.faT===t&&PAS.fa.hp>0){const x=n*.25;PAS.fa.hp-=x;dmgNum(PAS.fa,x,0)}if(n>0&&hasP('bas')&&PAS.fe&&PAS.feT===t&&PAS.fe.hp>0){const x=n*.35;PAS.fe.hp-=x;dmgNum(PAS.fe,x,0)}if(n>0&&hasP('esa')&&PAS.fe&&PAS.feT===t&&PAS.fe.hp>0){const q=PAS.fe,x=n*.4;q.hp-=x;dmgNum(q,x,0);if(!q.boss)q.slow=Math.max(q.slow>0?q.slow:0,1.5);puff(q.x,1,q.z,6,0xb8c0c8,4,2,.3,.1)}if(n>0&&hasP('col')&&t>=(PAS.col||0)&&p.hp-n<PMX*.3){PAS.col=t+60;PAS.colP=1}if(p.mnt&&n>PMX*.12){mntOff();toast('Você caiu da montaria!')}if(AWK>=5){n=awHurt(n);if(n<=0)return}if(p.shd>0){const ab=Math.min(p.shd,n);p.shd-=ab;n-=ab;if(n<=0)return}achR.hits++;cmbBreak();p.awIl=0;sfx('hurt');{let d=n*sbOf()[1]*RC.res*(1-MAB.res)*W[wi].tk*(wi==10&&p.gi>0?.7:1)*(wi==9&&NM.s&&NM.s.alive&&Math.hypot(NM.s.x-p.x,NM.s.z-p.z)<4?.6:1);d=bossCap(d)*gbRes()*(PAS.bkM||1);hrtPf(-d/PMX*150);if(p.msh>0&&d>0){const ab=Math.min(p.msh,d);p.msh-=ab;d-=ab;p.mshT=t;if(ab>0){puff(p.x,1.2,p.z,5,0xc8d0dc,4,2,.3,.1);sfx('parry')}}rsTake(Math.min(d,Math.max(0,p.hp)));p.hp-=d;if(AWK>=5)awLow()}p.fl=.15;shake=.4;{const kb=((wi==11&&p.wf)||PAS.inaK===t?0:1.2)*xcc();p.x+=nx*kb;p.z+=nz*kb};hud();
   if(p.hp<=0&&AWK>=9&&awSave())return;
   if(p.hp<=0&&hasP('nev')&&t>=(PAS.nev||0)&&!pvOn()){PAS.nev=t+120;p.hp=1;p.inv=Math.max(p.inv||0,3);PAS.spdT=Math.max(PAS.spdT||0,t+3);PAS.nevT=t+3;toast('🌫️ Por um Triz: fuja!');puff(p.x,1,p.z,26,0xc8d0dc,4,3,.8,.25);hud()}
   if(p.hp<=0&&hasP('fen')&&t>=(PAS.fen||0)&&!pvOn()){PAS.fen=t+180;p.hp=PMX*.4;p.inv=Math.max(p.inv||0,2);toast('🔥 Brasa do Renascimento: você renasceu!');sfx('lvl');lring(p.x,p.z,3,0xff8a2a);puff(p.x,1.2,p.z,30,0xff8a2a,5,6,.8,.2);hud()}
   if(p.hp<=0&&wi==7&&!pvOn()&&Math.random()<.2){palRise();return}
   if(p.hp<=0&&HRT.n>0&&!pvOn()){hrtUse();return}
-  if(p.hp<=0){sfx('die');if(NET.on){netDie();deathMsg('Aguarde o time te reviver')}else{dead=true;deathMsg('Sua vida chegou a zero');$('ovt').textContent='Você caiu';recSave();rsShow();setTimeout(()=>{if(dead)$('over').style.display='flex'},1900)}}}
+  if(p.hp<=0){sfx('die');achAdd('dd');if(NET.on){netDie();deathMsg('Aguarde o time te reviver')}else{dead=true;deathMsg('Sua vida chegou a zero');$('ovt').textContent='Você caiu';recSave();rsShow();setTimeout(()=>{if(dead)$('over').style.display='flex'},1900)}}}
 // mostra a mensagem grande "VOCÊ MORREU"
 function deathMsg(sub){const d=$('dmsg');d.querySelector('small').textContent=sub;d.style.display='flex';d.style.animation='none';void d.offsetWidth;d.style.animation='dmIn 2.8s forwards';clearTimeout(deathMsg.t);deathMsg.t=setTimeout(()=>{d.style.display='none'},2850)}
 // reinicia a run do zero (fase 1, limpa inimigos, combos, BOTs, construções)
@@ -2202,11 +2271,11 @@ function vdBuy(i){const id=VND.items[i];if(id===undefined)return;const it=ITM[id
   let use=[];if(it.r){const inv=XL.inv.map(s=>s.id);for(const q of it.r){const j=inv.findIndex(x=>x&&RQ(q).includes(x));if(j>=0){inv[j]=null;use.push(j)}}}
   if(XL.inv.length-use.length>=INVN){toast('Inventário cheio: venda um item ou monte um avançado');sfx('pick');vdUI();return}
   if(XL.pt<pr){toast('Pontos insuficientes: faltam ⭐ '+Math.ceil(pr-XL.pt));sfx('pick');vdUI();return}
-  let spent=pr;use.sort((a,b)=>b-a).forEach(j=>{spent+=XL.inv[j].sp;XL.inv.splice(j,1)});XL.pt-=pr;XL.inv.push({id,sp:spent});invApply();
+  let spent=pr;use.sort((a,b)=>b-a).forEach(j=>{spent+=XL.inv[j].sp;XL.inv.splice(j,1)});XL.pt-=pr;XL.inv.push({id,sp:spent});invApply();if(it.r)achAdd('ua');
   toast('🛒 '+it.n);sfx('ach');if(TUT.on&&TUT.st==4)setTimeout(tutNext,900);achOnPick(!!it.r);puff(p.x,1.2,p.z,12,0xffd35a,3,3,.5,.12);xUI();vdUI()}
 // aprimora o item do espaço j (dobra os atributos)
 function vdUp(j){const sl=XL.inv[j];if(!sl)return;const it=ITM[sl.id];if(!upOpen()){toast('Aprimoramento: libera com os 6 espaços cheios de itens avançados');sfx('pick');return}if(sl.up){toast('Esse item já foi aprimorado');return}
-  const c=upCost(sl.id);if(XL.pt<c){toast('Pontos insuficientes: faltam ⭐ '+Math.ceil(c-XL.pt));sfx('pick');return}XL.pt-=c;sl.up=1;sl.sp+=c;invApply();toast('✨ '+it.n+' aprimorado: atributos em dobro!');sfx('lvl');puff(p.x,1.2,p.z,18,0xc9a6ff,3,4,.6,.14);xUI();vdUI()}
+  const c=upCost(sl.id);if(XL.pt<c){toast('Pontos insuficientes: faltam ⭐ '+Math.ceil(c-XL.pt));sfx('pick');return}XL.pt-=c;sl.up=1;sl.sp+=c;invApply();achAdd('iu');toast('✨ '+it.n+' aprimorado: atributos em dobro!');sfx('lvl');puff(p.x,1.2,p.z,18,0xc9a6ff,3,4,.6,.14);xUI();vdUI()}
 // vende o item do espaço j do inventário (devolve 70% do que foi gasto nele)
 function vdSell(j){const sl=XL.inv[j];if(!sl)return;const v=Math.floor(sl.sp*.7);XL.inv.splice(j,1);XL.pt+=v;VND.slot=-1;invApply();toast('Vendido: '+ITM[sl.id].n+' (+⭐ '+v+')');sfx('pick');xUI();vdUI()}
 // painel da loja: inventário, itens básicos, avançados e o detalhe do item marcado
@@ -2237,7 +2306,7 @@ function lateTgt(){if(!NET.on||!NET.R)return 0;let m=0;for(const q of NET.R.peer
 // fim do bônus de XP de quem entrou atrasado no online
 function lateXbEnd(){NET.xb=0;npres({xb:0});xUI()}
 // ganha experiência; sobe de nível e abre as opções de melhoria
-function xGain(a,pm){if(cls<0||scr!='play')return;let xt=0;if(NET.xb){xt=lateTgt();if(xt&&XL.lv<xt){a*=3;NET.xbU=1}}XL.xp+=a;{const pg=a*(pm==null?1:pm);XL.pt+=pg*(1+(XL.gp||0)+(RC.gp||0)+MAB.gp);XL.pp+=pg}let up=0;while(XL.lv<99&&XL.xp>=xNeed()){XL.xp-=xNeed();XL.lv++;if(NET.pvp)XL.pend++;up=1;if(wi==12&&(XL.lv==10||XL.lv==20))toast('⚙️ Agora você pode ter '+mqSame()+' construções do mesmo tipo')}if(XL.lv>=99)XL.xp=Math.min(XL.xp,xNeed()-1);if(up)awCheck(1);if(up&&XL.lv>=99)setTimeout(awLegend,1200);if(up&&XL.inv.some(q=>ITM[q.id]&&ITM[q.id].lv))invApply();
+function xGain(a,pm){if(cls<0||scr!='play')return;let xt=0;if(NET.xb){xt=lateTgt();if(xt&&XL.lv<xt){a*=3;NET.xbU=1}}XL.xp+=a;{const pg=a*(pm==null?1:pm);const pv=pg*(1+(XL.gp||0)+(RC.gp||0)+MAB.gp);XL.pt+=pv;XL.pp+=pg;if(!achOff()&&pv>0)ACH_S.st.pg=(ACH_S.st.pg||0)+pv}let up=0;while(XL.lv<99&&XL.xp>=xNeed()){XL.xp-=xNeed();XL.lv++;if(NET.pvp)XL.pend++;up=1;if(wi==12&&(XL.lv==10||XL.lv==20))toast('⚙️ Agora você pode ter '+mqSame()+' construções do mesmo tipo')}if(XL.lv>=99)XL.xp=Math.min(XL.xp,xNeed()-1);if(up)awCheck(1);if(up&&XL.lv>=99)setTimeout(awLegend,1200);if(up&&XL.inv.some(q=>ITM[q.id]&&ITM[q.id].lv))invApply();
   if(NET.xb&&(!xt||XL.lv>=xt)){lateXbEnd();if(NET.xbU)setTimeout(()=>toast('Você alcançou o nível do grupo: fim do bônus de XP'),1500)}
   if(up){xApply();p.hp=Math.min(PMX,p.hp+10);toast('⬆ Nível '+XL.lv+(NET.pvp?'! Escolha uma melhoria':'! Mais dano e vida · melhorias no mercador'));sfx('lvl');pxFx('explosion-gold-48',p.x,1.2,p.z,2.8,18);pxFx('magic-holy-48',p.x,1.7,p.z,2.2,16);const o=NET.rx;NET.rx=1;ring(p.x,p.z,2.2,0xc9a6ff);NET.rx=o;puff(p.x,1,p.z,14,0xc9a6ff,3,4,.6,.14);achOnLvl(XL.lv);if(NET.pvp&&!XL.opts)xOffer()}xUI();if(VND.open)vdUI()}
 // apoio no online: cura e escudo de verdade aplicados em aliados (e marcar aliado) viram pontos de Apoio e XP
@@ -2751,9 +2820,9 @@ const SB0=[[1.68,0.33,0],[1.98,0.69,0],[2.98,0.5,0],[1.72,0.84,0.11],[2.26,0.61,
 var SB=window.ARENA_SB||SB0;
 // ajuste extra por build [dano causado, dano recebido]; recalibrado em 01/12 com os itens do mercador: bot jogando bem, com a raça que mais combina e comprando os
 // itens recomendados, vence ~60% das vezes até o fim da fase 3 (30 partidas por classe, várias rodadas); vale também no cooperativo
-const SBS0=[[0.357,7.576,0.2],[0.671,1.454,0,0,0.26,0.05],[0.646,1.676,0,0,0,0.1],[1.321,0.77,0,0,0.04],[0.468,1.38,0,0,0.28,0.25],[2.09,1.494,0,0,0.28,0.08],[1.799,0.973,0,0,0.32,0.2],[0.432,3.571,0.15,0,0.25,0.12],[0.383,1.785],[0.455,1.97],[0.65,2.889,0,0,0.13,0.28],[0.545,2.333,0.12,0,0.7,0.1],[0.152,3.636,0.3,0,0.45],[1.148,2.216,0,0,0.02]],SBS=window.ARENA_SBS||SBS0,SBC=[1,1,0];
+const SBS0=[[0.744,4.536,0.2],[1.045,1.066,0,0,0.26,0.05],[0.629,1.707,0,0,0,0.1],[0.928,0.984,0,0,0.04],[0.607,1.151,0,0,0.28,0.25],[1.498,1.886,0,0,0.28,0.08],[1.668,1.026,0,0,0.32,0.2],[0.57,2.96,0.15,0,0.25,0.12],[0.728,1.132],[0.167,3.979],[0.878,2.343,0,0,0.13,0.28],[0.298,3.49,0.12,0,0.7,0.1],[0.205,2.949,0.3,0,0.45],[1.162,2.196,0,0,0.02]],SBS=window.ARENA_SBS||SBS0,SBC=[1,1,0];
 // dificuldade do solo: Fácil (mais dano, menos dano recebido, sem conquistas), Normal (o balanceamento) e Difícil (prêmio ao chegar na fase 6)
-var DIFS=(()=>{try{const v=localStorage.getItem('arena_dif');return v==='0'||v==='2'?+v:1}catch(e){return 1}})();const DIFK=window.ARENA_DIFK||[[1.1,.9],[1,1],[1,1]],DIFN=['Fácil','Normal','Difícil'];
+var DIFS=(()=>{try{const v=localStorage.getItem('arena_dif');return v==='0'||v==='2'?+v:1}catch(e){return 1}})();const DIFK=window.ARENA_DIFK||[[1.3,.7],[1,1],[.92,1.12]],DIFN=['Fácil','Normal','Difícil'];
 // fim da run mais suave (curva gradual até o último chefe), por dificuldade, a partir da 6ª fase:
 // [dano causado +a, dano recebido ÷(1+b), e mais +c / ÷(1+d) a cada fase depois da 6ª] (calibrado no laboratório de bots)
 const DLT=window.ARENA_DLT||[[.15,.15,.04,.04],[.3,.3,.1,.1],[.5,.5,.15,.15]];
@@ -3010,7 +3079,7 @@ function clsHint(){const c=$('cls');let h=$('clsh');if(!h){h=document.createElem
 function pickUI(){cpvHide();setTimeout(clsHint,60);if(stg==4&&APV.on)return apUI();$('cls').classList.remove('ap');sxUI();const a=stg==3?RACES.map(r=>r.sec&&!bearOk()?RLOCK:[r.e,r.n,r.d]):stg==2?ANL:stg?BLD[selC]:CLS;$('ct').textContent=stg==3?'Escolha sua raça':stg==2?'Escolha o animal':stg?'Escolha o tipo: '+CLS[selC][1]:'Escolha sua classe';
   $('cc').innerHTML=a.map((x,i)=>'<div class="cb'+(i==csel?' on':'')+'" '+(stg==3?'data-r':stg==2?'data-a':stg?'data-b':'data-c')+'="'+i+'">'+(stg==3?(x===RLOCK?x[0]:rpH(i,sex)):stg==2?x[0]:stg?(BIC[selC]?ciH(BIC[selC][i]):x[0]):ciH(i))+'<b>'+x[1]+'</b><small>'+x[2]+'</small>'+(stg==1&&(selC<2||selC==7)?awList(selC==7?11+i:selC*3+i):stg==0&&i>=2&&i<=6?awList([0,3,6,7,8,9,10,11][i]):'')+'</div>').join('');$('bk').style.display='block'}
 // começa a fase com a classe/build w
-function start(w){apOff();cpvHide();setTimeout(tutBegin,1800);if(!NET.on&&BOT.n)setTimeout(()=>{if(cls>=0&&!NET.on&&!BOT.l.length)botStart()},400);if(w==1)setTimeout(()=>{if(wi==w&&!dead)toast('⚔️ Investida: aperte o golpe forte com o inimigo longe para avançar com a espada')},13000);if(RFX.includes(w))setTimeout(()=>{if(wi==w&&!dead)toast('↩ Dica: ataque com o combo bem na hora em que um projétil chega para mandá-lo de volta')},7000);if(matchMedia('(pointer:fine)').matches)setTimeout(()=>{if(wi==w&&(MBT[w]||MBT2[w-12])){const m=(MBT[w]||MBT2[w-12]).split(' · ');toast('🖱️ Esquerdo: '+m[0]+' · Direito: '+m[1])}},3300);Object.assign(p,{gs:1,gi:0,ev:0,evT:0,lzOn:0,lzc:0,clp:0,cbT:0,gsl:0,mqB:null});totClear();mqClear();trClear();if(w==12)setTimeout(()=>{if(wi==12&&!dead)mqStarter()},700);if(w==12)setTimeout(()=>{if(wi==12)toast('○ chave de fenda (conserta) · △ alvo / upgrade · L2 torretas · R2 golens (toque escolhe, segure constrói) · □ comando dos golens')},1600);if(w==12&&matchMedia('(pointer:fine)').matches)setTimeout(()=>{if(wi==12)toast('🖱️ PC: segure R (torretas) ou E (golens) para abrir a roleta, aponte com o mouse e solte')},4800);if(w==12)setTimeout(()=>{if(wi==12&&!dead)toast('⚙️ Menu das máquinas: F (SELECT no controle, botão Máquinas no toque) para melhorar ou destruir qualquer construção de longe')},9000);if(w==3)setTimeout(()=>{if(wi==3&&!dead)toast('🏹 △ (ou 1–5) troca a flecha: comum, explosiva, atordoante, perfurante, envenenada · R1 = salto com tiro')},2500);if(w==6)setTimeout(()=>{if(wi==6&&!dead)toast('🔮 Sem mana, os botões viram golpes de cajado (○○○ Giro do Cajado) que recuperam mana')},11000);if(w==13)setTimeout(()=>{if(wi==13)toast('Combos: ○○○ · ○△ laço · ○○△ bomba grudada · △○ rasteira · △△ flecha explosiva · ✕○○ chuva de facas · ✕△ mergulho explosivo · bata na tora caída para ela rolar · segure ○: laço · segure △: isca · □: bombas e armadilhas (segure: planta; 🧨 barril: 2 s parado) · R1 deixa uma bomba · o último golpe de cada combo envenena · L1: salto de fuga (deixa fumaça)')},1600);if(w==0)setTimeout(()=>{if(wi==0)toast('Combos: ○△ · ○○○ · △○ escudada · ○○△ giro da lâmina · △△△ sequência do cavaleiro')},1600);if(w==1)setTimeout(()=>{if(wi==1)toast('Combos: ○○○ · ○○△ · △○ corte horizontal · ○△○ dança da lâmina · △△△ golpe decisivo')},1600);if(w==2)setTimeout(()=>{if(wi==2)toast('Combos: ○○○ · ○△ · ○○△ frenesi (rouba vida) · △△○ ceifador · △○○ chute giratório')},1600);if(w==5)setTimeout(()=>{if(wi==5)toast('Combos: ○△ rajada · ○○△ estocada letal · △○ leque de facas · △△ passo das sombras')},1600);if(w==8)setTimeout(()=>{if(wi==8)toast('Combos: ○○○ punho ascendente (lança e pula junto) → no ar ○ ○ e ○ cometa ou △ meteoro · △△△ punhos do dragão · △△○ · ○△ chute circular · ○○△ palma do chi · △○△ furacão')},1600);if(w==7)setTimeout(()=>{if(wi==7)toast('○○○ · ○○△ · ○△△ combos · segure ○: porradão · segure □: defesa (+○ martelos, +△ fogo sagrado) · L1: martelo')},1600);if(w==11)setTimeout(()=>{if(wi==11)toast('□ totem · △ cura · ○ raio (de novo: prende, segure: canaliza) · pule + ✕: lobo')},1600);if(w==10){pst=0;setTimeout(()=>{if(wi==10)toast('Elimine inimigos e recolha os fragmentos de alma')},1600)}W[8].dm=NET.on?.75:1.2;if(race==6&&!NET.on)RC.heal=Math.max(RC.heal,1.06);if(w==8&&!NET.on)setTimeout(()=>toast('Monge solo: +60% de dano'),1500);helpFade();CY=p.f+Math.PI;CP=.3;wi=w;RC.as=RC.nr&&(w==0||w==1||w==4)?.06:0;cls=clsOf(w);stg=0;p.ax=0;pj.visible=false;cmbClearState(CMB_S);CMB_MSG='';CMB_MSGT=0;gear();cmbUI();$('cls').style.display='none';toast(W[wi].n);if(w==6)achOnEl(el);if(typeof vrmClass=='function'&&VRMS.boot)vrmClass();stGive();xApply();p.hp=PMX;F5R=0;if(F5O&&!NET.on&&f5Get(w))f5Jump()}
+function start(w){apOff();achAdd('rn');if(!NET.on&&BOT.n)achAdd('bt');cpvHide();setTimeout(tutBegin,1800);if(!NET.on&&BOT.n)setTimeout(()=>{if(cls>=0&&!NET.on&&!BOT.l.length)botStart()},400);if(w==1)setTimeout(()=>{if(wi==w&&!dead)toast('⚔️ Investida: aperte o golpe forte com o inimigo longe para avançar com a espada')},13000);if(RFX.includes(w))setTimeout(()=>{if(wi==w&&!dead)toast('↩ Dica: ataque com o combo bem na hora em que um projétil chega para mandá-lo de volta')},7000);if(matchMedia('(pointer:fine)').matches)setTimeout(()=>{if(wi==w&&(MBT[w]||MBT2[w-12])){const m=(MBT[w]||MBT2[w-12]).split(' · ');toast('🖱️ Esquerdo: '+m[0]+' · Direito: '+m[1])}},3300);Object.assign(p,{gs:1,gi:0,ev:0,evT:0,lzOn:0,lzc:0,clp:0,cbT:0,gsl:0,mqB:null});totClear();mqClear();trClear();if(w==12)setTimeout(()=>{if(wi==12&&!dead)mqStarter()},700);if(w==12)setTimeout(()=>{if(wi==12)toast('○ chave de fenda (conserta) · △ alvo / upgrade · L2 torretas · R2 golens (toque escolhe, segure constrói) · □ comando dos golens')},1600);if(w==12&&matchMedia('(pointer:fine)').matches)setTimeout(()=>{if(wi==12)toast('🖱️ PC: segure R (torretas) ou E (golens) para abrir a roleta, aponte com o mouse e solte')},4800);if(w==12)setTimeout(()=>{if(wi==12&&!dead)toast('⚙️ Menu das máquinas: F (SELECT no controle, botão Máquinas no toque) para melhorar ou destruir qualquer construção de longe')},9000);if(w==3)setTimeout(()=>{if(wi==3&&!dead)toast('🏹 △ (ou 1–5) troca a flecha: comum, explosiva, atordoante, perfurante, envenenada · R1 = salto com tiro')},2500);if(w==6)setTimeout(()=>{if(wi==6&&!dead)toast('🔮 Sem mana, os botões viram golpes de cajado (○○○ Giro do Cajado) que recuperam mana')},11000);if(w==13)setTimeout(()=>{if(wi==13)toast('Combos: ○○○ · ○△ laço · ○○△ bomba grudada · △○ rasteira · △△ flecha explosiva · ✕○○ chuva de facas · ✕△ mergulho explosivo · bata na tora caída para ela rolar · segure ○: laço · segure △: isca · □: bombas e armadilhas (segure: planta; 🧨 barril: 2 s parado) · R1 deixa uma bomba · o último golpe de cada combo envenena · L1: salto de fuga (deixa fumaça)')},1600);if(w==0)setTimeout(()=>{if(wi==0)toast('Combos: ○△ · ○○○ · △○ escudada · ○○△ giro da lâmina · △△△ sequência do cavaleiro')},1600);if(w==1)setTimeout(()=>{if(wi==1)toast('Combos: ○○○ · ○○△ · △○ corte horizontal · ○△○ dança da lâmina · △△△ golpe decisivo')},1600);if(w==2)setTimeout(()=>{if(wi==2)toast('Combos: ○○○ · ○△ · ○○△ frenesi (rouba vida) · △△○ ceifador · △○○ chute giratório')},1600);if(w==5)setTimeout(()=>{if(wi==5)toast('Combos: ○△ rajada · ○○△ estocada letal · △○ leque de facas · △△ passo das sombras')},1600);if(w==8)setTimeout(()=>{if(wi==8)toast('Combos: ○○○ punho ascendente (lança e pula junto) → no ar ○ ○ e ○ cometa ou △ meteoro · △△△ punhos do dragão · △△○ · ○△ chute circular · ○○△ palma do chi · △○△ furacão')},1600);if(w==7)setTimeout(()=>{if(wi==7)toast('○○○ · ○○△ · ○△△ combos · segure ○: porradão · segure □: defesa (+○ martelos, +△ fogo sagrado) · L1: martelo')},1600);if(w==11)setTimeout(()=>{if(wi==11)toast('□ totem · △ cura · ○ raio (de novo: prende, segure: canaliza) · pule + ✕: lobo')},1600);if(w==10){pst=0;setTimeout(()=>{if(wi==10)toast('Elimine inimigos e recolha os fragmentos de alma')},1600)}W[8].dm=NET.on?.75:1.2;if(race==6&&!NET.on)RC.heal=Math.max(RC.heal,1.06);if(w==8&&!NET.on)setTimeout(()=>toast('Monge solo: +60% de dano'),1500);helpFade();CY=p.f+Math.PI;CP=.3;wi=w;RC.as=RC.nr&&(w==0||w==1||w==4)?.06:0;cls=clsOf(w);stg=0;p.ax=0;pj.visible=false;cmbClearState(CMB_S);CMB_MSG='';CMB_MSGT=0;gear();cmbUI();$('cls').style.display='none';toast(W[wi].n);if(w==6)achOnEl(el);if(typeof vrmClass=='function'&&VRMS.boot)vrmClass();stGive();xApply();p.hp=PMX;F5R=0;if(F5O&&!NET.on&&f5Get(w))f5Jump()}
 // ===== Primeira partida guiada (só solo, até completar): andar, golpear, combo, defesa no tempo certo e comprar no Mercador =====
 // progresso salvo em localStorage 'arena_tut' (número do passo, 'ok' quando termina); dá para pular a qualquer momento
 const TUT={on:0,st:0,ts:0,d:0,lx:0,lz:0,n:0,dg:0,hid:0},TUTM=matchMedia('(pointer:coarse)').matches;
@@ -3840,14 +3909,14 @@ $('set').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lko]
   else if(t.dataset.reset){ACT.forEach(a=>KB[a[0]]=a[2]);for(const k in GM2)delete GM2[k];VOL=.6;MUTE=false;RES=320;PS1V=0;PSU.uPs.value=0;GRV=1;GRS.forEach(m=>m.visible=true);CAMV=OLV=FXV=CJV=1;ATKV=0;SENS=1;HUDS=1;ACHN=0;hudScale();document.body.classList.remove('cjoff');SHV=matchMedia('(pointer:coarse)').matches?0:1;camApply();shApply();rs()}
   saveSet();setUI()});
 $('set').addEventListener('input',e=>{if(e.target.id=='svt'&&SVC.m=='p')SVC.code=e.target.value});['keydown','keyup'].forEach(n=>$('set').addEventListener(n,e=>{if(e.target.id=='svt')e.stopPropagation()}));
-// ---- Conquistas: sistema puramente de mérito próprio (100 conquistas, zero impacto no combate ou atributos)
+// ---- Conquistas: sistema puramente de mérito próprio (515 conquistas, zero impacto no combate ou atributos)
 /* ACH_PURE_START */
 
 // ╔════════════════════════════════════════════════════════════════════════════════════════════════════
 // ║ §25 CONQUISTAS (ACH)
 // ║ ACH = lista [id, ícone, nome, descrição, categoria, nível, meta, contador]. achEval confere; achOn*() somam os contadores.
 // ╚════════════════════════════════════════════════════════════════════════════════════════════════════
-const ACH_CATS=['Combate','Bestiário','Chefes','Progressão','Classes','Desafios'];
+const ACH_CATS=['Combate','Bestiário','Chefes','Progressão','Classes','Raças','Loja','Online','Desafios'];
 const ACH_TIER=['Comum','Raro','Épico','Lendário','Mítico'];
 const ACH=[
  ['k1','🗡️','Primeiro abate','Derrote seu primeiro inimigo na arena.','Combate',0,1,'k'],
@@ -3951,7 +4020,421 @@ const ACH=[
  ['noUp','🪨','Puro Aço','Derrote um chefe sem escolher nenhuma melhoria de nível na partida.','Desafios',3,1,'nu'],
  ['clch','❤️‍🔥','Por um Fio','Derrote um chefe estando com 15% ou menos de vida.','Desafios',2,1,'cl'],
  ['sp3','⚡','Corrida Relâmpago','Alcance a Fase 3 em menos de 4 minutos de partida.','Desafios',4,1,'sp'],
- ['mp1','🌐','Irmandade da Arena','Jogue uma partida no modo multiplayer online.','Desafios',1,1,'mp']
+ ['mp1','🌐','Irmandade da Arena','Jogue uma partida no modo multiplayer online.','Desafios',1,1,'mp'],
+ /* ACH_EXT: conquistas da ampliação de 16/12 (por build, raça, chefe final, bestiário, combo, loja, Difícil e online) */
+ ["w0k0", "🛡️", "Guardião · Aprendiz", "Derrote 100 inimigos jogando de Guardião.", "Classes", 0, 100, "wk0"],
+ ["w0k1", "🛡️", "Guardião · Veterano", "Derrote 500 inimigos jogando de Guardião.", "Classes", 1, 500, "wk0"],
+ ["w0k2", "🛡️", "Guardião · Mestre", "Derrote 2.000 inimigos jogando de Guardião.", "Classes", 2, 2000, "wk0"],
+ ["w0k3", "🛡️", "Guardião · Lenda", "Derrote 5.000 inimigos jogando de Guardião.", "Classes", 3, 5000, "wk0"],
+ ["w0b0", "👑", "Guardião · Caça-Chefes", "Derrote um chefe jogando de Guardião.", "Classes", 0, 1, "wb0"],
+ ["w0b1", "👑", "Guardião · Algoz de Reis", "Derrote 10 chefes jogando de Guardião.", "Classes", 2, 10, "wb0"],
+ ["w0b2", "👑", "Guardião · Terror dos Tronos", "Derrote 50 chefes jogando de Guardião.", "Classes", 3, 50, "wb0"],
+ ["w0s0", "🗺️", "Guardião · Desbravador", "Alcance a Fase 4 jogando de Guardião.", "Classes", 1, 4, "ws0"],
+ ["w0s1", "🗺️", "Guardião · Andarilho", "Alcance a Fase 6 jogando de Guardião.", "Classes", 2, 6, "ws0"],
+ ["w0s2", "🗺️", "Guardião · Conquistador", "Alcance a Fase 8 jogando de Guardião.", "Classes", 3, 8, "ws0"],
+ ["w0s3", "🗺️", "Guardião · Além do Fim", "Alcance a Fase 9 jogando de Guardião.", "Classes", 4, 9, "ws0"],
+ ["w0l0", "⬆️", "Guardião · Desperto", "Atinja o nível 30 em uma partida jogando de Guardião.", "Classes", 1, 30, "wl0"],
+ ["w0l1", "⬆️", "Guardião · Ascendido", "Atinja o nível 60 em uma partida jogando de Guardião.", "Classes", 3, 60, "wl0"],
+ ["w0l2", "⬆️", "Guardião · Ápice", "Atinja o nível 99 em uma partida jogando de Guardião.", "Classes", 4, 99, "wl0"],
+ ["w1k0", "⚔️", "Disciplinado · Aprendiz", "Derrote 100 inimigos jogando de Disciplinado.", "Classes", 0, 100, "wk1"],
+ ["w1k1", "⚔️", "Disciplinado · Veterano", "Derrote 500 inimigos jogando de Disciplinado.", "Classes", 1, 500, "wk1"],
+ ["w1k2", "⚔️", "Disciplinado · Mestre", "Derrote 2.000 inimigos jogando de Disciplinado.", "Classes", 2, 2000, "wk1"],
+ ["w1k3", "⚔️", "Disciplinado · Lenda", "Derrote 5.000 inimigos jogando de Disciplinado.", "Classes", 3, 5000, "wk1"],
+ ["w1b0", "👑", "Disciplinado · Caça-Chefes", "Derrote um chefe jogando de Disciplinado.", "Classes", 0, 1, "wb1"],
+ ["w1b1", "👑", "Disciplinado · Algoz de Reis", "Derrote 10 chefes jogando de Disciplinado.", "Classes", 2, 10, "wb1"],
+ ["w1b2", "👑", "Disciplinado · Terror dos Tronos", "Derrote 50 chefes jogando de Disciplinado.", "Classes", 3, 50, "wb1"],
+ ["w1s0", "🗺️", "Disciplinado · Desbravador", "Alcance a Fase 4 jogando de Disciplinado.", "Classes", 1, 4, "ws1"],
+ ["w1s1", "🗺️", "Disciplinado · Andarilho", "Alcance a Fase 6 jogando de Disciplinado.", "Classes", 2, 6, "ws1"],
+ ["w1s2", "🗺️", "Disciplinado · Conquistador", "Alcance a Fase 8 jogando de Disciplinado.", "Classes", 3, 8, "ws1"],
+ ["w1s3", "🗺️", "Disciplinado · Além do Fim", "Alcance a Fase 9 jogando de Disciplinado.", "Classes", 4, 9, "ws1"],
+ ["w1l0", "⬆️", "Disciplinado · Desperto", "Atinja o nível 30 em uma partida jogando de Disciplinado.", "Classes", 1, 30, "wl1"],
+ ["w1l1", "⬆️", "Disciplinado · Ascendido", "Atinja o nível 60 em uma partida jogando de Disciplinado.", "Classes", 3, 60, "wl1"],
+ ["w1l2", "⬆️", "Disciplinado · Ápice", "Atinja o nível 99 em uma partida jogando de Disciplinado.", "Classes", 4, 99, "wl1"],
+ ["w2k0", "🪓", "Berserk · Aprendiz", "Derrote 100 inimigos jogando de Berserk.", "Classes", 0, 100, "wk2"],
+ ["w2k1", "🪓", "Berserk · Veterano", "Derrote 500 inimigos jogando de Berserk.", "Classes", 1, 500, "wk2"],
+ ["w2k2", "🪓", "Berserk · Mestre", "Derrote 2.000 inimigos jogando de Berserk.", "Classes", 2, 2000, "wk2"],
+ ["w2k3", "🪓", "Berserk · Lenda", "Derrote 5.000 inimigos jogando de Berserk.", "Classes", 3, 5000, "wk2"],
+ ["w2b0", "👑", "Berserk · Caça-Chefes", "Derrote um chefe jogando de Berserk.", "Classes", 0, 1, "wb2"],
+ ["w2b1", "👑", "Berserk · Algoz de Reis", "Derrote 10 chefes jogando de Berserk.", "Classes", 2, 10, "wb2"],
+ ["w2b2", "👑", "Berserk · Terror dos Tronos", "Derrote 50 chefes jogando de Berserk.", "Classes", 3, 50, "wb2"],
+ ["w2s0", "🗺️", "Berserk · Desbravador", "Alcance a Fase 4 jogando de Berserk.", "Classes", 1, 4, "ws2"],
+ ["w2s1", "🗺️", "Berserk · Andarilho", "Alcance a Fase 6 jogando de Berserk.", "Classes", 2, 6, "ws2"],
+ ["w2s2", "🗺️", "Berserk · Conquistador", "Alcance a Fase 8 jogando de Berserk.", "Classes", 3, 8, "ws2"],
+ ["w2s3", "🗺️", "Berserk · Além do Fim", "Alcance a Fase 9 jogando de Berserk.", "Classes", 4, 9, "ws2"],
+ ["w2l0", "⬆️", "Berserk · Desperto", "Atinja o nível 30 em uma partida jogando de Berserk.", "Classes", 1, 30, "wl2"],
+ ["w2l1", "⬆️", "Berserk · Ascendido", "Atinja o nível 60 em uma partida jogando de Berserk.", "Classes", 3, 60, "wl2"],
+ ["w2l2", "⬆️", "Berserk · Ápice", "Atinja o nível 99 em uma partida jogando de Berserk.", "Classes", 4, 99, "wl2"],
+ ["w3k0", "🏹", "Caçador Arqueiro · Aprendiz", "Derrote 100 inimigos jogando de Caçador Arqueiro.", "Classes", 0, 100, "wk3"],
+ ["w3k1", "🏹", "Caçador Arqueiro · Veterano", "Derrote 500 inimigos jogando de Caçador Arqueiro.", "Classes", 1, 500, "wk3"],
+ ["w3k2", "🏹", "Caçador Arqueiro · Mestre", "Derrote 2.000 inimigos jogando de Caçador Arqueiro.", "Classes", 2, 2000, "wk3"],
+ ["w3k3", "🏹", "Caçador Arqueiro · Lenda", "Derrote 5.000 inimigos jogando de Caçador Arqueiro.", "Classes", 3, 5000, "wk3"],
+ ["w3b0", "👑", "Caçador Arqueiro · Caça-Chefes", "Derrote um chefe jogando de Caçador Arqueiro.", "Classes", 0, 1, "wb3"],
+ ["w3b1", "👑", "Caçador Arqueiro · Algoz de Reis", "Derrote 10 chefes jogando de Caçador Arqueiro.", "Classes", 2, 10, "wb3"],
+ ["w3b2", "👑", "Caçador Arqueiro · Terror dos Tronos", "Derrote 50 chefes jogando de Caçador Arqueiro.", "Classes", 3, 50, "wb3"],
+ ["w3s0", "🗺️", "Caçador Arqueiro · Desbravador", "Alcance a Fase 4 jogando de Caçador Arqueiro.", "Classes", 1, 4, "ws3"],
+ ["w3s1", "🗺️", "Caçador Arqueiro · Andarilho", "Alcance a Fase 6 jogando de Caçador Arqueiro.", "Classes", 2, 6, "ws3"],
+ ["w3s2", "🗺️", "Caçador Arqueiro · Conquistador", "Alcance a Fase 8 jogando de Caçador Arqueiro.", "Classes", 3, 8, "ws3"],
+ ["w3s3", "🗺️", "Caçador Arqueiro · Além do Fim", "Alcance a Fase 9 jogando de Caçador Arqueiro.", "Classes", 4, 9, "ws3"],
+ ["w3l0", "⬆️", "Caçador Arqueiro · Desperto", "Atinja o nível 30 em uma partida jogando de Caçador Arqueiro.", "Classes", 1, 30, "wl3"],
+ ["w3l1", "⬆️", "Caçador Arqueiro · Ascendido", "Atinja o nível 60 em uma partida jogando de Caçador Arqueiro.", "Classes", 3, 60, "wl3"],
+ ["w3l2", "⬆️", "Caçador Arqueiro · Ápice", "Atinja o nível 99 em uma partida jogando de Caçador Arqueiro.", "Classes", 4, 99, "wl3"],
+ ["w4k0", "🐺", "Caçador Selvagem · Aprendiz", "Derrote 100 inimigos jogando de Caçador Selvagem.", "Classes", 0, 100, "wk4"],
+ ["w4k1", "🐺", "Caçador Selvagem · Veterano", "Derrote 500 inimigos jogando de Caçador Selvagem.", "Classes", 1, 500, "wk4"],
+ ["w4k2", "🐺", "Caçador Selvagem · Mestre", "Derrote 2.000 inimigos jogando de Caçador Selvagem.", "Classes", 2, 2000, "wk4"],
+ ["w4k3", "🐺", "Caçador Selvagem · Lenda", "Derrote 5.000 inimigos jogando de Caçador Selvagem.", "Classes", 3, 5000, "wk4"],
+ ["w4b0", "👑", "Caçador Selvagem · Caça-Chefes", "Derrote um chefe jogando de Caçador Selvagem.", "Classes", 0, 1, "wb4"],
+ ["w4b1", "👑", "Caçador Selvagem · Algoz de Reis", "Derrote 10 chefes jogando de Caçador Selvagem.", "Classes", 2, 10, "wb4"],
+ ["w4b2", "👑", "Caçador Selvagem · Terror dos Tronos", "Derrote 50 chefes jogando de Caçador Selvagem.", "Classes", 3, 50, "wb4"],
+ ["w4s0", "🗺️", "Caçador Selvagem · Desbravador", "Alcance a Fase 4 jogando de Caçador Selvagem.", "Classes", 1, 4, "ws4"],
+ ["w4s1", "🗺️", "Caçador Selvagem · Andarilho", "Alcance a Fase 6 jogando de Caçador Selvagem.", "Classes", 2, 6, "ws4"],
+ ["w4s2", "🗺️", "Caçador Selvagem · Conquistador", "Alcance a Fase 8 jogando de Caçador Selvagem.", "Classes", 3, 8, "ws4"],
+ ["w4s3", "🗺️", "Caçador Selvagem · Além do Fim", "Alcance a Fase 9 jogando de Caçador Selvagem.", "Classes", 4, 9, "ws4"],
+ ["w4l0", "⬆️", "Caçador Selvagem · Desperto", "Atinja o nível 30 em uma partida jogando de Caçador Selvagem.", "Classes", 1, 30, "wl4"],
+ ["w4l1", "⬆️", "Caçador Selvagem · Ascendido", "Atinja o nível 60 em uma partida jogando de Caçador Selvagem.", "Classes", 3, 60, "wl4"],
+ ["w4l2", "⬆️", "Caçador Selvagem · Ápice", "Atinja o nível 99 em uma partida jogando de Caçador Selvagem.", "Classes", 4, 99, "wl4"],
+ ["w5k0", "🗡️", "Caçador Assassino · Aprendiz", "Derrote 100 inimigos jogando de Caçador Assassino.", "Classes", 0, 100, "wk5"],
+ ["w5k1", "🗡️", "Caçador Assassino · Veterano", "Derrote 500 inimigos jogando de Caçador Assassino.", "Classes", 1, 500, "wk5"],
+ ["w5k2", "🗡️", "Caçador Assassino · Mestre", "Derrote 2.000 inimigos jogando de Caçador Assassino.", "Classes", 2, 2000, "wk5"],
+ ["w5k3", "🗡️", "Caçador Assassino · Lenda", "Derrote 5.000 inimigos jogando de Caçador Assassino.", "Classes", 3, 5000, "wk5"],
+ ["w5b0", "👑", "Caçador Assassino · Caça-Chefes", "Derrote um chefe jogando de Caçador Assassino.", "Classes", 0, 1, "wb5"],
+ ["w5b1", "👑", "Caçador Assassino · Algoz de Reis", "Derrote 10 chefes jogando de Caçador Assassino.", "Classes", 2, 10, "wb5"],
+ ["w5b2", "👑", "Caçador Assassino · Terror dos Tronos", "Derrote 50 chefes jogando de Caçador Assassino.", "Classes", 3, 50, "wb5"],
+ ["w5s0", "🗺️", "Caçador Assassino · Desbravador", "Alcance a Fase 4 jogando de Caçador Assassino.", "Classes", 1, 4, "ws5"],
+ ["w5s1", "🗺️", "Caçador Assassino · Andarilho", "Alcance a Fase 6 jogando de Caçador Assassino.", "Classes", 2, 6, "ws5"],
+ ["w5s2", "🗺️", "Caçador Assassino · Conquistador", "Alcance a Fase 8 jogando de Caçador Assassino.", "Classes", 3, 8, "ws5"],
+ ["w5s3", "🗺️", "Caçador Assassino · Além do Fim", "Alcance a Fase 9 jogando de Caçador Assassino.", "Classes", 4, 9, "ws5"],
+ ["w5l0", "⬆️", "Caçador Assassino · Desperto", "Atinja o nível 30 em uma partida jogando de Caçador Assassino.", "Classes", 1, 30, "wl5"],
+ ["w5l1", "⬆️", "Caçador Assassino · Ascendido", "Atinja o nível 60 em uma partida jogando de Caçador Assassino.", "Classes", 3, 60, "wl5"],
+ ["w5l2", "⬆️", "Caçador Assassino · Ápice", "Atinja o nível 99 em uma partida jogando de Caçador Assassino.", "Classes", 4, 99, "wl5"],
+ ["w6k0", "🔮", "Mago · Aprendiz", "Derrote 100 inimigos jogando de Mago.", "Classes", 0, 100, "wk6"],
+ ["w6k1", "🔮", "Mago · Veterano", "Derrote 500 inimigos jogando de Mago.", "Classes", 1, 500, "wk6"],
+ ["w6k2", "🔮", "Mago · Mestre", "Derrote 2.000 inimigos jogando de Mago.", "Classes", 2, 2000, "wk6"],
+ ["w6k3", "🔮", "Mago · Lenda", "Derrote 5.000 inimigos jogando de Mago.", "Classes", 3, 5000, "wk6"],
+ ["w6b0", "👑", "Mago · Caça-Chefes", "Derrote um chefe jogando de Mago.", "Classes", 0, 1, "wb6"],
+ ["w6b1", "👑", "Mago · Algoz de Reis", "Derrote 10 chefes jogando de Mago.", "Classes", 2, 10, "wb6"],
+ ["w6b2", "👑", "Mago · Terror dos Tronos", "Derrote 50 chefes jogando de Mago.", "Classes", 3, 50, "wb6"],
+ ["w6s0", "🗺️", "Mago · Desbravador", "Alcance a Fase 4 jogando de Mago.", "Classes", 1, 4, "ws6"],
+ ["w6s1", "🗺️", "Mago · Andarilho", "Alcance a Fase 6 jogando de Mago.", "Classes", 2, 6, "ws6"],
+ ["w6s2", "🗺️", "Mago · Conquistador", "Alcance a Fase 8 jogando de Mago.", "Classes", 3, 8, "ws6"],
+ ["w6s3", "🗺️", "Mago · Além do Fim", "Alcance a Fase 9 jogando de Mago.", "Classes", 4, 9, "ws6"],
+ ["w6l0", "⬆️", "Mago · Desperto", "Atinja o nível 30 em uma partida jogando de Mago.", "Classes", 1, 30, "wl6"],
+ ["w6l1", "⬆️", "Mago · Ascendido", "Atinja o nível 60 em uma partida jogando de Mago.", "Classes", 3, 60, "wl6"],
+ ["w6l2", "⬆️", "Mago · Ápice", "Atinja o nível 99 em uma partida jogando de Mago.", "Classes", 4, 99, "wl6"],
+ ["w7k0", "🔨", "Paladino · Aprendiz", "Derrote 100 inimigos jogando de Paladino.", "Classes", 0, 100, "wk7"],
+ ["w7k1", "🔨", "Paladino · Veterano", "Derrote 500 inimigos jogando de Paladino.", "Classes", 1, 500, "wk7"],
+ ["w7k2", "🔨", "Paladino · Mestre", "Derrote 2.000 inimigos jogando de Paladino.", "Classes", 2, 2000, "wk7"],
+ ["w7k3", "🔨", "Paladino · Lenda", "Derrote 5.000 inimigos jogando de Paladino.", "Classes", 3, 5000, "wk7"],
+ ["w7b0", "👑", "Paladino · Caça-Chefes", "Derrote um chefe jogando de Paladino.", "Classes", 0, 1, "wb7"],
+ ["w7b1", "👑", "Paladino · Algoz de Reis", "Derrote 10 chefes jogando de Paladino.", "Classes", 2, 10, "wb7"],
+ ["w7b2", "👑", "Paladino · Terror dos Tronos", "Derrote 50 chefes jogando de Paladino.", "Classes", 3, 50, "wb7"],
+ ["w7s0", "🗺️", "Paladino · Desbravador", "Alcance a Fase 4 jogando de Paladino.", "Classes", 1, 4, "ws7"],
+ ["w7s1", "🗺️", "Paladino · Andarilho", "Alcance a Fase 6 jogando de Paladino.", "Classes", 2, 6, "ws7"],
+ ["w7s2", "🗺️", "Paladino · Conquistador", "Alcance a Fase 8 jogando de Paladino.", "Classes", 3, 8, "ws7"],
+ ["w7s3", "🗺️", "Paladino · Além do Fim", "Alcance a Fase 9 jogando de Paladino.", "Classes", 4, 9, "ws7"],
+ ["w7l0", "⬆️", "Paladino · Desperto", "Atinja o nível 30 em uma partida jogando de Paladino.", "Classes", 1, 30, "wl7"],
+ ["w7l1", "⬆️", "Paladino · Ascendido", "Atinja o nível 60 em uma partida jogando de Paladino.", "Classes", 3, 60, "wl7"],
+ ["w7l2", "⬆️", "Paladino · Ápice", "Atinja o nível 99 em uma partida jogando de Paladino.", "Classes", 4, 99, "wl7"],
+ ["w8k0", "🥋", "Monge · Aprendiz", "Derrote 100 inimigos jogando de Monge.", "Classes", 0, 100, "wk8"],
+ ["w8k1", "🥋", "Monge · Veterano", "Derrote 500 inimigos jogando de Monge.", "Classes", 1, 500, "wk8"],
+ ["w8k2", "🥋", "Monge · Mestre", "Derrote 2.000 inimigos jogando de Monge.", "Classes", 2, 2000, "wk8"],
+ ["w8k3", "🥋", "Monge · Lenda", "Derrote 5.000 inimigos jogando de Monge.", "Classes", 3, 5000, "wk8"],
+ ["w8b0", "👑", "Monge · Caça-Chefes", "Derrote um chefe jogando de Monge.", "Classes", 0, 1, "wb8"],
+ ["w8b1", "👑", "Monge · Algoz de Reis", "Derrote 10 chefes jogando de Monge.", "Classes", 2, 10, "wb8"],
+ ["w8b2", "👑", "Monge · Terror dos Tronos", "Derrote 50 chefes jogando de Monge.", "Classes", 3, 50, "wb8"],
+ ["w8s0", "🗺️", "Monge · Desbravador", "Alcance a Fase 4 jogando de Monge.", "Classes", 1, 4, "ws8"],
+ ["w8s1", "🗺️", "Monge · Andarilho", "Alcance a Fase 6 jogando de Monge.", "Classes", 2, 6, "ws8"],
+ ["w8s2", "🗺️", "Monge · Conquistador", "Alcance a Fase 8 jogando de Monge.", "Classes", 3, 8, "ws8"],
+ ["w8s3", "🗺️", "Monge · Além do Fim", "Alcance a Fase 9 jogando de Monge.", "Classes", 4, 9, "ws8"],
+ ["w8l0", "⬆️", "Monge · Desperto", "Atinja o nível 30 em uma partida jogando de Monge.", "Classes", 1, 30, "wl8"],
+ ["w8l1", "⬆️", "Monge · Ascendido", "Atinja o nível 60 em uma partida jogando de Monge.", "Classes", 3, 60, "wl8"],
+ ["w8l2", "⬆️", "Monge · Ápice", "Atinja o nível 99 em uma partida jogando de Monge.", "Classes", 4, 99, "wl8"],
+ ["w9k0", "💀", "Necromante · Aprendiz", "Derrote 100 inimigos jogando de Necromante.", "Classes", 0, 100, "wk9"],
+ ["w9k1", "💀", "Necromante · Veterano", "Derrote 500 inimigos jogando de Necromante.", "Classes", 1, 500, "wk9"],
+ ["w9k2", "💀", "Necromante · Mestre", "Derrote 2.000 inimigos jogando de Necromante.", "Classes", 2, 2000, "wk9"],
+ ["w9k3", "💀", "Necromante · Lenda", "Derrote 5.000 inimigos jogando de Necromante.", "Classes", 3, 5000, "wk9"],
+ ["w9b0", "👑", "Necromante · Caça-Chefes", "Derrote um chefe jogando de Necromante.", "Classes", 0, 1, "wb9"],
+ ["w9b1", "👑", "Necromante · Algoz de Reis", "Derrote 10 chefes jogando de Necromante.", "Classes", 2, 10, "wb9"],
+ ["w9b2", "👑", "Necromante · Terror dos Tronos", "Derrote 50 chefes jogando de Necromante.", "Classes", 3, 50, "wb9"],
+ ["w9s0", "🗺️", "Necromante · Desbravador", "Alcance a Fase 4 jogando de Necromante.", "Classes", 1, 4, "ws9"],
+ ["w9s1", "🗺️", "Necromante · Andarilho", "Alcance a Fase 6 jogando de Necromante.", "Classes", 2, 6, "ws9"],
+ ["w9s2", "🗺️", "Necromante · Conquistador", "Alcance a Fase 8 jogando de Necromante.", "Classes", 3, 8, "ws9"],
+ ["w9s3", "🗺️", "Necromante · Além do Fim", "Alcance a Fase 9 jogando de Necromante.", "Classes", 4, 9, "ws9"],
+ ["w9l0", "⬆️", "Necromante · Desperto", "Atinja o nível 30 em uma partida jogando de Necromante.", "Classes", 1, 30, "wl9"],
+ ["w9l1", "⬆️", "Necromante · Ascendido", "Atinja o nível 60 em uma partida jogando de Necromante.", "Classes", 3, 60, "wl9"],
+ ["w9l2", "⬆️", "Necromante · Ápice", "Atinja o nível 99 em uma partida jogando de Necromante.", "Classes", 4, 99, "wl9"],
+ ["w10k0", "😈", "Corrompido · Aprendiz", "Derrote 100 inimigos jogando de Corrompido.", "Classes", 0, 100, "wk10"],
+ ["w10k1", "😈", "Corrompido · Veterano", "Derrote 500 inimigos jogando de Corrompido.", "Classes", 1, 500, "wk10"],
+ ["w10k2", "😈", "Corrompido · Mestre", "Derrote 2.000 inimigos jogando de Corrompido.", "Classes", 2, 2000, "wk10"],
+ ["w10k3", "😈", "Corrompido · Lenda", "Derrote 5.000 inimigos jogando de Corrompido.", "Classes", 3, 5000, "wk10"],
+ ["w10b0", "👑", "Corrompido · Caça-Chefes", "Derrote um chefe jogando de Corrompido.", "Classes", 0, 1, "wb10"],
+ ["w10b1", "👑", "Corrompido · Algoz de Reis", "Derrote 10 chefes jogando de Corrompido.", "Classes", 2, 10, "wb10"],
+ ["w10b2", "👑", "Corrompido · Terror dos Tronos", "Derrote 50 chefes jogando de Corrompido.", "Classes", 3, 50, "wb10"],
+ ["w10s0", "🗺️", "Corrompido · Desbravador", "Alcance a Fase 4 jogando de Corrompido.", "Classes", 1, 4, "ws10"],
+ ["w10s1", "🗺️", "Corrompido · Andarilho", "Alcance a Fase 6 jogando de Corrompido.", "Classes", 2, 6, "ws10"],
+ ["w10s2", "🗺️", "Corrompido · Conquistador", "Alcance a Fase 8 jogando de Corrompido.", "Classes", 3, 8, "ws10"],
+ ["w10s3", "🗺️", "Corrompido · Além do Fim", "Alcance a Fase 9 jogando de Corrompido.", "Classes", 4, 9, "ws10"],
+ ["w10l0", "⬆️", "Corrompido · Desperto", "Atinja o nível 30 em uma partida jogando de Corrompido.", "Classes", 1, 30, "wl10"],
+ ["w10l1", "⬆️", "Corrompido · Ascendido", "Atinja o nível 60 em uma partida jogando de Corrompido.", "Classes", 3, 60, "wl10"],
+ ["w10l2", "⬆️", "Corrompido · Ápice", "Atinja o nível 99 em uma partida jogando de Corrompido.", "Classes", 4, 99, "wl10"],
+ ["w11k0", "⚡", "Xamã · Aprendiz", "Derrote 100 inimigos jogando de Xamã.", "Classes", 0, 100, "wk11"],
+ ["w11k1", "⚡", "Xamã · Veterano", "Derrote 500 inimigos jogando de Xamã.", "Classes", 1, 500, "wk11"],
+ ["w11k2", "⚡", "Xamã · Mestre", "Derrote 2.000 inimigos jogando de Xamã.", "Classes", 2, 2000, "wk11"],
+ ["w11k3", "⚡", "Xamã · Lenda", "Derrote 5.000 inimigos jogando de Xamã.", "Classes", 3, 5000, "wk11"],
+ ["w11b0", "👑", "Xamã · Caça-Chefes", "Derrote um chefe jogando de Xamã.", "Classes", 0, 1, "wb11"],
+ ["w11b1", "👑", "Xamã · Algoz de Reis", "Derrote 10 chefes jogando de Xamã.", "Classes", 2, 10, "wb11"],
+ ["w11b2", "👑", "Xamã · Terror dos Tronos", "Derrote 50 chefes jogando de Xamã.", "Classes", 3, 50, "wb11"],
+ ["w11s0", "🗺️", "Xamã · Desbravador", "Alcance a Fase 4 jogando de Xamã.", "Classes", 1, 4, "ws11"],
+ ["w11s1", "🗺️", "Xamã · Andarilho", "Alcance a Fase 6 jogando de Xamã.", "Classes", 2, 6, "ws11"],
+ ["w11s2", "🗺️", "Xamã · Conquistador", "Alcance a Fase 8 jogando de Xamã.", "Classes", 3, 8, "ws11"],
+ ["w11s3", "🗺️", "Xamã · Além do Fim", "Alcance a Fase 9 jogando de Xamã.", "Classes", 4, 9, "ws11"],
+ ["w11l0", "⬆️", "Xamã · Desperto", "Atinja o nível 30 em uma partida jogando de Xamã.", "Classes", 1, 30, "wl11"],
+ ["w11l1", "⬆️", "Xamã · Ascendido", "Atinja o nível 60 em uma partida jogando de Xamã.", "Classes", 3, 60, "wl11"],
+ ["w11l2", "⬆️", "Xamã · Ápice", "Atinja o nível 99 em uma partida jogando de Xamã.", "Classes", 4, 99, "wl11"],
+ ["w12k0", "⚙️", "Maquinista · Aprendiz", "Derrote 100 inimigos jogando de Maquinista.", "Classes", 0, 100, "wk12"],
+ ["w12k1", "⚙️", "Maquinista · Veterano", "Derrote 500 inimigos jogando de Maquinista.", "Classes", 1, 500, "wk12"],
+ ["w12k2", "⚙️", "Maquinista · Mestre", "Derrote 2.000 inimigos jogando de Maquinista.", "Classes", 2, 2000, "wk12"],
+ ["w12k3", "⚙️", "Maquinista · Lenda", "Derrote 5.000 inimigos jogando de Maquinista.", "Classes", 3, 5000, "wk12"],
+ ["w12b0", "👑", "Maquinista · Caça-Chefes", "Derrote um chefe jogando de Maquinista.", "Classes", 0, 1, "wb12"],
+ ["w12b1", "👑", "Maquinista · Algoz de Reis", "Derrote 10 chefes jogando de Maquinista.", "Classes", 2, 10, "wb12"],
+ ["w12b2", "👑", "Maquinista · Terror dos Tronos", "Derrote 50 chefes jogando de Maquinista.", "Classes", 3, 50, "wb12"],
+ ["w12s0", "🗺️", "Maquinista · Desbravador", "Alcance a Fase 4 jogando de Maquinista.", "Classes", 1, 4, "ws12"],
+ ["w12s1", "🗺️", "Maquinista · Andarilho", "Alcance a Fase 6 jogando de Maquinista.", "Classes", 2, 6, "ws12"],
+ ["w12s2", "🗺️", "Maquinista · Conquistador", "Alcance a Fase 8 jogando de Maquinista.", "Classes", 3, 8, "ws12"],
+ ["w12s3", "🗺️", "Maquinista · Além do Fim", "Alcance a Fase 9 jogando de Maquinista.", "Classes", 4, 9, "ws12"],
+ ["w12l0", "⬆️", "Maquinista · Desperto", "Atinja o nível 30 em uma partida jogando de Maquinista.", "Classes", 1, 30, "wl12"],
+ ["w12l1", "⬆️", "Maquinista · Ascendido", "Atinja o nível 60 em uma partida jogando de Maquinista.", "Classes", 3, 60, "wl12"],
+ ["w12l2", "⬆️", "Maquinista · Ápice", "Atinja o nível 99 em uma partida jogando de Maquinista.", "Classes", 4, 99, "wl12"],
+ ["w13k0", "🪤", "Armadilheiro · Aprendiz", "Derrote 100 inimigos jogando de Armadilheiro.", "Classes", 0, 100, "wk13"],
+ ["w13k1", "🪤", "Armadilheiro · Veterano", "Derrote 500 inimigos jogando de Armadilheiro.", "Classes", 1, 500, "wk13"],
+ ["w13k2", "🪤", "Armadilheiro · Mestre", "Derrote 2.000 inimigos jogando de Armadilheiro.", "Classes", 2, 2000, "wk13"],
+ ["w13k3", "🪤", "Armadilheiro · Lenda", "Derrote 5.000 inimigos jogando de Armadilheiro.", "Classes", 3, 5000, "wk13"],
+ ["w13b0", "👑", "Armadilheiro · Caça-Chefes", "Derrote um chefe jogando de Armadilheiro.", "Classes", 0, 1, "wb13"],
+ ["w13b1", "👑", "Armadilheiro · Algoz de Reis", "Derrote 10 chefes jogando de Armadilheiro.", "Classes", 2, 10, "wb13"],
+ ["w13b2", "👑", "Armadilheiro · Terror dos Tronos", "Derrote 50 chefes jogando de Armadilheiro.", "Classes", 3, 50, "wb13"],
+ ["w13s0", "🗺️", "Armadilheiro · Desbravador", "Alcance a Fase 4 jogando de Armadilheiro.", "Classes", 1, 4, "ws13"],
+ ["w13s1", "🗺️", "Armadilheiro · Andarilho", "Alcance a Fase 6 jogando de Armadilheiro.", "Classes", 2, 6, "ws13"],
+ ["w13s2", "🗺️", "Armadilheiro · Conquistador", "Alcance a Fase 8 jogando de Armadilheiro.", "Classes", 3, 8, "ws13"],
+ ["w13s3", "🗺️", "Armadilheiro · Além do Fim", "Alcance a Fase 9 jogando de Armadilheiro.", "Classes", 4, 9, "ws13"],
+ ["w13l0", "⬆️", "Armadilheiro · Desperto", "Atinja o nível 30 em uma partida jogando de Armadilheiro.", "Classes", 1, 30, "wl13"],
+ ["w13l1", "⬆️", "Armadilheiro · Ascendido", "Atinja o nível 60 em uma partida jogando de Armadilheiro.", "Classes", 3, 60, "wl13"],
+ ["w13l2", "⬆️", "Armadilheiro · Ápice", "Atinja o nível 99 em uma partida jogando de Armadilheiro.", "Classes", 4, 99, "wl13"],
+ ["q0k0", "🧑", "Humano · Orgulho", "Derrote 100 inimigos com a raça Humano.", "Raças", 0, 100, "qk0"],
+ ["q0k1", "🧑", "Humano · Campeão", "Derrote 1.000 inimigos com a raça Humano.", "Raças", 2, 1000, "qk0"],
+ ["q0k2", "🧑", "Humano · Ancestral", "Derrote 5.000 inimigos com a raça Humano.", "Raças", 3, 5000, "qk0"],
+ ["q0s", "🧑", "Humano · Lenda da Linhagem", "Alcance a Fase 8 com a raça Humano.", "Raças", 3, 8, "qs0"],
+ ["q1k0", "🧝", "Elfo · Orgulho", "Derrote 100 inimigos com a raça Elfo.", "Raças", 0, 100, "qk1"],
+ ["q1k1", "🧝", "Elfo · Campeão", "Derrote 1.000 inimigos com a raça Elfo.", "Raças", 2, 1000, "qk1"],
+ ["q1k2", "🧝", "Elfo · Ancestral", "Derrote 5.000 inimigos com a raça Elfo.", "Raças", 3, 5000, "qk1"],
+ ["q1s", "🧝", "Elfo · Lenda da Linhagem", "Alcance a Fase 8 com a raça Elfo.", "Raças", 3, 8, "qs1"],
+ ["q2k0", "🧔", "Anão · Orgulho", "Derrote 100 inimigos com a raça Anão.", "Raças", 0, 100, "qk2"],
+ ["q2k1", "🧔", "Anão · Campeão", "Derrote 1.000 inimigos com a raça Anão.", "Raças", 2, 1000, "qk2"],
+ ["q2k2", "🧔", "Anão · Ancestral", "Derrote 5.000 inimigos com a raça Anão.", "Raças", 3, 5000, "qk2"],
+ ["q2s", "🧔", "Anão · Lenda da Linhagem", "Alcance a Fase 8 com a raça Anão.", "Raças", 3, 8, "qs2"],
+ ["q3k0", "🧙", "Gnomo · Orgulho", "Derrote 100 inimigos com a raça Gnomo.", "Raças", 0, 100, "qk3"],
+ ["q3k1", "🧙", "Gnomo · Campeão", "Derrote 1.000 inimigos com a raça Gnomo.", "Raças", 2, 1000, "qk3"],
+ ["q3k2", "🧙", "Gnomo · Ancestral", "Derrote 5.000 inimigos com a raça Gnomo.", "Raças", 3, 5000, "qk3"],
+ ["q3s", "🧙", "Gnomo · Lenda da Linhagem", "Alcance a Fase 8 com a raça Gnomo.", "Raças", 3, 8, "qs3"],
+ ["q4k0", "👹", "Meio-orc · Orgulho", "Derrote 100 inimigos com a raça Meio-orc.", "Raças", 0, 100, "qk4"],
+ ["q4k1", "👹", "Meio-orc · Campeão", "Derrote 1.000 inimigos com a raça Meio-orc.", "Raças", 2, 1000, "qk4"],
+ ["q4k2", "👹", "Meio-orc · Ancestral", "Derrote 5.000 inimigos com a raça Meio-orc.", "Raças", 3, 5000, "qk4"],
+ ["q4s", "👹", "Meio-orc · Lenda da Linhagem", "Alcance a Fase 8 com a raça Meio-orc.", "Raças", 3, 8, "qs4"],
+ ["q5k0", "🧌", "Troll · Orgulho", "Derrote 100 inimigos com a raça Troll.", "Raças", 0, 100, "qk5"],
+ ["q5k1", "🧌", "Troll · Campeão", "Derrote 1.000 inimigos com a raça Troll.", "Raças", 2, 1000, "qk5"],
+ ["q5k2", "🧌", "Troll · Ancestral", "Derrote 5.000 inimigos com a raça Troll.", "Raças", 3, 5000, "qk5"],
+ ["q5s", "🧌", "Troll · Lenda da Linhagem", "Alcance a Fase 8 com a raça Troll.", "Raças", 3, 8, "qs5"],
+ ["q6k0", "🐂", "Minotauro · Orgulho", "Derrote 100 inimigos com a raça Minotauro.", "Raças", 0, 100, "qk6"],
+ ["q6k1", "🐂", "Minotauro · Campeão", "Derrote 1.000 inimigos com a raça Minotauro.", "Raças", 2, 1000, "qk6"],
+ ["q6k2", "🐂", "Minotauro · Ancestral", "Derrote 5.000 inimigos com a raça Minotauro.", "Raças", 3, 5000, "qk6"],
+ ["q6s", "🐂", "Minotauro · Lenda da Linhagem", "Alcance a Fase 8 com a raça Minotauro.", "Raças", 3, 8, "qs6"],
+ ["q7k0", "👺", "Goblin · Orgulho", "Derrote 100 inimigos com a raça Goblin.", "Raças", 0, 100, "qk7"],
+ ["q7k1", "👺", "Goblin · Campeão", "Derrote 1.000 inimigos com a raça Goblin.", "Raças", 2, 1000, "qk7"],
+ ["q7k2", "👺", "Goblin · Ancestral", "Derrote 5.000 inimigos com a raça Goblin.", "Raças", 3, 5000, "qk7"],
+ ["q7s", "👺", "Goblin · Lenda da Linhagem", "Alcance a Fase 8 com a raça Goblin.", "Raças", 3, 8, "qs7"],
+ ["q8k0", "🐻", "Urso-trovão · Orgulho", "Derrote 100 inimigos com a raça Urso-trovão.", "Raças", 0, 100, "qk8"],
+ ["q8k1", "🐻", "Urso-trovão · Campeão", "Derrote 1.000 inimigos com a raça Urso-trovão.", "Raças", 2, 1000, "qk8"],
+ ["q8k2", "🐻", "Urso-trovão · Ancestral", "Derrote 5.000 inimigos com a raça Urso-trovão.", "Raças", 3, 5000, "qk8"],
+ ["q8s", "🐻", "Urso-trovão · Lenda da Linhagem", "Alcance a Fase 8 com a raça Urso-trovão.", "Raças", 3, 8, "qs8"],
+ ["f1a", "🪓", "Brunilda · Vitória", "Derrote Brunilda, a Gigante Bárbara pela primeira vez.", "Chefes", 1, 1, "fbF1"],
+ ["f1b", "🪓", "Brunilda · Rival", "Derrote Brunilda, a Gigante Bárbara 10 vezes.", "Chefes", 3, 10, "fbF1"],
+ ["f1c", "🪓", "Brunilda · Pesadelo", "Derrote Brunilda, a Gigante Bárbara 50 vezes.", "Chefes", 4, 50, "fbF1"],
+ ["f1d", "🪓", "Brunilda · Sem Piedade", "Derrote Brunilda, a Gigante Bárbara no Difícil.", "Chefes", 3, 1, "fdF1"],
+ ["f1e", "🪓", "Brunilda · Em Grupo", "Derrote Brunilda, a Gigante Bárbara no cooperativo online.", "Chefes", 2, 1, "foF1"],
+ ["f2a", "🐎", "Cavaleiro Sombrio · Vitória", "Derrote Cavaleiro Sombrio pela primeira vez.", "Chefes", 1, 1, "fbF2"],
+ ["f2b", "🐎", "Cavaleiro Sombrio · Rival", "Derrote Cavaleiro Sombrio 10 vezes.", "Chefes", 3, 10, "fbF2"],
+ ["f2c", "🐎", "Cavaleiro Sombrio · Pesadelo", "Derrote Cavaleiro Sombrio 50 vezes.", "Chefes", 4, 50, "fbF2"],
+ ["f2d", "🐎", "Cavaleiro Sombrio · Sem Piedade", "Derrote Cavaleiro Sombrio no Difícil.", "Chefes", 3, 1, "fdF2"],
+ ["f2e", "🐎", "Cavaleiro Sombrio · Em Grupo", "Derrote Cavaleiro Sombrio no cooperativo online.", "Chefes", 2, 1, "foF2"],
+ ["f3a", "𓂀", "Faraó · Vitória", "Derrote Faraó pela primeira vez.", "Chefes", 1, 1, "fbF3"],
+ ["f3b", "𓂀", "Faraó · Rival", "Derrote Faraó 10 vezes.", "Chefes", 3, 10, "fbF3"],
+ ["f3c", "𓂀", "Faraó · Pesadelo", "Derrote Faraó 50 vezes.", "Chefes", 4, 50, "fbF3"],
+ ["f3d", "𓂀", "Faraó · Sem Piedade", "Derrote Faraó no Difícil.", "Chefes", 3, 1, "fdF3"],
+ ["f3e", "𓂀", "Faraó · Em Grupo", "Derrote Faraó no cooperativo online.", "Chefes", 2, 1, "foF3"],
+ ["f4a", "🛡️", "Sentinelas · Vitória", "Derrote Sentinelas do Portão pela primeira vez.", "Chefes", 2, 1, "fbF4"],
+ ["f4b", "🛡️", "Sentinelas · Rival", "Derrote Sentinelas do Portão 10 vezes.", "Chefes", 3, 10, "fbF4"],
+ ["f4c", "🛡️", "Sentinelas · Pesadelo", "Derrote Sentinelas do Portão 50 vezes.", "Chefes", 4, 50, "fbF4"],
+ ["f4d", "🛡️", "Sentinelas · Sem Piedade", "Derrote Sentinelas do Portão no Difícil.", "Chefes", 4, 1, "fdF4"],
+ ["f4e", "🛡️", "Sentinelas · Em Grupo", "Derrote Sentinelas do Portão no cooperativo online.", "Chefes", 2, 1, "foF4"],
+ ["f5a", "😈", "Demônio do Castelo · Vitória", "Derrote Demônio do Castelo pela primeira vez.", "Chefes", 2, 1, "fbF5"],
+ ["f5b", "😈", "Demônio do Castelo · Rival", "Derrote Demônio do Castelo 10 vezes.", "Chefes", 3, 10, "fbF5"],
+ ["f5c", "😈", "Demônio do Castelo · Pesadelo", "Derrote Demônio do Castelo 50 vezes.", "Chefes", 4, 50, "fbF5"],
+ ["f5d", "😈", "Demônio do Castelo · Sem Piedade", "Derrote Demônio do Castelo no Difícil.", "Chefes", 4, 1, "fdF5"],
+ ["f5e", "😈", "Demônio do Castelo · Em Grupo", "Derrote Demônio do Castelo no cooperativo online.", "Chefes", 2, 1, "foF5"],
+ ["f6a", "❄️", "Jack Geisel · Vitória", "Derrote Jack Geisel, o Esquecido pela primeira vez.", "Chefes", 2, 1, "fbF6"],
+ ["f6b", "❄️", "Jack Geisel · Rival", "Derrote Jack Geisel, o Esquecido 10 vezes.", "Chefes", 3, 10, "fbF6"],
+ ["f6c", "❄️", "Jack Geisel · Pesadelo", "Derrote Jack Geisel, o Esquecido 50 vezes.", "Chefes", 4, 50, "fbF6"],
+ ["f6d", "❄️", "Jack Geisel · Sem Piedade", "Derrote Jack Geisel, o Esquecido no Difícil.", "Chefes", 4, 1, "fdF6"],
+ ["f6e", "❄️", "Jack Geisel · Em Grupo", "Derrote Jack Geisel, o Esquecido no cooperativo online.", "Chefes", 2, 1, "foF6"],
+ ["f7a", "🧊", "Nicolau · Vitória", "Derrote Nicolau Andarilho pela primeira vez.", "Chefes", 3, 1, "fbF7"],
+ ["f7b", "🧊", "Nicolau · Rival", "Derrote Nicolau Andarilho 10 vezes.", "Chefes", 3, 10, "fbF7"],
+ ["f7c", "🧊", "Nicolau · Pesadelo", "Derrote Nicolau Andarilho 50 vezes.", "Chefes", 4, 50, "fbF7"],
+ ["f7d", "🧊", "Nicolau · Sem Piedade", "Derrote Nicolau Andarilho no Difícil.", "Chefes", 4, 1, "fdF7"],
+ ["f7e", "🧊", "Nicolau · Em Grupo", "Derrote Nicolau Andarilho no cooperativo online.", "Chefes", 2, 1, "foF7"],
+ ["f8a", "🪦", "Sepúlvia · Vitória", "Derrote Sepúlvia, a Senhora das Tumbas pela primeira vez.", "Chefes", 3, 1, "fbF8"],
+ ["f8b", "🪦", "Sepúlvia · Rival", "Derrote Sepúlvia, a Senhora das Tumbas 10 vezes.", "Chefes", 3, 10, "fbF8"],
+ ["f8c", "🪦", "Sepúlvia · Pesadelo", "Derrote Sepúlvia, a Senhora das Tumbas 50 vezes.", "Chefes", 4, 50, "fbF8"],
+ ["f8d", "🪦", "Sepúlvia · Sem Piedade", "Derrote Sepúlvia, a Senhora das Tumbas no Difícil.", "Chefes", 4, 1, "fdF8"],
+ ["f8e", "🪦", "Sepúlvia · Em Grupo", "Derrote Sepúlvia, a Senhora das Tumbas no cooperativo online.", "Chefes", 2, 1, "foF8"],
+ ["ben100", "👹", "Guerreiro Verde · Caçador", "Bestiário · Guerreiro Verde: derrote 100 na carreira.", "Bestiário", 0, 100, "en"],
+ ["ben1000", "👹", "Guerreiro Verde · Flagelo", "Bestiário · Guerreiro Verde: derrote 1.000 na carreira.", "Bestiário", 1, 1000, "en"],
+ ["ben5000", "👹", "Guerreiro Verde · Exterminador", "Bestiário · Guerreiro Verde: derrote 5.000 na carreira.", "Bestiário", 2, 5000, "en"],
+ ["ben20000", "👹", "Guerreiro Verde · Pesadelo", "Bestiário · Guerreiro Verde: derrote 20.000 na carreira.", "Bestiário", 4, 20000, "en"],
+ ["ber500", "🏹", "Arqueiro Inimigo · Flagelo", "Bestiário · Arqueiro Inimigo: derrote 500 na carreira.", "Bestiário", 2, 500, "er"],
+ ["ber2500", "🏹", "Arqueiro Inimigo · Exterminador", "Bestiário · Arqueiro Inimigo: derrote 2.500 na carreira.", "Bestiário", 3, 2500, "er"],
+ ["bec500", "🔮", "Feiticeiro · Flagelo", "Bestiário · Feiticeiro: derrote 500 na carreira.", "Bestiário", 2, 500, "ec"],
+ ["bec2500", "🔮", "Feiticeiro · Exterminador", "Bestiário · Feiticeiro: derrote 2.500 na carreira.", "Bestiário", 3, 2500, "ec"],
+ ["beb500", "🦍", "Grandalhão · Pesadelo", "Bestiário · Grandalhão: derrote 500 na carreira.", "Bestiário", 4, 500, "eb"],
+ ["bex100", "💣", "Kamikaze · Flagelo", "Bestiário · Kamikaze: derrote 100 na carreira.", "Bestiário", 2, 100, "ex"],
+ ["bex500", "💣", "Kamikaze · Exterminador", "Bestiário · Kamikaze: derrote 500 na carreira.", "Bestiário", 3, 500, "ex"],
+ ["bee100", "🛡️", "Escudeiro · Flagelo", "Bestiário · Escudeiro: derrote 100 na carreira.", "Bestiário", 2, 100, "ee"],
+ ["bee500", "🛡️", "Escudeiro · Exterminador", "Bestiário · Escudeiro: derrote 500 na carreira.", "Bestiário", 3, 500, "ee"],
+ ["bea100", "🦾", "Cavaleiro Blindado · Flagelo", "Bestiário · Cavaleiro Blindado: derrote 100 na carreira.", "Bestiário", 2, 100, "ea"],
+ ["bea500", "🦾", "Cavaleiro Blindado · Exterminador", "Bestiário · Cavaleiro Blindado: derrote 500 na carreira.", "Bestiário", 3, 500, "ea"],
+ ["bef100", "🥷", "Ninja · Flagelo", "Bestiário · Ninja: derrote 100 na carreira.", "Bestiário", 2, 100, "ef"],
+ ["bef500", "🥷", "Ninja · Exterminador", "Bestiário · Ninja: derrote 500 na carreira.", "Bestiário", 3, 500, "ef"],
+ ["beh100", "💚", "Curandeiro · Flagelo", "Bestiário · Curandeiro: derrote 100 na carreira.", "Bestiário", 2, 100, "eh"],
+ ["beh500", "💚", "Curandeiro · Exterminador", "Bestiário · Curandeiro: derrote 500 na carreira.", "Bestiário", 3, 500, "eh"],
+ ["bev100", "😈", "Invocador · Flagelo", "Bestiário · Invocador: derrote 100 na carreira.", "Bestiário", 2, 100, "ev"],
+ ["bev500", "😈", "Invocador · Exterminador", "Bestiário · Invocador: derrote 500 na carreira.", "Bestiário", 3, 500, "ev"],
+ ["beX50", "💀", "Esqueleto Campeão · Exterminador", "Bestiário · Esqueleto Campeão: derrote 50 na carreira.", "Bestiário", 3, 50, "exm"],
+ ["beX100", "💀", "Esqueleto Campeão · Pesadelo", "Bestiário · Esqueleto Campeão: derrote 100 na carreira.", "Bestiário", 4, 100, "exm"],
+ ["beqg1", "🗿", "Golem Antigo · Caçador", "Bestiário · Golem Antigo: derrote 1 na carreira.", "Bestiário", 1, 1, "eg"],
+ ["beqg25", "🗿", "Golem Antigo · Flagelo", "Bestiário · Golem Antigo: derrote 25 na carreira.", "Bestiário", 2, 25, "eg"],
+ ["beqg100", "🗿", "Golem Antigo · Exterminador", "Bestiário · Golem Antigo: derrote 100 na carreira.", "Bestiário", 3, 100, "eg"],
+ ["beqo1", "👺", "Orc Especial · Caçador", "Bestiário · Orc Especial: derrote 1 na carreira.", "Bestiário", 0, 1, "eo"],
+ ["beqo50", "👺", "Orc Especial · Flagelo", "Bestiário · Orc Especial: derrote 50 na carreira.", "Bestiário", 2, 50, "eo"],
+ ["beqo250", "👺", "Orc Especial · Exterminador", "Bestiário · Orc Especial: derrote 250 na carreira.", "Bestiário", 3, 250, "eo"],
+ ["beon100", "🌑", "Inimigos do online · Flagelo", "Bestiário · Inimigos do online: derrote 100 na carreira.", "Bestiário", 2, 100, "on"],
+ ["beon500", "🌑", "Inimigos do online · Exterminador", "Bestiário · Inimigos do online: derrote 500 na carreira.", "Bestiário", 3, 500, "on"],
+ ["beon1000", "🌑", "Inimigos do online · Pesadelo", "Bestiário · Inimigos do online: derrote 1.000 na carreira.", "Bestiário", 4, 1000, "on"],
+ ["gk25000", "☠️", "Maré Infinita", "Acumule 25.000 abates na carreira.", "Combate", 4, 25000, "k"],
+ ["gk50000", "☠️", "Devorador de Exércitos", "Acumule 50.000 abates na carreira.", "Combate", 4, 50000, "k"],
+ ["gk100000", "☠️", "Fim dos Tempos", "Acumule 100.000 abates na carreira.", "Combate", 4, 100000, "k"],
+ ["grk1000", "🌋", "Mil num Só Fôlego", "Alcance 1.000 abates em uma única partida.", "Combate", 4, 1000, "rk"],
+ ["grk1500", "🌋", "Cataclismo Ambulante", "Alcance 1.500 abates em uma única partida.", "Combate", 4, 1500, "rk"],
+ ["grk2000", "🌋", "Ninguém Sobrou", "Alcance 2.000 abates em uma única partida.", "Combate", 4, 2000, "rk"],
+ ["gcr5000", "🎯", "Precisão Cirúrgica", "Realize 5.000 acertos críticos na carreira.", "Combate", 3, 5000, "cr"],
+ ["gcr10000", "🎯", "Ponto Fraco", "Realize 10.000 acertos críticos na carreira.", "Combate", 3, 10000, "cr"],
+ ["gcr25000", "🎯", "Golpe do Destino", "Realize 25.000 acertos críticos na carreira.", "Combate", 4, 25000, "cr"],
+ ["gcr50000", "🎯", "Olhar Fatal", "Realize 50.000 acertos críticos na carreira.", "Combate", 4, 50000, "cr"],
+ ["gmh40", "💥", "Estrondo", "Cause 40 ou mais de dano em um único golpe.", "Combate", 2, 40, "mh"],
+ ["gmh50", "💥", "Terremoto", "Cause 50 ou mais de dano em um único golpe.", "Combate", 3, 50, "mh"],
+ ["gmh60", "💥", "Martelo dos Céus", "Cause 60 ou mais de dano em um único golpe.", "Combate", 3, 60, "mh"],
+ ["gmh80", "💥", "Fúria Titânica", "Cause 80 ou mais de dano em um único golpe.", "Combate", 4, 80, "mh"],
+ ["gmh100", "💥", "Golpe Impossível", "Cause 100 ou mais de dano em um único golpe.", "Combate", 4, 100, "mh"],
+ ["gpr250", "🛡️", "Bastião", "Execute 250 Parries na carreira.", "Desafios", 3, 250, "pr"],
+ ["gpr500", "🛡️", "Parede Viva", "Execute 500 Parries na carreira.", "Desafios", 3, 500, "pr"],
+ ["gpr1000", "🛡️", "Intocável pelo Aço", "Execute 1.000 Parries na carreira.", "Desafios", 4, 1000, "pr"],
+ ["gdp100", "🧪", "Bolsos Cheios", "Colete 100 itens caídos na arena (poções ou XP).", "Desafios", 1, 100, "dp"],
+ ["gdp250", "🧪", "Saqueador", "Colete 250 itens caídos na arena (poções ou XP).", "Desafios", 2, 250, "dp"],
+ ["gdp1000", "🧪", "Colecionador", "Colete 1.000 itens caídos na arena (poções ou XP).", "Desafios", 3, 1000, "dp"],
+ ["gdp2500", "🧪", "Tesouro Ambulante", "Colete 2.500 itens caídos na arena (poções ou XP).", "Desafios", 4, 2500, "dp"],
+ ["gup10", "🛒", "Freguês", "Compre 10 itens na loja.", "Loja", 0, 10, "up"],
+ ["gup50", "🛒", "Cliente Fiel", "Compre 50 itens na loja.", "Loja", 1, 50, "up"],
+ ["gup250", "🛒", "Patrono do Mercado", "Compre 250 itens na loja.", "Loja", 2, 250, "up"],
+ ["gup1000", "🛒", "Magnata da Arena", "Compre 1.000 itens na loja.", "Loja", 4, 1000, "up"],
+ ["gua1", "⚒️", "Forja Avançada", "Monte 1 itens avançados na loja.", "Loja", 0, 1, "ua"],
+ ["gua10", "⚒️", "Artesão", "Monte 10 itens avançados na loja.", "Loja", 1, 10, "ua"],
+ ["gua50", "⚒️", "Mestre Ferreiro", "Monte 50 itens avançados na loja.", "Loja", 2, 50, "ua"],
+ ["gua200", "⚒️", "Lenda da Bigorna", "Monte 200 itens avançados na loja.", "Loja", 4, 200, "ua"],
+ ["giu1", "✨", "Brilho Extra", "Aprimore 1 itens na loja.", "Loja", 2, 1, "iu"],
+ ["giu10", "✨", "Polimento", "Aprimore 10 itens na loja.", "Loja", 3, 10, "iu"],
+ ["giu50", "✨", "Perfeição", "Aprimore 50 itens na loja.", "Loja", 4, 50, "iu"],
+ ["gpg1000", "⭐", "Primeiras Estrelas", "Ganhe 1.000 pontos (⭐) na carreira.", "Loja", 0, 1000, "pg"],
+ ["gpg10000", "⭐", "Cofre Cheio", "Ganhe 10.000 pontos (⭐) na carreira.", "Loja", 1, 10000, "pg"],
+ ["gpg50000", "⭐", "Fortuna", "Ganhe 50.000 pontos (⭐) na carreira.", "Loja", 2, 50000, "pg"],
+ ["gpg250000", "⭐", "Tesouro Real", "Ganhe 250.000 pontos (⭐) na carreira.", "Loja", 3, 250000, "pg"],
+ ["gpg1000000", "⭐", "Milionário", "Ganhe 1.000.000 pontos (⭐) na carreira.", "Loja", 4, 1000000, "pg"],
+ ["gbo150", "👑", "Fim das Dinastias", "Derrote 150 chefes na carreira.", "Chefes", 4, 150, "bo"],
+ ["gbo300", "👑", "Quebra-Impérios", "Derrote 300 chefes na carreira.", "Chefes", 4, 300, "bo"],
+ ["gbo500", "👑", "Destino dos Tiranos", "Derrote 500 chefes na carreira.", "Chefes", 4, 500, "bo"],
+ ["gbo1000", "👑", "Mil Coroas", "Derrote 1.000 chefes na carreira.", "Chefes", 4, 1000, "bo"],
+ ["gmt1200", "⌛", "Resistência", "Sobreviva 1.200 segundos em uma única partida.", "Desafios", 3, 1200, "mt"],
+ ["gmt1800", "⌛", "Maratona", "Sobreviva 1.800 segundos em uma única partida.", "Desafios", 3, 1800, "mt"],
+ ["gmt2700", "⌛", "Inquebrável", "Sobreviva 2.700 segundos em uma única partida.", "Desafios", 4, 2700, "mt"],
+ ["gmt3600", "⌛", "Uma Hora de Glória", "Sobreviva 3.600 segundos em uma única partida.", "Desafios", 4, 3600, "mt"],
+ ["gmt5400", "⌛", "Eterno", "Sobreviva 5.400 segundos em uma única partida.", "Desafios", 4, 5400, "mt"],
+ ["gml30", "📈", "Experiente", "Atinja o nível 30 de personagem em uma partida.", "Progressão", 2, 30, "ml"],
+ ["gml35", "📈", "Endurecido", "Atinja o nível 35 de personagem em uma partida.", "Progressão", 2, 35, "ml"],
+ ["gml40", "📈", "Quarenta Batalhas", "Atinja o nível 40 de personagem em uma partida.", "Progressão", 3, 40, "ml"],
+ ["gml45", "📈", "Meio Caminho", "Atinja o nível 45 de personagem em uma partida.", "Progressão", 3, 45, "ml"],
+ ["gml50", "📈", "Cinquenta Cicatrizes", "Atinja o nível 50 de personagem em uma partida.", "Progressão", 3, 50, "ml"],
+ ["gml60", "📈", "Força Rara", "Atinja o nível 60 de personagem em uma partida.", "Progressão", 4, 60, "ml"],
+ ["gml70", "📈", "Poder Antigo", "Atinja o nível 70 de personagem em uma partida.", "Progressão", 4, 70, "ml"],
+ ["gml80", "📈", "Quase Divino", "Atinja o nível 80 de personagem em uma partida.", "Progressão", 4, 80, "ml"],
+ ["gml90", "📈", "Limiar Lendário", "Atinja o nível 90 de personagem em uma partida.", "Progressão", 4, 90, "ml"],
+ ["gms9", "🧭", "Além do Cemitério", "Alcance a Fase 9 da arena.", "Progressão", 3, 9, "ms"],
+ ["gms11", "🧭", "Território Desconhecido", "Alcance a Fase 11 da arena.", "Progressão", 4, 11, "ms"],
+ ["gms13", "🧭", "Profundezas", "Alcance a Fase 13 da arena.", "Progressão", 4, 13, "ms"],
+ ["gms14", "🧭", "Abismo Final", "Alcance a Fase 14 da arena.", "Progressão", 4, 14, "ms"],
+ ["gsd10", "🔱", "Caçador de Lendas", "Complete os Chefes Secretos 10 vezes na carreira.", "Chefes", 4, 10, "sd"],
+ ["gsd25", "🔱", "Lenda entre Lendas", "Complete os Chefes Secretos 25 vezes na carreira.", "Chefes", 4, 25, "sd"],
+ ["cm0", "🎵", "Ritmo Inicial", "Chegue ao combo C (3 golpes diferentes seguidos).", "Combate", 0, 3, "cm"],
+ ["cm1", "🎵", "Cadência", "Chegue ao combo B (6 golpes diferentes seguidos).", "Combate", 1, 6, "cm"],
+ ["cm2", "🎵", "Fluxo", "Chegue ao combo A (10 golpes diferentes seguidos).", "Combate", 2, 10, "cm"],
+ ["cm3", "🎵", "Estilo", "Chegue ao combo S (15 golpes diferentes seguidos).", "Combate", 3, 15, "cm"],
+ ["cm4", "🎵", "Virtuoso", "Chegue ao combo SS (20 golpes diferentes seguidos).", "Combate", 4, 20, "cm"],
+ ["cm5", "🎵", "Obra-Prima", "Chegue ao combo SSS (26 golpes diferentes seguidos).", "Combate", 4, 26, "cm"],
+ ["gcs10", "🎼", "Assinatura SSS", "Chegue ao combo SSS 10 vezes na carreira.", "Combate", 3, 10, "cs"],
+ ["gcs50", "🎼", "Coreógrafo", "Chegue ao combo SSS 50 vezes na carreira.", "Combate", 4, 50, "cs"],
+ ["gcs250", "🎼", "Maestro do Caos", "Chegue ao combo SSS 250 vezes na carreira.", "Combate", 4, 250, "cs"],
+ ["grn1", "🚪", "Primeira Entrada", "Comece 1 partidas.", "Desafios", 0, 1, "rn"],
+ ["grn10", "🚪", "Frequentador", "Comece 10 partidas.", "Desafios", 0, 10, "rn"],
+ ["grn50", "🚪", "Gladiador", "Comece 50 partidas.", "Desafios", 1, 50, "rn"],
+ ["grn100", "🚪", "Centenário", "Comece 100 partidas.", "Desafios", 2, 100, "rn"],
+ ["grn250", "🚪", "Veterano da Areia", "Comece 250 partidas.", "Desafios", 3, 250, "rn"],
+ ["grn500", "🚪", "Alma da Arena", "Comece 500 partidas.", "Desafios", 4, 500, "rn"],
+ ["grn1000", "🚪", "Mil Batalhas", "Comece 1.000 partidas.", "Desafios", 4, 1000, "rn"],
+ ["gdd1", "🪦", "Faz Parte", "Caia 1 vezes na arena (e volte sempre).", "Desafios", 0, 1, "dd"],
+ ["gdd25", "🪦", "Teimoso", "Caia 25 vezes na arena (e volte sempre).", "Desafios", 1, 25, "dd"],
+ ["gdd100", "🪦", "Indomável", "Caia 100 vezes na arena (e volte sempre).", "Desafios", 2, 100, "dd"],
+ ["gdd500", "🪦", "Fênix", "Caia 500 vezes na arena (e volte sempre).", "Desafios", 3, 500, "dd"],
+ ["hs2", "💀", "Prova de Fogo", "Alcance a Fase 2 no Difícil.", "Desafios", 1, 2, "hs"],
+ ["hs3", "💀", "Sol Cruel", "Alcance a Fase 3 no Difícil.", "Desafios", 1, 3, "hs"],
+ ["hs4", "💀", "Portão Fechado", "Alcance a Fase 4 no Difícil.", "Desafios", 2, 4, "hs"],
+ ["hs5", "💀", "Coração do Castelo", "Alcance a Fase 5 no Difícil.", "Desafios", 2, 5, "hs"],
+ ["hs6", "💀", "Muralha Gelada", "Alcance a Fase 6 no Difícil.", "Desafios", 3, 6, "hs"],
+ ["hs7", "💀", "Pico sem Volta", "Alcance a Fase 7 no Difícil.", "Desafios", 3, 7, "hs"],
+ ["hs8", "💀", "Tumba Aberta", "Alcance a Fase 8 no Difícil.", "Desafios", 4, 8, "hs"],
+ ["hs9", "💀", "Além do Difícil", "Alcance a Fase 9 no Difícil.", "Desafios", 4, 9, "hs"],
+ ["ghk500", "🩸", "Sem Atalhos", "Derrote 500 inimigos no Difícil.", "Desafios", 2, 500, "hk"],
+ ["ghk5000", "🩸", "Carrasco do Difícil", "Derrote 5.000 inimigos no Difícil.", "Desafios", 4, 5000, "hk"],
+ ["ghb10", "👑", "Coroas Pesadas", "Derrote 10 chefes no Difícil.", "Desafios", 3, 10, "hb"],
+ ["ghb50", "👑", "Rei do Difícil", "Derrote 50 chefes no Difícil.", "Desafios", 4, 50, "hb"],
+ ["gmp10", "🌐", "Companheiro", "Jogue 10 partidas online.", "Online", 1, 10, "mp"],
+ ["gmp50", "🌐", "Irmão de Armas", "Jogue 50 partidas online.", "Online", 2, 50, "mp"],
+ ["gmp100", "🌐", "Esquadrão", "Jogue 100 partidas online.", "Online", 3, 100, "mp"],
+ ["gmp250", "🌐", "Legião", "Jogue 250 partidas online.", "Online", 4, 250, "mp"],
+ ["gok500", "🤝", "Força Conjunta", "Derrote 500 inimigos no cooperativo online.", "Online", 2, 500, "ok"],
+ ["gok5000", "🤝", "Exército Unido", "Derrote 5.000 inimigos no cooperativo online.", "Online", 4, 5000, "ok"],
+ ["ggp1", "👻", "Espírito Inquieto", "Possua 1 inimigos no modo fantasma do online.", "Online", 1, 1, "gp"],
+ ["ggp25", "👻", "Marionetista", "Possua 25 inimigos no modo fantasma do online.", "Online", 2, 25, "gp"],
+ ["ggp100", "👻", "Senhor dos Corpos", "Possua 100 inimigos no modo fantasma do online.", "Online", 4, 100, "gp"],
+ ["gcg10", "👹", "Gigante Desperto", "Ative a Forma Gigante do Corrompido 10 vezes.", "Classes", 2, 10, "cG"],
+ ["gcg100", "👹", "Colosso Eterno", "Ative a Forma Gigante do Corrompido 100 vezes.", "Classes", 4, 100, "cG"],
+ ["gxw10", "🐺", "Alma de Lobo", "Assuma a forma de Lobo Espiritual do Xamã 10 vezes.", "Classes", 2, 10, "xW"],
+ ["gxw100", "🐺", "Matilha Espiritual", "Assuma a forma de Lobo Espiritual do Xamã 100 vezes.", "Classes", 4, 100, "xW"],
+ ["gbt1", "🤖", "Nunca Sozinho", "Comece 1 partidas com BOTs aliados.", "Desafios", 0, 1, "bt"],
+ ["gbt25", "🤖", "Comandante de BOTs", "Comece 25 partidas com BOTs aliados.", "Desafios", 2, 25, "bt"]
 ];
 // cria o estado de conquistas a partir do que está salvo
 function achCreate(raw){
@@ -4063,7 +4546,7 @@ function cmbTick(dt){if(CMB_MSGT>0){CMB_MSGT-=dt;if(CMB_MSGT<=0){CMB_MSGT=0;CMB_
 function cmbHit(cmv,silent){
  if(NET.gh||!cmv||silent)return{ok:false,silent:true};
  const res=cmbStep(CMB_S,cmv);
- if(res.ok){CMB_MSG='';CMB_MSGT=0;cmbUI(1);if(!(W[wi].C&&Object.keys(W[wi].C).length)&&res.hits%3==0)PAS.finT=t+.5}
+ if(res.ok){CMB_MSG='';CMB_MSGT=0;cmbUI(1);achCombo(res.hits);if(!(W[wi].C&&Object.keys(W[wi].C).length)&&res.hits%3==0)PAS.finT=t+.5}
  else if(res.repeated){cmbMsg('Varie o golpe!',1.1)}
  return res;
 }
@@ -4114,8 +4597,11 @@ function achOnKill(ee){if(ee&&ee.boss)maeBoss(ee);if(achOff())return;
  if(k==='b')st.eb++;else if(k==='x')st.ex++;else if(k==='e')st.ee++;else if(k==='a')st.ea++;else if(k==='f')st.ef++;else if(k==='h')st.eh++;else if(k==='v')st.ev++;
  else if(k==='r')st.er++;else if(k==='c')st.ec++;else if(k&&k[0]==='X')st.exm++;
  if(NET.on&&typeof ONK!=='undefined'&&ONK.includes(k))st.on++;
+ achInc('wk'+wi,wi>=0);achInc('qk'+race,race>=0);achInc('en',k==='n');achInc('eg',k==='qg');achInc('eo',k==='qa'||k==='qs'||k==='qh');achInc('hk',difS()==2);achInc('ok',NET.on&&!NET.pvp);
  if(ee.boss){
-  st.bo++;if(wi>=0)ACH_S.bw[wi]=1;
+  st.bo++;if(wi>=0)ACH_S.bw[wi]=1;achInc('wb'+wi,wi>=0);achInc('hb',difS()==2);
+  // chefe final: conta uma vez por luta (as duas Sentinelas e o cavaleiro com montaria contam quando cai o último)
+  if(k&&k[0]==='F'){const fm=maeFam(k);if(!E.some(o=>o!==ee&&o.boss&&o.hp>0&&o.k&&o.k[0]==='F'&&maeFam(o.k)===fm)){achInc('fb'+fm,1);if(difS()==2)st['fd'+fm]=1;if(NET.on&&!NET.pvp)st['fo'+fm]=1}}
   if(k==='H')st.bh++;if(k==='I')st.bi++;
   if(k==='K'||k==='Q'){st['s'+k]=1;achR.sec.add(k);if(achR.sec.has('K')&&achR.sec.has('Q'))st.sB=1}
   if(achR.hits===0)st.nh=1;
@@ -4133,15 +4619,22 @@ function achOnParry(){if(achOff())return;ACH_S.st.pr++;achCheck()}
 // contadores de conquista: item pego
 function achOnDrop(){if(achOff())return;ACH_S.st.dp++;achCheck()}
 // contadores de conquista: nível alcançado
-function achOnLvl(lv){if(achOff())return;if(lv>(ACH_S.st.ml|0)){ACH_S.st.ml=lv;achCheck()}}
+function achOnLvl(lv){if(achOff())return;const st=ACH_S.st;let ch=0;if(lv>(st.ml|0)){st.ml=lv;ch=1}if(wi>=0&&lv>(st['wl'+wi]|0)){st['wl'+wi]=lv;ch=1}if(ch)achCheck()}
 // contadores de conquista: melhoria escolhida
 function achOnPick(isMax){if(achOff())return;ACH_S.st.up++;achR.up++;if(isMax)ACH_S.st.uM=1;achCheck()}
 // contadores de conquista: elementos do Mago usados
 function achOnEl(n){if(achOff())return;achR.els.add(n);if(achR.els.size>(ACH_S.st.mg4|0)){ACH_S.st.mg4=achR.els.size;achCheck()}}
 // contadores de conquista: fase alcançada
-function achOnStage(lv){if(achOff())return;achR.hits=0;achR.sec.clear();const st=ACH_S.st;if(lv>(st.ms|0))st.ms=lv;if(lv>=3&&achR.t<240&&!F5R)st.sp=1;achCheck()}
+function achOnStage(lv){if(achOff())return;achR.hits=0;achR.sec.clear();const st=ACH_S.st;if(lv>(st.ms|0))st.ms=lv;achMax('ws'+wi,lv,wi>=0);achMax('qs'+race,lv,race>=0);achMax('hs',lv,difS()==2);if(lv>=3&&achR.t<240&&!F5R)st.sp=1;achCheck()}
 // marca um contador simples de conquista
 function achFlag(k,inc){if(achOff())return;if(inc)ACH_S.st[k]=(ACH_S.st[k]|0)+1;else ACH_S.st[k]=Math.max(ACH_S.st[k]|0,1);if(k==='s0')achR.sec.clear();achCheck()}
+// soma 1 num contador de conquista (se a condição valer) / guarda o maior valor
+function achInc(k,ok){if(ok)ACH_S.st[k]=(ACH_S.st[k]|0)+1}
+function achMax(k,v,ok){if(ok&&v>(ACH_S.st[k]|0))ACH_S.st[k]=v}
+// soma num contador e confere (fora do abate: partidas, quedas, loja, pontos, combo, possessão)
+// combo: maior combo da carreira e quantas vezes chegou ao SSS
+function achCombo(h){if(achOff())return;const st=ACH_S.st;let ch=0;if(h>(st.cm|0)){st.cm=h;ch=1}if(h===CMB_MAX_HITS){st.cs=(st.cs|0)+1;ch=1}if(ch)achCheck()}
+function achAdd(k,v=1){if(achOff())return;ACH_S.st[k]=(ACH_S.st[k]|0)+v;achCheck()}
 // por segundo: conquistas de tempo
 function achTick(dt){if(achOff())return;achR.t+=dt;achR.tm+=dt;if(achR.tm<1)return;achR.tm=0;const sec=Math.floor(achR.t);if(sec>(ACH_S.st.mt|0)){ACH_S.st.mt=sec;achCheck()}}
 // desenha a tela de Conquistas
@@ -4151,7 +4644,7 @@ function achUI(){
  const SF=['Todas','Desbloqueadas','Bloqueadas'],CF=['Todas',...ACH_CATS];
  $('afl').innerHTML='<div class="af-r">'+SF.map(f=>'<span class="bf'+(f===achSts?' on':'')+'" data-as="'+f+'">'+f+'</span>').join('')+'</div><div class="af-r">'+CF.map(c=>'<span class="bf'+(c===achCat?' on':'')+'" data-ac="'+c+'">'+c+'</span>').join('')+'</div>';
  const items=ACH.filter(a=>(achCat==='Todas'||a[4]===achCat)&&(achSts==='Todas'||(achSts==='Desbloqueadas'?!!ACH_S.u[a[0]]:!ACH_S.u[a[0]])));
- $('agr').innerHTML=items.length?items.map(a=>{const on=!!ACH_S.u[a[0]],tgt=a[6],val=on?tgt:Math.min(tgt,achVal(ACH_S,a[7],achR)),pw=Math.min(100,Math.round(100*val/Math.max(1,tgt)));
+ $('agr').innerHTML=items.length?items.map(a=>{const on=!!ACH_S.u[a[0]],tgt=a[6],val=on?tgt:Math.floor(Math.min(tgt,achVal(ACH_S,a[7],achR))),pw=Math.min(100,Math.round(100*val/Math.max(1,tgt)));
   return '<div class="ac'+(on?' on':'')+'"><div class="ac-h"><span class="ac-i">'+a[1]+'</span><div class="ac-m"><div class="ac-top"><span class="ac-c">'+a[4]+'</span><span class="ac-r r'+a[5]+'">'+ACH_TIER[a[5]]+'</span></div><b>'+a[2]+'</b><p>'+a[3]+'</p>'+achRw(a[0])+'</div></div><div class="ac-f"><div class="ac-bar"><i style="width:'+pw+'%"></i></div><span>'+(on?'✓ '+tgt+'/'+tgt:val+'/'+tgt)+'</span></div></div>'}).join(''):'<div class="ac" style="grid-column:1/-1;text-align:center;opacity:.9">Nenhuma conquista neste filtro ainda.</div>';
 }
 
@@ -4164,7 +4657,7 @@ function achUI(){
 // ícones do menu (pacote de ícones "FREE"): troca o emoji do começo do item por um ícone dourado; o texto sem o emoji continua traduzível
 const MIC={'Jogar solo':0,'Cooperativo':1,'Até a Morte':2,'2 contra 2':3,'Configurações':4,'Bestiário':5,'Conquistas':6,'Créditos':7,'Sair':8,'Fácil':9,'Normal':10,'Difícil':11,'BOTs aliados':12,'Inteligência dos BOTs':13,'Voltar':14,'Criar sala (anfitrião)':15,'Entrar no jogo de um amigo':16};
 function miIc(x){const t=String(x).replace(/^[^\p{L}\p{N}]+/u,''),k=MIC[t.replace(/:.*$/,'').trim()];return k===undefined?x:'<i class="gi" style="--i:'+k+'"></i>'+t}
-const MENU0=['Jogar solo','Cooperativo','⚔️ Até a Morte','👥 2 contra 2','Configurações','Bestiário','Conquistas','Créditos','Sair'],MENUF0=['','Jogue junto com amigos: crie uma sala ou entre na sala de alguém.','Todos contra todos online, de 2 a 5 jogadores, 3 vidas cada. Vence o último que sobrar.','Dupla contra dupla online (4 jogadores), 3 vidas cada e cura entre parceiros.','','Todos os inimigos e chefes: como agem e qual a fraqueza de cada um.','100 conquistas de mérito próprio para acompanhar seus marcos e desafios na arena.','Quem fez o jogo e os artistas dos modelos 3D.',''],
+const MENU0=['Jogar solo','Cooperativo','⚔️ Até a Morte','👥 2 contra 2','Configurações','Bestiário','Conquistas','Créditos','Sair'],MENUF0=['','Jogue junto com amigos: crie uma sala ou entre na sala de alguém.','Todos contra todos online, de 2 a 5 jogadores, 3 vidas cada. Vence o último que sobrar.','Dupla contra dupla online (4 jogadores), 3 vidas cada e cura entre parceiros.','','Todos os inimigos e chefes: como agem e qual a fraqueza de cada um.','Mais de 500 conquistas de mérito próprio para acompanhar seus marcos e desafios na arena.','Quem fez o jogo e os artistas dos modelos 3D.',''],
   MENU2=['🙂 Fácil','⚔️ Normal','💀 Difícil','🤖 BOTs aliados','🧠 Inteligência dos BOTs','◀ Voltar'],MENUF2=['Você causa mais dano e recebe menos. As conquistas ficam desligadas.','O jogo como foi balanceado.','Você causa menos dano e recebe mais. Chegue à fase 6 para desbloquear um prêmio.','Heróis controlados pelo computador que lutam do seu lado (0 a 3). Toque para trocar. Com BOTs, vêm mais inimigos.','Fácil: lentos e não desviam · Normal · Esperta: desviam das áreas marcadas e focam alvos importantes · Mestre: usam combos e focam o chefe. Toque para trocar.',''],
   MENU1=['🏠 Criar sala (anfitrião)','🔑 Entrar no jogo de um amigo','◀ Voltar'],MENUF1=['Cria uma sala com código de 4 dígitos para seus amigos entrarem. Eles precisam abrir esta página pelo convite.','Entre na sala de um amigo usando o código de 4 dígitos.',''];
 let MENUI=MENU0,MENUF=MENUF0,msub=0;
@@ -4941,7 +5434,7 @@ function cdStop(){clearTimeout(cdShow.t);const el=$('cdn');if(el)el.style.displa
 // começa a partida online
 function netStart(ro,late){if(NET.ph=='p')return;NET.ph='p';if(APV.on){apOff();$('cls').style.display='none'}setTimeout(()=>{if(NET.pvp)$('help').classList.add('off')},4000);{const hq=NET.R.peers().find(q=>q.presence&&q.presence.h==1);const md=NET.h?['co','pvp','tvt'][NET.mode|0]:((hq&&hq.presence.md)||'co');NET.pvp=md!='co';NET.tm=md=='tvt'?1:0;if(!NET.h&&hq&&hq.presence.tms)NET.tms=hq.presence.tms;if(!NET.tm)NET.tms=null;else if(!NET.tms)NET.tms={}}PV.t0=performance.now()/1000;PV.pk={};PV.s={};PV.end=0;PV.tk=0;PV.mn=0;PV.bt=8;p.lives=3;if(NET.pvp){try{vrLoad();otoLoad()}catch(e){}}if(NET.pvp){if(AIMFREE&&!CAMV){AIMV.cm0=1;CAMV=1;camApply()}setTimeout(()=>{if(pvAs())toast('🎯 Até a Morte: sem trava de alvo, só uma mira assistida leve na direção em que você olha')},2500);setTimeout(()=>{if(aimOn())toast('🎯 Mira livre: mire com a câmera (cruz no centro). Cabeça ×1,75 · pernas ×0,75 e deixam lento')},2500)}setTimeout(()=>{if(NET.ph=='p')toast(LIN=='touch'?'Sinais para o time: botão 📣':LIN=='pad'?'Sinais para o time: R3 (aqui) e L3 + direcional':'Sinais para o time: teclas 5 a 8')},5000);NET.late=0;NET.xb=0;NET.hck={};NET.stT=performance.now();NET.roster=ro;NET.idx=Math.max(0,ro.indexOf(meP()));NET.n=ro.length;NET.starting=0;
   restart();sex=NET.me.sx?1:0;NET.st={};NET.mid=meP();setRace(NET.me.rc);const w=meW();if(w==4){an.type=NET.me.a;an.max=[110,70,60][an.type];an.hp=an.max;AM2.color.setHex(AN[an.type][1]);AM2.map=an.type==1?TSTR:TFUR;anLook(an.type)}
-  start(w);achFlag('mp');if(NET.pvp){pvArena(1);if(NET.tm){const T=pvTeam(meP()),mates=NET.roster.filter(id=>pvTeam(id)===T),k=Math.max(0,mates.indexOf(meP()));p.x=(k?4:-4);p.z=T?-17:17}else{const a=NET.idx/Math.max(1,NET.n)*PI2+PI2/16;p.x=Math.sin(a)*14;p.z=Math.cos(a)*14}}else{p.x=(NET.idx-(NET.n-1)/2)*2.6;p.z=0}if(NET.pvp){p.lives=NET.rjPL>0?NET.rjPL:3;NET.rjPL=null;npres({pl:p.lives});setTimeout(()=>{if(pvOn())toast('⚔️ ATÉ A MORTE: todos contra todos, 3 vidas cada. Derrube inimigos (1–4 pts) e os outros jogadores (10 pts)!')},2500)}cx=p.x;cz=p.z;NET.gh=0;NET.em={};NET.lk='';$('lob').style.display='none';$('tm').style.display='block';scr='play';
+  start(w);achFlag('mp',1);if(NET.pvp){pvArena(1);if(NET.tm){const T=pvTeam(meP()),mates=NET.roster.filter(id=>pvTeam(id)===T),k=Math.max(0,mates.indexOf(meP()));p.x=(k?4:-4);p.z=T?-17:17}else{const a=NET.idx/Math.max(1,NET.n)*PI2+PI2/16;p.x=Math.sin(a)*14;p.z=Math.cos(a)*14}}else{p.x=(NET.idx-(NET.n-1)/2)*2.6;p.z=0}if(NET.pvp){p.lives=NET.rjPL>0?NET.rjPL:3;NET.rjPL=null;npres({pl:p.lives});setTimeout(()=>{if(pvOn())toast('⚔️ ATÉ A MORTE: todos contra todos, 3 vidas cada. Derrube inimigos (1–4 pts) e os outros jogadores (10 pts)!')},2500)}cx=p.x;cz=p.z;NET.gh=0;NET.em={};NET.lk='';$('lob').style.display='none';$('tm').style.display='block';scr='play';
   npres({ph:'p',d:0,hp:100,x:p.x,z:p.z,y:0,f:0,w,rc:NET.me.rc,at:0,sh:0,mk:0,zm:0,rd:0,xb:0});if(late)lateGhost(late)}
 // volta todos para o lobby
 function netToLobby(msg){if(!NET.R)return;rjClear();NET.tms=null;NET.tm=0;if(BNDR!=62){pvArena(0);setTimeout(()=>{try{pal(LV-1)}catch(e){}},0)}NET.pvp=0;if(AIMV.cm0){AIMV.cm0=0;CAMV=0;camApply()}{const xh=$('axh');if(xh){xh._on=false;xh.style.display='none'}}PV.end=0;pvUI();if(NET.pm)onPause(false);NET.ph='l';NET.starting=0;restart();cls=-1;$('cls').style.display='none';NET.gh=0;rpClear();$('tm').style.display='none';NET.me.rd=0;NET.lt=[];NET.late=0;NET.xb=0;npres({ph:'l',rd:0,d:0,ro:null,lt:null,xb:0});scr='lobby';$('lob').style.display='flex';lobUI();if(msg)toast(msg)}
@@ -5284,11 +5777,17 @@ function pad(){G.x=G.z=G.b=G.o=G.t=G.rx=G.ry=G.l2=G.r2=0;
 const BX=[],BWG=new THREE.RingGeometry(.86,1,48),BFG=new THREE.CircleGeometry(1,40);
 const bMesh=(g,c,o)=>{const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=.09;m.renderOrder=2;S.add(m);return m};
 // dificuldade crescente dos chefes finais (vitória esperada no solo: Brunilda 80% … Jack Geisel 20%): vida e dano de cada um
-const FBHPM={F1:2.2,F2:2.2,F3:1.25,F4:1.15,F5:1.4,F7:1.45,F6:1.45,F8:1.5},FBDMM={F1:4.2,F2:4.6,F3:1.75,F4:1.55,F5:2.7,F7:2.6,F6:2.0,F8:2.3};
+const FBHPM={F1:2.2,F2:2.2,F3:1.0,F4:1.15,F5:1.4,F7:1.45,F6:1.45,F8:1.5},FBDMM={F1:4.2,F2:4.6,F3:1.75,F4:1.55,F5:2.7,F7:2.2,F6:2.0,F8:2.3};
 // chefe final atual
 function fbCur(){for(const o of E)if(o.hp>0&&o.k[0]=='F'&&o.k!='Fk'){const k=o.k=='F4a'||o.k=='F4b'?'F4':o.k=='F6u'?'F6':o.k;if(FBDMM[k])return k}return null}
 // chefe acertou o jogador
-function bossHit(x,z,dm,stn,msg){if(p.inv>0||p.y>.45||dead||NET.gh)return;{const fk=fbCur();if(fk)dm*=FBDMM[fk]}if(dm<0)dm=-dm/100*PMX;hurt(dm,0,0);p.stn=Math.max(p.stn||0,stn*xcc());ring(p.x,p.z,1.4,0xffe27a);toast(msg)}
+// o jogador está virado para o chefe vivo mais perto?
+function bossFace(){let q=null,bd=1e9;for(const e of E){if(!e.boss||!(e.hp>0))continue;const d=Math.hypot(e.x-p.x,e.z-p.z);if(d<bd){bd=d;q=e}}if(!q)return false;const dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz)||1;return (dx*Math.sin(p.f)+dz*Math.cos(p.f))/d>.2}
+function bossHit(x,z,dm,stn,msg){if(p.inv>0||p.y>.45||dead||NET.gh)return;{const fk=fbCur();if(fk)dm*=FBDMM[fk]}if(dm<0)dm=-dm/100*PMX;
+  // defender de frente para o chefe segura parte do golpe (escudo: metade; quem defende sem escudo: 1/4) e encurta o atordoamento
+  // (vale depois do teto de dano por golpe de chefe: por isso vai em PAS.bkM, lido no hurt)
+  {const bs=p.blk&&!(p.gbT>t)&&bossFace();if(bs){PAS.bkM=W[wi].par?.5:.75;stn*=.5;sfx('parry');ring(p.x,p.z,1.2,0x9ac8ff)}}
+  hurt(dm,0,0);PAS.bkM=0;p.stn=Math.max(p.stn||0,stn*xcc());ring(p.x,p.z,1.4,0xffe27a);toast(msg)}
 // ---- Chefe final da fase: o subchefe (e os chefes secretos, se acordarem) cai, o spawn para, os inimigos que restaram precisam ser
 // derrotados e então o chefe final entra; quando ele cai, abre o portal. Por enquanto só a Vila (Brunilda).
 var FBS={ph:0,t:0,done:0};const FBK={1:'F1',2:'F2',3:'F3',4:'F4',5:'F5',6:'F7',7:'F6',8:'F8'},
@@ -5548,9 +6047,9 @@ function dkFoot(dt){for(const k of E){if(k.k!='Fk'||k.hp<=0)continue;if(k.wfl>0&
   else k.ab=.4;}
   for(const k of E){if(k.k!='Fk'||!k.lunge)continue;const q=k.lunge;q.t+=dt;if(q.t>0){const u=Math.min(1,q.t/q.T);k.x=q.sx+(q.tx-q.sx)*u;k.z=q.sz+(q.tz-q.sz)*u;bound(k);if(u>=1)k.lunge=null}}}
 
-// Faraó (Deserto): flutua no centro lançando magias e quase não sente dano (10%). O Sol de Rá acerta quem estiver à vista dele:
+// Faraó (Deserto): flutua no centro lançando magias e quase não sente dano (12%). O Sol de Rá acerta quem estiver à vista dele:
 // esconda-se atrás das ruínas ou dos obeliscos que surgem quando ele chega. Sem mana, desce para o corpo a corpo e leva dano
-// (no máximo 36% por descida); depois volta a flutuar.
+// (no máximo 36% por descida; o khopesh no chão tira 11% a cada 1,6 s, para o corpo a corpo ter sua janela); depois volta a flutuar.
 var PHO={m:[],ob:[]};
 // Faraó: coloca os pilares de proteção
 function phObSet(pts,inf){phObClear();PHO.pts=pts.map(v=>+v);PHO.inf=inf?1:0;const sm=L(inf?0x3a2a2e:0xd2a96a),gd=inf?new THREE.MeshBasicMaterial({color:0xff4020}):L(0xf0c040);for(let i=0;i+1<pts.length;i+=2){const x=pts[i],z=pts[i+1],g=new THREE.Group();g.position.set(x,0,z);
@@ -5595,22 +6094,22 @@ function phGuide(dt){const G=PHG,B=E.find(o=>o.k=='F3'&&o.hp>0),BF=!!B&&B.phf!==
   else{vis(G.dm,false);vis(G.mr,false)}
   phHint(warn?(cov?PHT.ok:PHT.sun):B?(BF?PHT.fl:PHT.me):'')}
 const PHC=['volley','sun','circles','volley','sun'],VGH=new Set();
-// O Faraó (chefe final do Deserto): comportamento
+// O Faraó (chefe final do Deserto): comportamento. 15/12: flutuando leva 12% do dano (era 5%: a luta virava maratona) e a bola de fogo tira 9% da vida (era 12%)
 function phAI(dt){for(const e of E){if(e.k!='F3'||e.hp<=0)continue;const D=e.dm,F=v=>+v.toFixed(1);
   if(e.ps===undefined){e.ps='c';e.pc=0;e.pi=0;e.fa=2.5;e.nohit=1;e.sp0=e.sp;e.bhp=e.hp;e.phf=1;secFx({a:'pf',id:e.id,on:1});
     const pts=[];for(let i=0;i<6;i++){const a=i/6*PI2+Math.PI/6;pts.push(F(e.x+Math.sin(a)*10.5),F(e.z+Math.cos(a)*10.5))}secFx({a:'ob',on:1,pts})}
-  {const ls=e.bhp-e.hp;if(ls>0){if(e.ps=='m'){if(e.hp<e.wfl){e.hp=e.wfl;e.ft=Math.min(e.ft,.6)}}else{e.hp=e.bhp-ls*.05;if(Math.random()<.3)puff(e.x,3,e.z,3,0xffe080,3,2,.3,.08)}}e.bhp=e.hp}
+  {const ls=e.bhp-e.hp;if(ls>0){if(e.ps=='m'){if(e.hp<e.wfl){e.hp=e.wfl;e.ft=Math.min(e.ft,.6)}}else{e.hp=e.bhp-ls*.12;if(Math.random()<.3)puff(e.x,3,e.z,3,0xffe080,3,2,.3,.08)}}e.bhp=e.hp}
   e.cd=9;
   if(e.ps=='c'){e.sp=0;e.fa-=dt;if(e.fa>0||e.wind>0)continue;const L=PHC.concat(e.pc>=1?['sun']:[],e.pc>=2?['volley']:[]);
     if(e.pi>=L.length){e.ps='m';e.ft=9;e.ma=1;e.wfl=Math.max(0,e.hp-e.mx*.36);e.sp=e.sp0*1.15;e.phf=0;secFx({a:'pf',id:e.id,on:0});secFx({a:'zm',m:'🔻 O Faraó ficou sem mana e desceu para o corpo a corpo: ataque!'});continue}
     const mv=L[e.pi++],T=secT();if(!T.length){e.fa=.5;continue}e.fmv='cast';if(L[e.pi]=='sun')secFx({a:'phn'});
-    if(mv=='volley'){for(const c of T){const a0=Math.atan2(c.x-e.x,c.z-e.z),vg=1+Math.floor(Math.random()*1e6);for(let k=-1;k<=1;k++)secFx({a:'zp',x:F(e.x),z:F(e.z),an:+(a0+k*.22).toFixed(2),v:14,l:2.4,dm:-12,vg,st:0,r:0,c:0xff9a2a,sz:1.3,m:'Bola de fogo do Faraó!'})}e.wind=.6;e.fa=1.5}
+    if(mv=='volley'){for(const c of T){const a0=Math.atan2(c.x-e.x,c.z-e.z),vg=1+Math.floor(Math.random()*1e6);for(let k=-1;k<=1;k++)secFx({a:'zp',x:F(e.x),z:F(e.z),an:+(a0+k*.22).toFixed(2),v:14,l:2.4,dm:-9,vg,st:0,r:0,c:0xff9a2a,sz:1.3,m:'Bola de fogo do Faraó!'})}e.wind=.6;e.fa=1.5}
     else if(mv=='sun'){secFx({a:'ra',x:F(e.x),z:F(e.z),w:2.2,dm:-45});secFx({a:'zm',m:'☀️ O Faraó invoca o Sol de Rá: esconda-se atrás das ruínas!'});e.wind=2.8;e.fa=3.8}
     else{for(const c of T){zc(c.x,c.z,2.6,1.1,-18,.6,0xe0b060,'Areia movediça!');const a=Math.random()*PI2;zc(c.x+Math.sin(a)*4,c.z+Math.cos(a)*4,2.6,1.3,-18,.6,0xe0b060,'Areia movediça!')}e.wind=.8;e.fa=1.7}
     continue}
   e.ft-=dt;if(e.ft<=0){e.ps='c';e.pi=0;e.pc++;e.fa=1.5;e.phf=1;e.sp=0;secFx({a:'pf',id:e.id,on:1});secFx({a:'zm',m:'🔺 O Faraó voltou a flutuar!'});continue}
   e.sp=e.sp0*1.15;e.ma-=dt;if(e.ma>0||e.wind>0)continue;const [tg,d]=secNear(secT(),e.x,e.z);if(!tg){e.ma=.4;continue}e.fmv='melee';
-  if(d<4.6){zn(e,Math.atan2(tg.x-e.x,tg.z-e.z),4.3,1.1,.6,-16,0,0xd8b040,'Golpe de khopesh!');e.wind=.6;e.ma=1.25}else e.ma=.3}}
+  if(d<4.6){zn(e,Math.atan2(tg.x-e.x,tg.z-e.z),4.3,1.1,.6,-11,0,0xd8b040,'Golpe de khopesh!');e.wind=.6;e.ma=1.6}else e.ma=.3}}
 // visual do Faraó (anfitrião e convidados): toucado de faraó na cabeça e flutuação enquanto conjura
 function phAnim(e,dt){const d=e.md;if(d&&!d.nem&&d.B&&d.B.Head){d.nem=1;const hg=new THREE.Group(),gd=L(0xe8c040),bl=L(0x2a4aa0);hg.position.set(0,.06,.07);hg.scale.setScalar(.85);
     add(new THREE.BoxGeometry(.32,.18,.3),gd,0,.06,0,hg);for(let i=0;i<3;i++)add(new THREE.BoxGeometry(.34,.035,.32),bl,0,.0+i*.06,0,hg);for(const sx of[-1,1]){add(new THREE.BoxGeometry(.08,.34,.14),gd,sx*.16,-.18,.04,hg);add(new THREE.BoxGeometry(.085,.03,.15),bl,sx*.16,-.12,.04,hg)}
@@ -5619,7 +6118,7 @@ function phAnim(e,dt){const d=e.md;if(d&&!d.nem&&d.B&&d.B.Head){d.nem=1;const hg
 
 // Sentinelas do Portão (Entrada do Castelo): duas, com guarda alta (10% do dano). Golpes muito amplos e investidas, às vezes juntas.
 // Quando o golpe ou a investida de uma acerta a outra (ou as duas colidem), a guarda quebra por 7 s: leva dano normal, no máximo 40% por
-// quebra. Se uma cai, a outra perde a guarda de vez e fica furiosa.
+// quebra. Se ninguém quebra a guarda por 22 s, ela cansa e abre sozinha (balanceamento 16/12). Se uma cai, a outra perde a guarda de vez e fica furiosa.
 function twBreak(e,why){if(!e||e.hp<=0||e.gb>0||!e.tw)return;e.gb=7;e.wfl=Math.max(0,e.hp-e.mx*.4);e.vul=7;e.wind=0;e.dash=null;e.stg=1.6;puff(e.x,2,e.z,24,0xffd060,6,4,.6,.18);shake=Math.max(shake,.4);
   secFx({a:'zm',m:why});secFx({a:'br',id:e.id,du:1.6})}
 // Sentinelas do Portão: o golpe acertou o alvo o?
@@ -5630,7 +6129,7 @@ function twHit(o,f){if(!o||o.hp<=0)return false;const dx=o.x-f.x,dz=o.z-f.z,d=Ma
 function twAI(dt){for(const e of E){if((e.k!='F4a'&&e.k!='F4b')||e.hp<=0)continue;const D=e.dm*(e.rage?1.25:1),o=e.tw,F=v=>+v.toFixed(1);
   if(e.bhp===undefined){e.bhp=e.hp;e.ab=e.k=='F4a'?1.5:2.6;e.gb=0;e.sp0=e.sp;e.nohit=1}
   {const ls=e.bhp-e.hp;if(ls>0){if(e.gb>0||e.rage){if(e.gb>0&&e.hp<e.wfl)e.hp=e.wfl}else{e.hp=e.bhp-ls*.05;if(Math.random()<.4)puff(e.x,2.2,e.z,3,0xd0d4e0,4,2,.25,.08)}}e.bhp=e.hp}
-  e.cd=9;if(e.gb>0){e.gb-=dt;e.ngT=0;if(e.gb<=0)secFx({a:'zm',m:'🛡️ A Sentinela ergueu a guarda de novo'})}else if(o&&o.hp>0){e.ngT=(e.ngT||0)+dt;if(e.ngT>30){e.ngT=0;twBreak(e,'😮‍💨 A Sentinela cansou de segurar a guarda!')}}if(e.stg>0){e.stg-=dt;e.sp=0;continue}
+  e.cd=9;if(e.gb>0){e.gb-=dt;e.ngT=0;if(e.gb<=0)secFx({a:'zm',m:'🛡️ A Sentinela ergueu a guarda de novo'})}else if(o&&o.hp>0){e.ngT=(e.ngT||0)+dt;if(e.ngT>22){e.ngT=0;twBreak(e,'😮‍💨 A Sentinela cansou de segurar a guarda!')}}if(e.stg>0){e.stg-=dt;e.sp=0;continue}
   // golpes pendentes: no fim do aviso, confere se acertou a outra Sentinela
   if(e.pend){e.pend.t-=dt;if(e.pend.t<=0){const f=e.pend;e.pend=null;if(o&&twHit(o,f))twBreak(o,'💥 A Sentinela acertou a parceira: guarda quebrada!')}}
   if(e.dash){const q=e.dash;q.t+=dt;if(q.t>0){const u=Math.min(1,q.t/q.T);e.x=q.sx+(q.tx-q.sx)*u;e.z=q.sz+(q.tz-q.sz)*u;bound(e);e.kx=e.kz=0;if(Math.random()<.5)puff(e.x,.3,e.z,2,0xb0a890,4,2,.4,.14);
@@ -6699,7 +7198,7 @@ function corr(){p.bs=0;if(p.lzOn)return;if(p.bh>0){p.bh=0;if(!(CD.ct>0))cLeap()}
 // salto explosivo do Corrompido
 function cLeap(){const q=nearest(16),a=q?aim(q):p.f,d=q?Math.max(0,Math.hypot(q.x-p.x,q.z-p.z)-1):6;CD.ct=1.5;p.f=p.dir=a;p.dg=.3;p.dv=d/.3;p.inv=.5;p.vy=7.5;p.clp=.3;p.clq=q;p.cbK='t';p.cbT=.9;p.att=0;sl.material.opacity=0;puff(p.x,.2,p.z,8,0xb44cff,3,2,.4,.14)}
 // forma gigante do Corrompido
-function giantOn(){p.gi=AWK>=4?55:40;p.gt=0;pst=100;p.inv=.8;pxFx('x-void-64',p.x,1.8,p.z,7,16);pxFx('x-fel-48',p.x,1.2,p.z,4,18);boom(p.x,p.z,7,3,20,cmbAction('GIANT','J'));ring(p.x,p.z,7,0xb44cff);ring(p.x,p.z,4,0x8dff5a);puff(p.x,.3,p.z,30,0xb44cff,8,6,.8,.22);shake=1;hs=.1;sfx('boss');toast('FORMA GIGANTE!');achFlag('cG')}
+function giantOn(){p.gi=AWK>=4?55:40;p.gt=0;pst=100;p.inv=.8;pxFx('x-void-64',p.x,1.8,p.z,7,16);pxFx('x-fel-48',p.x,1.2,p.z,4,18);boom(p.x,p.z,7,3,20,cmbAction('GIANT','J'));ring(p.x,p.z,7,0xb44cff);ring(p.x,p.z,4,0x8dff5a);puff(p.x,.3,p.z,30,0xb44cff,8,6,.8,.22);shake=1;hs=.1;sfx('boss');toast('FORMA GIGANTE!');achFlag('cG',1)}
 // raio dos olhos (Corrompido)
 function corrDash(){const gi=p.gi>0,gm=gi?1.25:1;
   if(p.lzOn){if(!p.lzc){p.lzc=1;toast('Raio concentrado!')}return true}
@@ -6749,15 +7248,18 @@ var ZPMC={};function zapFx(pts,w=.07,col){sfx('zap');const ZM=col?ZPMC[col]||(ZP
 function zEmit(L2){if(NET.on&&NET.ph=='p'&&L2.length)nemit('ev',{t:'zp',l:L2.map(a=>a.map(v=>+v.toFixed(1))),c:awZc()})}
 // lista de alvos do raio em cadeia
 function zChain(x,z,n,r0,first,jr=5.5){const out=first?[first]:[];let cx=first?first.x:x,cz=first?first.z:z,r=first?jr:r0;while(out.length<n){let q=null,b=r;for(const e of E){if(e.hp<=0||out.includes(e))continue;const d=Math.hypot(e.x-cx,e.z-cz);if(d<b){b=d;q=e}}if(!q)break;out.push(q);cx=q.x;cz=q.z;r=jr}return out}
+// raio do Xamã é magia: vale Toque Gélido e Sobrecarga Arcana como as magias do Mago (Ignição, Vampirismo e Eco vêm do pasMag);
+// o raio que o totem solta sozinho (TWS) não ativa passivas, igual às invocações
+function pasZap(e,a){if(hasP('inv')&&!e.boss)e.slow=Math.max(e.slow>0?e.slow:0,2);if(hasP('arq')&&t>=(PAS.arq||0)&&e.hp>0){PAS.arq=t+6;for(const o of E)if(o.hp>0&&Math.hypot(o.x-e.x,o.z-e.z)<2.5){o.hp-=a;dmgNum(o,a,1)}lring(e.x,e.z,2.5,0xc070ff);puff(e.x,1.2,e.z,14,0xc070ff,4,3,.5,.14)}}
 // raio a partir de um ponto
-function zapFrom(x,y,z,list,dm,L2,cmv,scmb){const pts=[x,y,z],mul=cmv?cmbMul():1;list.forEach((e,i)=>{if(TWS)twMark(e);DCMV=cmv||null;const a=crit(1)*dm*mul*Math.pow(.85,i)*(1+(RC.mag||0)),cr=CRT.on;e.hp-=a;achOnHit(a*sbOf()[0]);dmgNum(e,a,dm>1);if(cr)critFx(e,0,0,.32);eHit(e,.32,.1);pts.push(e.x,1.05*(e.sz||1),e.z);if(p.zl)p.zl.add(e)});if(list.length&&cmv)cmbHit(cmv,scmb);zapFx(pts,undefined,awZc());L2.push(pts)}
+function zapFrom(x,y,z,list,dm,L2,cmv,scmb){const pts=[x,y,z],mul=cmv?cmbMul():1;list.forEach((e,i)=>{if(TWS)twMark(e);DCMV=cmv||null;const a=crit(1)*dm*mul*Math.pow(.85,i)*(1+(RC.mag||0)),cr=CRT.on;if(!TWS)pasZap(e,a);e.hp-=a;achOnHit(a*sbOf()[0]);if(!TWS){pasMag(e,a);bpAdd(e,.012*Math.min(1.2,dm/2.2))}dmgNum(e,a,dm>1);if(cr)critFx(e,0,0,.32);eHit(e,.32,.1);pts.push(e.x,1.05*(e.sz||1),e.z);if(p.zl)p.zl.add(e)});if(list.length&&cmv)cmbHit(cmv,scmb);zapFx(pts,undefined,awZc());L2.push(pts)}
 // alvo do raio: até o raio do totem em volta do xamã, ou qualquer inimigo dentro da área de um totem (mesmo longe)
 const ZRG=12;function zTarget(){const ZRG=12+(wi==11&&AWK>=1?3:0);const inT=e=>TOT.some(o=>Math.hypot(e.x-o.x,e.z-o.z)<TRD),m=mouseFoe(60);if(m&&m.hp>0&&(Math.hypot(m.x-p.x,m.z-p.z)<ZRG||inT(m)))return m;let q=ptarget(ZRG);if(q)return q;let b=1e9;for(const e of E){if(e.hp<=0||!inT(e))continue;const d=Math.hypot(e.x-p.x,e.z-p.z);if(d<b){b=d;q=e}}return q}
 // lança o raio em cadeia
 function zCast(m,cmv,scmb){const L2=[],q=zTarget(),l=q?zChain(p.x,p.z,AWK>=4?12:AWK>=2?7:5,13,q,AWK>=4?6:5.5):[];if(l.length){p.f=aim(l[0]);zapFrom(p.x+Math.sin(p.f)*.5,1.5,p.z+Math.cos(p.f)*.5,l,2.2*m,L2,cmv,scmb)}
   for(const o of TOT){const lt=zChain(o.x,o.z,AWK>=2?5:3,TRD+2.5);if(lt.length)zapFrom(o.x,1.82,o.z,lt,(AWK>=2?1:.7)*m,L2,cmv,scmb)}zEmit(L2);if(L2.length){p.rh=.25;sfx('shot');shake=Math.max(shake,.1)}return L2.length>0}
 // puxa os inimigos presos pelo raio
-function zPull(){p.zw=0;const rt=1.8+(p.zhL||0)*.5+(AWK>=2?1:0),cmv=cmbAction('ZPULL','ZP'),a=.4*cmbMul()*(1+(RC.mag||0)),L2=[];let n=0;for(const e of p.zl){if(e.hp<=0||!E.includes(e))continue;n++;e.stun=Math.max(e.stun>0?e.stun:0,rt);e.hp-=a;dmgNum(e,a);ring(e.x,e.z,1.1,0x7fe8ff);const pt=[e.x,1,e.z,p.x,1.4,p.z];zapFx(pt,.05);L2.push(pt)}
+function zPull(){p.zw=0;const rt=1.8+(p.zhL||0)*.5+(AWK>=2?1:0),cmv=cmbAction('ZPULL','ZP'),a=.4*cmbMul()*(1+(RC.mag||0)),L2=[];let n=0;for(const e of p.zl){if(e.hp<=0||!E.includes(e))continue;n++;e.stun=Math.max(e.stun>0?e.stun:0,rt);e.hp-=a;dmgNum(e,a);pasMag(e,a);ring(e.x,e.z,1.1,0x7fe8ff);const pt=[e.x,1,e.z,p.x,1.4,p.z];zapFx(pt,.05);L2.push(pt)}
   p.zl.clear();zEmit(L2);CD.zp=Math.max(CD.zp||0,1.2);if(n){cmbHit(cmv);toast('Raio puxado: '+n+' preso'+(n>1?'s':'')+' ao chão!');shake=Math.max(shake,.25)}}
 // cura das águas
 function waterHeal(){CD.wh=7;p.ga='spell';sfx('heal');const h=25*(RC.heal||1);p.hp=Math.min(PMX,p.hp+h);if(AWK>=9&&wi==11){p.shd=Math.max(p.shd||0,PMX*.2);ring(p.x,p.z,1.6,0x9fe8ff)}p.rh=.45;hud();const sp=[[p.x,p.z,7]].concat(TOT.map(o=>[o.x,o.z,TRD]));
@@ -6830,7 +7332,7 @@ function wolfAnim(g,mv,k,pr,dash,air,dt){if(qdWolf(g,mv,pr,dash,air,dt))return;d
   const tb=mv>.05||dash?-.05:-.65,wag=S(t*(mv>.05?9:4))*(mv>.05?.12:.3);g.tl.forEach((s,i)=>{lp(s,'x',(i?(mv>.05?.08:-.25):tb)+(dash?.1:0));s.rotation.y+=((wag*(1+i*.4))-g.ty*.06*(i+1)-s.rotation.y)*Math.min(1,dt*(10-i*2))});
   g.fl.forEach((m,i)=>{const f=.7+.45*Math.abs(S(t*11+i*1.7))+(mv*.4);m.scale.set(1,f,1);m.rotation.x=-.5*mv-(dash?.6:0)});
   WFM.G.opacity=.55+.25*Math.abs(S(t*6))}
-var WFG=null;function wolfOn(){p.wf=1;xApply();if(WFG){WFG.hw=1.1;WFG.ly=undefined}p.zon=p.zc=0;p.vy=Math.min(p.vy,0);ring(p.x,p.z,3,0x7fe8ff);puff(p.x,1,p.z,26,0x8fdcff,6,5,.7,.2);sfx('lvl');toast('Lobo espiritual!');achFlag('xW')}
+var WFG=null;function wolfOn(){p.wf=1;xApply();if(WFG){WFG.hw=1.1;WFG.ly=undefined}p.zon=p.zc=0;p.vy=Math.min(p.vy,0);ring(p.x,p.z,3,0x7fe8ff);puff(p.x,1,p.z,26,0x8fdcff,6,5,.7,.2);sfx('lvl');toast('Lobo espiritual!');achFlag('xW',1)}
 // sai da forma de lobo
 function wolfOff(){p.wf=0;xApply();ring(p.x,p.z,2.5,0x7fe8ff);puff(p.x,1,p.z,18,0x8fdcff,5,4,.6,.18);toast('Forma de xamã')}
 // investida do lobo
@@ -7304,7 +7806,7 @@ function xamUpd(dt){for(let i=ZF.length-1;i>=0;i--){const z=ZF[i];z.t-=dt;if(z.t
   if(p.zon){p.zhT+=dt;if(held){if(p.zhT>.22){if(!p.zc){p.zc=1;p.zcCmv=cmbAction('ZAPCHAN','HOLD_L');toast('Canalizando o raio...')}p.zh=Math.min(3,p.zh+dt);p.rh=.2;p.zk=(p.zk||0)-dt;if(p.zk<=0){p.zk=.25/cmbSpd();zCast(.4*(1+p.zh*.6),p.zcCmv)}if(AWK>=1&&p.zh>=2&&!p.awTc){p.awTc=1;awClap();if(AWK>=10&&!(CD.awtn>0)){CD.awtn=12;awTornado()}}if(AWK>=3){p.awSk=(p.awSk||0)-dt;if(p.awSk<=0){p.awSk=.6;awSky()}}}}
     else{p.zon=0;p.awTc=0;p.zcCmv=null;p.zhL=p.zc?p.zh:0;CD.zp=p.zc?1.6:1;p.zc=0;p.zw=1.1}}
   p.zw-=dt;
-  if(p.wf&&p.dg>0&&p.wdh){const mul=cmbMul();for(const e of E){if(e.hp<=0||p.wdh.has(e)||Math.hypot(e.x-p.x,e.z-p.z)>2)continue;p.wdh.add(e);const a=1.4*mul*(1+(RC.phy||0));e.hp-=a;cmbHit(p.wdCmv);dmgNum(e,a,1);hitFx(e,Math.sin(p.f),Math.cos(p.f),2);e.kd=Math.max(e.kd>0?e.kd:0,1.5);eHit(e,.4,.12);shake=Math.max(shake,.25)}}else if(p.dg<=0)p.wdh=null}
+  if(p.wf&&p.dg>0&&p.wdh){const mul=cmbMul();for(const e of E){if(e.hp<=0||p.wdh.has(e)||Math.hypot(e.x-p.x,e.z-p.z)>2)continue;p.wdh.add(e);const a=1.4*mul*(1+(RC.phy||0))*pasMul(e);e.hp-=a;pasHit(e,'m');achOnHit(a*sbOf()[0]);cmbHit(p.wdCmv);dmgNum(e,a,1);hitFx(e,Math.sin(p.f),Math.cos(p.f),2);e.kd=Math.max(e.kd>0?e.kd:0,1.5);eHit(e,.4,.12);shake=Math.max(shake,.25)}}else if(p.dg<=0)p.wdh=null}
 // lobo empurra inimigos
 function wShove(x,z,f,dt){const fx=Math.sin(f),fz=Math.cos(f);for(const e of E){if(e.boss||e.hp<=0)continue;const dx=e.x-x,dz=e.z-z,d=Math.hypot(dx,dz);if(d>1.5||d<.001)continue;const sd=dx*fz-dz*fx>=0?1:-1,k=(1.5-d)*9*dt;e.x+=fz*sd*k+dx/d*k*.4;e.z+=-fx*sd*k+dz/d*k*.4}}
 // lobo visível
@@ -7490,7 +7992,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão como .glb puro, sem base64/JSON (menos memória e CPU no celular)
-const SWV='1215a';
+const SWV='1216a';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};
@@ -8359,7 +8861,7 @@ function ghDie(){NET.ghM='esp';NET.pzId=0;GHC.h=GHC.b=GHC.f=GHC.p=0;RC.spd=1.3;n
 // ✕ do espírito: possui o inimigo marcado; possuindo, solta o corpo (ele se desfaz) e volta a ser espírito
 function ghX(){if(!NET.gh||NET.ph!='p')return;if(NET.pzId){const id=NET.pzId,e=E.find(o=>o.id==id);NET.pzId=0;GHC.p=3;if(NET.h){if(e)e.pssT=0}else nemit('ev',{t:'pox',id});toast('Você soltou o corpo e voltou a ser espírito');return}
   if(GHC.p>0){toast('Aguarde '+Math.ceil(GHC.p)+' s para possuir de novo');return}const q=NET.pcand&&NET.pcand[0];if(!q){toast('Nenhum inimigo comum perto para possuir');return}
-  NET.pzId=q.id;NET.pzT=performance.now();GHC.s=0;if(NET.h)posStart(q,NET.mid);else nemit('ev',{t:'pos',id:q.id});toast('Você possuiu um inimigo! ○ ataque · □ especial · ✕ solta · 25 s')}
+  NET.pzId=q.id;NET.pzT=performance.now();GHC.s=0;if(NET.h)posStart(q,NET.mid);else nemit('ev',{t:'pos',id:q.id});achAdd('gp');toast('Você possuiu um inimigo! ○ ataque · □ especial · ✕ solta · 25 s')}
 // por quadro: espírito/possessão
 function ghostAct(dt){if(!NET.gh||NET.ph!='p'){ghHide();NET.ghM='';return}const m=ghMode();if(m!==NET.ghM){NET.ghM=m;npres({sp:m=='esp'?1:0})}for(const k in GHC)GHC[k]-=dt;
   if(m=='esp'){RC.spd=1.3;if(!SPO){SPO=new THREE.Mesh(new THREE.SphereGeometry(.32,12,9),new THREE.MeshBasicMaterial({color:0xbfe8ff,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(SPO)}SPO.visible=true;SPO.position.set(p.x,1.4+Math.sin(t*3)*.15,p.z);if(Math.random()<dt*10)puff(p.x,1.3,p.z,1,0xbfe8ff,.6,1,.6,.1);
@@ -8483,7 +8985,7 @@ function awCheck(an){const n=cls<0||NET.pvp?0:awTier(XL.lv);if(n>AWK&&an)awShow(
 function awList(w){const a=AWT&&AWT[w];return a?'<i class="awl">⭐ '+a.slice(0,4).map((x,i)=>'<span>'+AWL[i]+': '+x[0]+'</span>').join(' · ')+(a.length>4?' · <span>40–90: +'+(a.length-4)+' despertares</span>':'')+'</i>':''}
 // tela grande do despertar
 function awShow(n){const w=wi,a=AWT[w]&&AWT[w][n-1];if(!a)return;let d=$('awk');if(!d){d=document.createElement('div');d.id='awk';document.body.appendChild(d)}
-  d.innerHTML='<i>⭐ DESPERTAR!</i><b>'+a[0]+'</b><small><span>Nível '+AWL[n-1]+'</span> · <span>'+W[w].n+'</span></small><p>'+a[1]+'</p>';d.style.setProperty('--awc','#'+AWC[w].toString(16).padStart(6,'0'));
+  d.innerHTML='<i>Despertar</i><b>'+a[0]+'</b><small><span>Nível '+AWL[n-1]+'</span> · <span>'+W[w].n+'</span></small><p>'+a[1]+'</p>';d.style.setProperty('--awc','#'+AWC[w].toString(16).padStart(6,'0'));
   d.style.display='block';d.style.animation='none';void d.offsetWidth;d.style.animation='awIn 5s forwards';clearTimeout(awShow.t);awShow.t=setTimeout(()=>{d.style.display='none'},5100);
   const c=AWC[w];ring(p.x,p.z,4,c);ring(p.x,p.z,2.2,0xffffff);puff(p.x,1,p.z,34,c,5,7,.9,.2);if(FXV){fxBurst('light_01.png',p.x,1.2,p.z,c,.8,4,.8,0,1,0,2,.9);fxBurst('star_08.png',p.x,1.6,p.z,0xffffff,.5,2.4,.6,0,1.5,0,4,.9)}sfx('lvl');shake=Math.max(shake,.4);hs=Math.max(hs,.06)}
 // ---- corte de ar (meia-lua que voa e atravessa). Cores: 0 azul, 1 branco, 2 vermelho, 3 dourado, 4 roxo

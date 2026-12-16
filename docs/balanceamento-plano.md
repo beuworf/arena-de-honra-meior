@@ -11,9 +11,23 @@ são achados do zero para o objetivo abaixo.
 > morre em qualquer fase. O jogo tem que ser justo e recompensar habilidade: o jogador sente que
 > tem poder, mas precisa pensar um pouco. Fácil demais é entediante, difícil demais é injusto.
 
-Não há uma porcentagem cravada. Para o robô conseguir medir, usamos a **régua** abaixo (é
-interna, pode ser mexida se o dono sentir diferente jogando). "Fase 9" = vencer os 8 cenários e
-entrar no primeiro de novo.
+**Atualização de 15/12 (dono):**
+
+> Não vamos cravar meta fixa nem um nível X. Curva justa e natural de dificuldade, focada
+> principalmente na diversão, com o desafio bem justo só para não ficar entediante. Quem quiser
+> desafio joga no Difícil — e com BOTs ainda dá a opção "meio difícil". Para os níveis das fases
+> de cima, vale supor pela média das fases anteriores: pode não ser preciso, o que vale é a diversão.
+
+Por isso a régua abaixo deixou de ser meta: é só um **termômetro** para o robô achar problemas
+(fase-muro, fase entediante, classe muito acima ou abaixo das outras). O que manda é:
+1. **Curva suave:** cada fase um pouco mais difícil que a anterior, sem picos nem vales.
+2. **Diversão:** inimigo comum cai rápido, o perigo vem dos golpes avisados, elites e chefes.
+3. **Habilidade conta:** o robô bom vai claramente mais longe que o descuidado.
+4. **Classes parecidas:** nenhuma muito acima ou muito abaixo das outras.
+5. **Dificuldades em degraus:** Fácil tranquilo, Normal com desafio justo, Difícil para quem quer
+   desafio (com BOTs, o Difícil vira um meio-termo).
+
+"Fase 9" = vencer os 8 cenários e entrar no primeiro de novo. Régua antiga (só referência):
 
 | Dificuldade | Robô **bom** chega à fase 9 | Robô **descuidado** |
 |---|---|---|
@@ -90,8 +104,10 @@ na recarga de habilidades dessa classe, anotando no diário e contando ao dono. 
   nível, a causa de cada morte e o tempo médio para matar um inimigo comum.
 - **Atalho para as fases do fim:** para ajustar as fases 6–8 sem jogar a run toda, o robô pode
   começar direto na fase N com o **estado típico de chegada** (nível, itens, corações,
-  despertares), medido nas runs completas e guardado em `docs/bal11-chegada.json`. A verificação
-  final é sempre com runs completas.
+  despertares), medido nas runs completas e guardado em `docs/bal11-chegada.json`. Nas fases que
+  o robô quase não alcança, o nível de chegada é **estimado pela média de níveis ganhos nas fases
+  anteriores** (decisão do dono de 15/12: não precisa ser preciso). A verificação final é com runs
+  completas.
 - Tabelas injetadas sem editar o jogo: `window.ARENA_FASEK`, `window.ARENA_SBS`,
   `window.ARENA_LVK` (o jogo lê essas variáveis se existirem).
 - Cada run vai, linha a linha, para `docs/bal11-runs.jsonl` (classe, robô, dificuldade, tabelas
@@ -154,3 +170,77 @@ pronto (decisão do dono).
 - **15/12** — O agendamento de sábado não chegou a rodar (nada da etapa 1 foi feito). Antes do
   balanceamento, o dono pediu e entraram os **despertares dos níveis 40 a 90** (6 por classe) e o
   **nível máximo 99** (Lenda, sem poder). O balanceamento mede o jogo já com eles. Próximo: etapa 1.
+- **15/12** — Dono afrouxou o objetivo: sem meta fixa nem nível cravado; curva justa e natural,
+  focada na diversão, desafio só para não entediar (Difícil para quem quer desafio; com BOTs vira
+  meio-termo). A régua virou termômetro (seção 1). Nível de chegada das fases altas estimado pela
+  média das anteriores. Etapa 1 começada.
+- **15/12** — Dono reforçou: **classes de estratégia continuam medidas separado das diretas**
+  (robô estratégico para Assassino, Mago, Necromante, Xamã, Maquinista e Armadilheiro; as diretas
+  com o robô bom). Também pediu um resumo curto a cada 1 hora enquanto o balanceamento roda
+  (tarefa agendada de hora em hora nesta sessão).
+- **15/12** — Laboratório escrito: `tools/lab-fases.js` (abre o jogo direto da pasta, sem servidor,
+  acelera o laço e não desenha a tela) + `tools/lab-bot.js` (o robô, avaliado dentro do jogo; só
+  mexe nas mesmas entradas do jogador). Perfis `bom`, `estrategico` e `descuidado`. O robô faz a
+  missão da fase, abre o baú, pega poção com pouca vida, foge das áreas marcadas, esquiva de golpe
+  carregado e de projétil, foca o chefe, compra na loja pelo plano da classe (`IREC` +
+  `botWant` + `vdBuy`) e entra no portal. Uma run de 3 fases leva ~30 s reais. `FASEK`/`LVK` ainda
+  não existem no jogo: por enquanto o lab mexe só no que já lê de fora (`LAB_SBS`, `LAB_DIFK`,
+  `LAB_DLT`); as tabelas novas entram na etapa 3, quando forem usadas.
+- **15/12** — Robô melhorado antes de medir: esquiva no fim da carga do golpe (janela de
+  invencibilidade), defesa/parry nas classes de escudo, foco no chefe, sombra dos obeliscos no Sol de
+  Rá do Faraó, esquiva de bola de fogo de chefe, Maquinista desmonta e remonta construções. Atalho
+  `LAB_FASE`/`LAB_NV`/`LAB_PTS` para começar na fase N. **Etapa 1 concluída.**
+- **15/12** — **Etapa 2 (retrato de hoje, Normal, 64 runs):** Necromante 100% chega ao fim,
+  Arqueiro e Assassino 75%; Xamã ~fase 5 mas luta de 10+ min contra o chefe do castelo (entedia);
+  corpo a corpo morre nas fases 1–3 (Guardião e Paladino matam chefe devagar demais: o multiplicador
+  efetivo de dano deles é ~0,55–0,6 contra ~1,9 do Berserk/Necromante, e os chefes de "janela"
+  — Brunilda cansada, Faraó no chão — limitam o dano por janela). Maquinista e Corrompido morrem na
+  fase 1, mas parte disso é o robô (classes difíceis de jogar por robô): o dono deve testar essas
+  duas no fim. Descuidado morre na fase 1 em todas as classes (bom).
+  Nível médio de chegada: F2 13 · F3 22 · F4 29 · F5 36 · F6 40 · F7 46 · F8 50 · F9 55.
+- **15/12** — Dono: a run até o castelo sem morrer (quase nível 40) foi provavelmente de
+  **Berserk**, numa versão antiga. O robô Berserk hoje morre na fase 3 → o robô joga pior que um
+  jogador bom e/ou o corpo a corpo ficou pesado. Decisão: aliviar o corpo a corpo, não endurecer o
+  resto; alvo do robô = fase média ~5,5 por classe (jogador bom vai mais longe).
+- **15/12** — Teste de sensibilidade (só no lab): Normal com +25% de dano e −20% de dano recebido →
+  Berserk chegou ao fim numa run, Selvagem à fase 7, Disciplinado à 4; Guardião e Paladino empacam
+  (dano baixo). **Etapa 4 adiantada** (as classes antes da curva das fases, porque a diferença entre
+  classes domina): `tools/lab-classes.js` roda rodadas de 4 runs por classe e corrige um fator
+  [dano causado, dano recebido] por classe sobre o `SBS0`; estado em `docs/bal11-tabelas.json`.
+- **15/12** — Rodadas 1–4 (224 runs): o que mais pesava era a **curva das fases**, não as classes.
+  Faraó (F3) era um muro (~30% das mortes e 14 lutas sem fim); o Nicolau (F6) dava golpes de
+  320+; nas fases 8–9 ninguém morria. Mudanças no jogo: Faraó leva 12% do dano enquanto flutua (era
+  5%) e a bola de fogo tira 9% (era 12%); `FBDMM` do Nicolau 2,6 → 2,2; `PHK0` das fases 7–8
+  1,45 → 1,55 / 1,70. Fatores das classes suavizados (média geométrica das rodadas 2–5, porque com
+  4 runs a fase alcançada oscila demais); Corrompido e Maquinista congelados em [1,35, 0,811] e fora
+  do ajuste automático (o robô não sabe jogar essas duas; o dono testa no fim).
+- **15–16/12** — Rodadas 5–7 (216 runs) com a curva nova: mortes espalhadas pelas fases 3–7, sem
+  muro único; 10–20 runs por rodada zeram o jogo. Sobraram as **lutas que não acabam** (13 presas
+  na rodada 7: Guardião, Paladino, Xamã). O ajuste automático só subia o dano dessas classes (Paladino
+  chegou a ×3,08), o que não resolve. Causa real: o **robô não usava as habilidades** dessas classes.
+  Corrigido no robô: Paladino usa Onda de Fogo Sagrado, Martelos em Espiral e arremessa o martelo no
+  Faraó flutuando (das 6 runs de teste, 3 zeraram o jogo, contra quase nenhuma antes); Guardião usa a
+  escudada; Xamã **segura o raio para canalizar** (cerca de 5× o dano do toque; ele era 2–3× mais
+  lento em todas as fases); Monge usa voadora e rajada no ar (Faraó em ~165 s em vez de ~520 s).
+  No jogo: Faraó com 20% menos vida (`FBHPM` F3 1,25 → 1,0) contra a luta-maratona. Testado e
+  descartado: janela corpo a corpo do Faraó de 9 → 11 s (não mudou nada). Fatores do Paladino,
+  Guardião, Xamã e Monge recomeçam de valores razoáveis, porque estavam compensando o robô fraco.
+  Rodada 8 interrompida (o container reiniciou) e com robô trocado no meio: runs marcadas `cls8x`,
+  fora do ajuste.
+
+### 16/12 — rodadas 8 a 12 e fatores finais das classes
+- Faraó: golpe de khopesh mais leve (-11% da vida máx., a cada 1,6 s em vez de -16% a cada 1,25 s), porque escudo não bloqueia golpe de chefe e Paladino/Guardião travavam ali. HP do Faraó F3 1.25 → 1.0.
+- Sentinelas: cansam depois de 22 s de guarda (antes 30 s).
+- Rodadas 8–10 oscilaram muito (6 runs por classe); k suavizado pela média geométrica e ganho baixado para .2.
+- Rodadas 11–12: fase média ~6 em quase todas as classes. Presas raras: Sentinelas (fase 4) em classes corpo a corpo e Sepúlvia (fase 5) no Xamã.
+- k final (média geométrica de r11, r12 e saída da r12) assado no SBS0. Ver `docs/bal11-tabelas.json` → `k_assado`.
+- Para o dono testar: o Necromante ficou com o dano bem baixo, porque o robô joga bem com os lacaios; pode ficar fraco nas mãos de gente. Corrompido e Maquinista não foram ajustados (o robô não joga bem com eles).
+
+### 16/12 (madrugada) — fechamento
+- Xamã: o raio não ativava as passivas de magia nem a postura dos chefes; consertado (e -15% de dano para compensar).
+- Defender de frente para o chefe agora segura parte do golpe (escudo: metade; quem defende sem escudo: 1/4), aplicado depois do teto de dano por golpe de chefe (antes o teto engolia qualquer redução). O Guardião morria sempre no Nicolau (fase 6) em qualquer dificuldade.
+- Robô: pula as ondas marcadas com "pule!" (antes tentava sair andando de áreas de 8 m); Guardião/Monge defendem golpe de chefe quando não dá para esquivar.
+- Dificuldade: Fácil [1.3, .7] (antes [1.1, .9]) e Difícil [.92, 1.12] (antes igual ao Normal). Medição: Fácil ≈ Normal + 0,5 fase; Difícil ≈ Normal − 1 a 2 fases nas classes de estratégia. O robô descuidado (só um botão, nunca desvia) morre na fase 1 em qualquer dificuldade — é um piso, pior que qualquer pessoa.
+- Cooperativo online: curva de vida/dano dos inimigos ~6% mais suave por fase (na fase 9, ~5% abaixo do solo).
+- Rodada 13 com o robô melhorado: fase média ~6,6; ajuste final assado no SBS0.
+- Para o dono testar: Necromante (o robô joga muito bem com lacaios), Corrompido e Maquinista (não calibrados pelo robô).
