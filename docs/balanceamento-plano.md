@@ -244,3 +244,4 @@ pronto (decisão do dono).
 - Cooperativo online: curva de vida/dano dos inimigos ~6% mais suave por fase (na fase 9, ~5% abaixo do solo).
 - Rodada 13 com o robô melhorado: fase média ~6,6; ajuste final assado no SBS0.
 - Para o dono testar: Necromante (o robô joga muito bem com lacaios), Corrompido e Maquinista (não calibrados pelo robô).
+- Corrompido: o robô agora joga a classe como o dono descreveu — briga de perto (golpe cura e dá esquiva), raio dos olhos no chefe/fila (concentrado no chefe), salto + teleporte, onda no fim do combo ○, forma gigante com a barra cheia, busca os fragmentos de alma, e solta a onda antes da hora para guardar a esquiva (logo depois do combo ○ a esquiva vira onda). Antes: morria na fase 1 (Brunilda) em todas as runs. Agora (Normal, 5 runs): fases 4/6/6/6/6, média 5,6 — na faixa das outras classes, sem mexer na força.

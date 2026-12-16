@@ -42,6 +42,19 @@ function kit(q,d){const w=wi;
 // Maquinista: monta uma construção que ainda cabe (variando o tipo, como pede o limite de iguais) quando ninguém está colado
 function mqTryBuild(q,d){if(p.mqB||p.att>0||(q&&d<1.8&&MCS.length>1))return 0;const L=[...mqWOpts('T'),...mqWOpts('G')].filter(k=>mqCanBuild(k)&&MQ.pc>=MQK[k][3]);if(!L.length)return 0;
   const tq=q||near(20);if(tq)p.f=Math.atan2(tq.x-p.x,tq.z-p.z);MQ.sel=L[(Math.random()*L.length)|0];mqBuild();return 1}
+// Corrompido (bom e estratégico): briga de perto (cada golpe cura e aumenta a esquiva), raio dos olhos no chefe ou numa fila de inimigos,
+// salto explosivo seguido do teleporte com golpe, onda no fim do combo ○, forma gigante com a barra cheia numa briga grande, explosão final antes do gigante acabar
+function corrB(q,d){if(wi!=10||!ST.pf.mix||!q)return 0;const gi=p.gi>0,near_=r=>E.filter(e=>e.hp>0&&!e.dorm&&d2(e.x,e.z,p.x,p.z)<r).length;
+  const B=E.find(e=>e.hp>0&&e.boss&&!e.dorm&&d2(e.x,e.z,p.x,p.z)<16),bw=B&&B.wind>0&&!B.rng;
+  if(p.lzOn){if(bw||near_(2)>=2){delete ST.hold.b;tb=0;return 0}if(!p.lzc&&B&&pst>45&&q===B)dodge();return 1}
+  if(!gi&&pst>=100&&p.y<=.2&&!bw&&(B&&d2(B.x,B.z,p.x,p.z)<9||near_(7)>=4)){jump();ST.cgJ=t+.8;return 1}
+  if(gi&&p.gi<3&&p.gi>1.3&&near_(8)>=2){dodge();return 1}
+  if(p.cbT>0&&p.cbK=='t'&&Math.random()<.75){dodge();return 1}
+  if(p.cbT>0&&p.cbK=='o'&&!(CD.cw>0)&&d<9&&p.att<=0&&Math.random()<.6){p.f=Math.atan2(q.x-p.x,q.z-p.z);dodge();return 1}
+  if(!gi&&!bw&&pst>=(pst>=100?101:45)&&p.att<=0&&d>2.5&&d<15){const a=Math.atan2(q.x-p.x,q.z-p.z),fx=Math.sin(a),fz=Math.cos(a);let n=0;
+    for(const e of E){if(!(e.hp>0)||e.dorm)continue;const rx=e.x-p.x,rz=e.z-p.z,pr=rx*fx+rz*fz;if(pr>0&&pr<16&&Math.abs(rx*fz-rz*fx)<1.5)n++}
+    if(q.boss||n>=3){p.f=a;hold('b',q.boss?1.2:.9);applyHolds();return 1}}
+  return 0}
 // golpes "normais" por classe (perfil bom): uma mistura simples que qualquer jogador usa
 function press(q,d){const w=wi,r=Math.random();if(!ST.pf.mix){p.bl=.12;return}
   if(w==10&&(E.some(e=>e.hp>0&&e.boss&&e.wind>0&&!e.rng&&d2(e.x,e.z,p.x,p.z)<6*(e.sz||1))||zoneEsc()))return;
@@ -60,6 +73,8 @@ function press(q,d){const w=wi,r=Math.random();if(!ST.pf.mix){p.bl=.12;return}
 function think(){try{think0()}catch(err){ST.err=(ST.err||0)+1;ST.em=String(err&&err.message||err).slice(0,160)}}
 function think0(){const pf=ST.pf;clearIn();applyHolds();if(dead||scr!='play')return;
   if(XL.opts&&XL.opts.length)xPick((Math.random()*XL.opts.length)|0);
+  // Corrompido: segundo pulo no ar com a barra cheia = forma gigante
+  if(wi==10&&ST.cgJ>t&&p.y>.3&&!(p.gi>0)&&pst>=100){jump();ST.cgJ=0;return}
   if(p.mmg||p.dgr){if(Math.random()<.7)dodge();return}
   // 1) perigo: área marcada e golpe/projétil chegando
   // sai andando; se não der tempo, rola na hora do golpe (a esquiva tem invencibilidade)
@@ -68,12 +83,14 @@ function think0(){const pf=ST.pf;clearIn();applyHolds();if(dead||scr!='play')ret
   if(Math.random()<pf.zona){const z=zoneEsc();if(z){
     // golpe de chefe chegando sem esquiva pronta: quem defende vira para o chefe e segura a defesa (o escudo segura metade)
     if(pf.esq&&W[wi].par&&z[2]<.3&&p.dcd>0&&p.y<=.2){const B=E.find(e=>e.boss&&e.hp>0&&Math.hypot(e.x-p.x,e.z-p.z)<9);if(B){p.f=Math.atan2(B.x-p.x,B.z-p.z);J.x=J.z=0;hold('b',.45);applyHolds();ST.blkT=t+.45;return}}
-    delete ST.hold.b;tb=0;ST.blkT=0;mv(z[0],z[1]);if(p.dcd<=0&&z[2]<.3&&!(wi==10&&p.lzOn))dodge();return}}
+    delete ST.hold.b;tb=0;ST.blkT=0;mv(z[0],z[1]);
+    // Corrompido: logo depois do combo ○ a esquiva vira onda; quem conhece a classe solta a onda antes e guarda a esquiva para o fim do aviso
+    if(wi==10&&p.cbT>0&&p.cbK=='o'&&!(CD.cw>0)&&z[2]<.7&&z[2]>.32){dodge();return}if(p.dcd<=0&&z[2]<.3&&!(wi==10&&p.lzOn))dodge();return}}
   // classes com defesa (Guardião, Disciplinado, Berserk, Paladino, Monge): contra golpe corpo a corpo de frente, defende na hora (parry) metade das vezes
   if(pf.esq&&(ST.blkT>t)){J.x=J.z=0;return}
   if(pf.esq&&t>ST.dodgeT&&Math.random()<pf.esq){const dg=danger();if(dg){const blk=(wi<3||wi==7||wi==8)&&dg[2]&&dg[2].wind<=.22&&!dg[2].boss&&(p.dcd>0||Math.random()<.5)&&p.y<=.2;
     if(blk){p.f=Math.atan2(dg[2].x-p.x,dg[2].z-p.z);J.x=J.z=0;hold('b',.4);applyHolds();ST.blkT=t+.4;ST.dodgeT=t+.5;return}
-    if(wi==10&&p.lzOn){mv(dg[0],dg[1]);ST.dodgeT=t+.2;return}
+    if(wi==10&&(p.lzOn||p.gi>1.3||p.cbT>0&&p.cbK=='o'&&!(CD.cw>0))){delete ST.hold.b;tb=0;mv(dg[0],dg[1]);ST.dodgeT=t+.15;return}
     if(p.dcd<=0){mv(dg[0],dg[1]);dodge();ST.dodgeT=t+.6;return}}}
   let q=near(40),d=q?d2(q.x,q.z,p.x,p.z):1e9,gx=null,gz=null,stop=1.2,fight=true;
   // jogador bom foca o chefe (e o curandeiro/estandarte) quando não tem ninguém colado nele
@@ -84,6 +101,8 @@ function think0(){const pf=ST.pf;clearIn();applyHolds();if(dead||scr!='play')ret
     if(best){if(bd>.5&&!(phCover(sx,sz,p.x,p.z)&&!ra&&bd<2))mv(best[0]-p.x,best[1]-p.z);const q2=near(3.2);if(q2&&!q2.boss)press(q2,d2(q2.x,q2.z,p.x,p.z));else if(wi==7&&B&&!ra&&!(CD.mh>0)&&bd<1)p.thq=.05;else if(wi==8&&B&&!ra&&bd<1){if(p.y>.2){if(!(CD.pb>0))p.bl=.12}else if(!(CD.pb>0))jump()}return}}}
   // 2) vida baixa: poção perto ou recuar
   if(pf.pocao&&p.hp<PMX*.4){let bp=null,bd=28;for(const o of DR)if(o.k=='p'||o.k=='h'){const dd=d2(o.x,o.z,p.x,p.z);if(dd<bd){bd=dd;bp=o}}if(bp){gx=bp.x;gz=bp.z;stop=.2;fight=d<2.2}else if(q&&d<5&&p.hp<PMX*.25){mv(p.x-q.x,p.z-q.z);if(p.dcd<=0&&Math.random()<.3)dodge();return}}
+  // Corrompido: fragmento de alma por perto (cura e enche a barra) — vai buscar quando ninguém está colado
+  if(gx===null&&wi==10&&pf.mix&&SF.length&&!(p.gi>0)&&(p.hp<PMX*.85||pst<100)){let bf=null,bd=12;for(const f of SF){const dd=d2(f.x,f.z,p.x,p.z);if(dd<bd){bd=dd;bf=f}}if(bf&&(d>2.5||p.hp<PMX*.5)){gx=bf.x;gz=bf.z;stop=.3;fight=d<2.2}}
   // 3) fim de fase: loja e portal
   if(gx===null&&typeof PGT!='undefined'&&PGT){if(VND.g&&ST.shopLV!==LV){gx=VND.x;gz=VND.z;stop=2.4;fight=d<3;if(d2(VND.x,VND.z,p.x,p.z)<3.4)shop()}else{gx=PGT.x;gz=PGT.z;stop=0;fight=false}}
   // 4) missão (o chefe só aparece com ela feita)
@@ -102,6 +121,7 @@ function think0(){const pf=ST.pf;clearIn();applyHolds();if(dead||scr!='play')ret
     if(pf.zona&&zoneAhead(J.x,J.z)){J.x=-J.x;J.z=-J.z}
     // vira para o alvo quando está parado (a mira do toque faz o resto)
     if(Math.hypot(J.x,J.z)<.1)p.f=Math.atan2(dx,dz);
+    if(wi==10&&d<16&&corrB(q,d))return;
     const reach=rg?(wi==9?14:12):want+1.4;if(d<reach&&Math.random()<(pf.reac||.6)+.25){if(!(pf.kit&&kit(q,d)))press(q,d)}return}
   if(gx===null){if(!ST.wp||t>ST.wpT||d2(ST.wp[0],ST.wp[1],p.x,p.z)<2){const a=Math.random()*PI2,r=Math.random()*25;ST.wp=[Math.sin(a)*r,Math.cos(a)*r];ST.wpT=t+5}gx=ST.wp[0];gz=ST.wp[1]}
   const dx=gx-p.x,dz=gz-p.z,dd=Math.hypot(dx,dz);if(dd>stop)mv(dx,dz);
