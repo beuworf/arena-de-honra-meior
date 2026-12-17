@@ -420,6 +420,7 @@ html,body{font-family:var(--fb)}
 #awk b{font-family:var(--fd);font-weight:800;text-shadow:0 3px 0 var(--soot);margin:2px 0}
 #awk small{color:var(--bone-dim)}
 @media (prefers-reduced-motion:reduce){.mi:active,.bf:active,.btn:active,.bk:active{transform:none}}
+#pvol{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--bone,#eee3cc)}#pvol .btn{min-width:38px;padding:6px 10px;cursor:pointer}#pvol #pvn{min-width:42px;font-variant-numeric:tabular-nums}#pvol .pvt{font-weight:700;font-size:14px}
 </style>
 <style>
 /* ═══════════ BOTÕES DE IDIOMA (tela inicial) ═══════════ */
@@ -629,7 +630,7 @@ try{const sx=(JSON.parse(localStorage.getItem('arena_set')||'{}').sx|0)?'f':'m',
 <div id="fury"></div><div id="achPop" role="status" aria-live="polite"></div><div id="dmsg"><b>VOCÊ MORREU</b><small></small></div><div id="over"><div><span id="ovt">Você caiu</span><small id="rec"></small><small id="achEnd"></small><small id="runsum"></small><small>Toque ou clique para recomeçar</small></div></div>
 <div id="dn"></div>
 <div id="axh"><i></i><i></i><i></i><i></i><b></b></div>
-<div id="pause"><b id="ptl">PAUSADO</b><small id="phelp"></small><div id="psc"></div><div class="mi" id="pgo">▶ Continuar</div><div class="mi" id="prs">↺ Reiniciar fase (trocar classe)</div><div class="mi" id="pgu">🏳 Desistir da run</div><div class="mi" id="plv" style="display:none">🚪 Sair da partida</div><small id="pesc">Esc ou P também continuam</small></div>
+<div id="pause"><b id="ptl">PAUSADO</b><small id="phelp"></small><div id="psc"></div><div class="mi" id="pgo">▶ Continuar</div><div id="pvol"><span class="pvt">Volume geral</span><span class="btn" data-pv="-1">−</span><span id="pvn">60%</span><span class="btn" data-pv="1">+</span><span class="btn" data-pv="m" id="pvm">Som ligado</span></div><div class="mi" id="prs">↺ Reiniciar fase (trocar classe)</div><div class="mi" id="pgu">🏳 Desistir da run</div><div class="mi" id="plv" style="display:none">🚪 Sair da partida</div><small id="pesc">Esc ou P também continuam · M liga e desliga o som</small></div>
 <!-- ═══ MOTOR 3D (three.js r128) e, logo abaixo, o SCRIPT PRINCIPAL do jogo ═══ -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -2358,6 +2359,8 @@ addEventListener('keydown',e=>{if(e.repeat)return;
   if(scr!='play'){if(e.target&&e.target.tagName=='INPUT')return;if(scr=='menu'){if(e.code=='ArrowUp')msel=(msel+MENUI.length-1)%MENUI.length;else if(e.code=='ArrowDown')msel=(msel+1)%MENUI.length;else if(/^Digit[1-8]$/.test(e.code))menuPick(+e.code[5]-1);else if(e.code=='Enter')menuPick(msel);else if((e.code=='Escape'||e.code=='Backspace')&&msub)menuSub(0);menuUI()}else if(e.code=='Escape'){if(scr=='lobby')netLeave();else{listen=null;saveSet();showScr('menu')}}e.stopImmediatePropagation();return}
   if(cls<0){if(/^Digit[1-9]$/.test(e.code)&&+e.code[5]<=(stg==3?RN:stg?3:8))pickSel(+e.code[5]-1);else if(e.code=='ArrowLeft')csel=Math.max(0,csel-1);else if(e.code=='ArrowRight')csel=Math.min(stg==4?0:stg==3?RN-1:stg?2:7,csel+1);else if(e.code=='Enter')pickSel(csel);else if(e.code=='Escape'||e.code=='Backspace')back();else if(e.code=='KeyG')setSex(sex?0:1);if(cls<0)pickUI();e.stopImmediatePropagation();return}
   if(e.code=='Escape'&&typeof MQMN!='undefined'&&MQMN.open){mqMenu(0);e.stopImmediatePropagation();return}
+  // M liga e desliga o som na hora (a não ser que alguém tenha posto M num controle)
+  if(e.code=='KeyM'&&!e.repeat&&!Object.values(KB).includes('KeyM')){MUTE=!MUTE;musVol();saveSet();pvUI();toast(MUTE?'Mudo':'Som ligado');e.stopImmediatePropagation();return}
   if(e.code=='Escape'||e.code=='KeyP'){setPause(!PAUSED);e.stopImmediatePropagation();return}
   if(PAUSED)return;
   if(e.code=='KeyC'){askRestart();return}
@@ -3731,7 +3734,7 @@ function audBoot(){
 }
 // cria o sistema de áudio na primeira interação
 function acx(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const cp=AC.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;cp.connect(AC.destination);
-    AU.m=AC.createGain();AU.m.connect(cp);AU.fx=AC.createGain();AU.fx.gain.value=.9;AU.fx.connect(AU.m);AU.mu=AC.createGain();AU.mu.gain.value=0;AU.mu.connect(AU.m);
+    AU.m=AC.createGain();AU.m.connect(cp);AU.fx=AC.createGain();AU.fx.gain.value=.9;AU.fx.connect(AU.m);AU.mu=AC.createGain();AU.mu.gain.value=0;AU.mu.connect(AU.m);AU.cp=cp;
     const n=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.nb=n}
   if(AC.state=='suspended')AC.resume();AU.m.gain.value=MUTE?0:VOL;AU.fx.gain.value=SFXV;audBoot();return AC}catch(e){return null}}
 // toca um tom sintetizado (quando o arquivo de som não existe)
@@ -3773,6 +3776,8 @@ function musEl(md){
   if(!MU.el[md]){
     const a=new Audio(MUS_T[md]);a.loop=true;a.preload='auto';a.volume=0;
     a.addEventListener('error',()=>{MU.err[md]=1});
+    // 17/12: a trilha passa por um ganho do Web Audio — no iPhone/iPad o volume do elemento é só leitura, então o volume e o Mudo não mudavam a música
+    if(AC&&AU.cp)try{const g=AC.createGain();g.gain.value=0;AC.createMediaElementSource(a).connect(g);g.connect(AU.cp);a.volume=1;(MU.g||(MU.g={}))[md]=g}catch(e){}
     MU.el[md]=a;
   }
   return MU.el[md];
@@ -3784,9 +3789,11 @@ function musVol(){
   for(const k in MUS_T){
     const a=MU.el[k];if(!a)continue;
     if(k==MU.mode&&!MU.err[k])MU.vol[k]=tv;
-    a.volume=Math.max(0,Math.min(1,MU.vol[k]||0));
+    musSet(k,MU.vol[k]||0);
   }
 }
+// volume de uma trilha: pelo ganho do Web Audio quando a trilha passa por ele, senão pelo próprio elemento
+function musSet(k,v){v=Math.max(0,Math.min(1,v));const g=MU.g&&MU.g[k],a=MU.el[k];if(g&&AC)g.gain.setTargetAtTime(v,AC.currentTime,.03);else if(a)a.volume=v}
 // gera uma frase melódica para a música sintetizada
 function musPhrase(){const r=[];let d=0;for(let i=0;i<8;i++){d=Math.max(-2,Math.min(9,d+[-2,-1,0,1,1,2,3][Math.floor(Math.random()*7)]));r.push(Math.random()<.25?null:d)}return r}
 // uma batida da música sintetizada (reserva)
@@ -3812,8 +3819,10 @@ function musTick(){
       const a=MU.el[k];if(!a)continue;
       const tgt=(k==MU.mode)?tv:0;
       const v0=MU.vol[k]||0,v1=Math.abs(tgt-v0)<.025?tgt:v0+(tgt-v0)*.28;
-      MU.vol[k]=v1;a.volume=Math.max(0,Math.min(1,v1));
+      MU.vol[k]=v1;musSet(k,v1);
       if(k!=MU.mode&&v1<=.005&&!a.paused){a.pause();if(k!='menu')try{a.currentTime=0}catch(e){}}
+      // mudo ou volume zerado: a trilha atual também para (garante silêncio mesmo onde o volume não obedece)
+      else if(k==MU.mode&&tgt<=0&&v1<=.005&&!a.paused)a.pause();
     }
     if(AC&&AU.mu)AU.mu.gain.setTargetAtTime(0,AC.currentTime,.1);
     return;
@@ -6313,12 +6322,12 @@ function recSave(){achFlushEnd(1);const nk=kills>(REC.k|0),nl=LV>(REC.lv|0);if(n
 function recShow(){let r={};try{r=JSON.parse(localStorage.getItem('arena_rec')||'{}')}catch(e){}let pd=null;try{pd=localStorage.getItem('arena_premio_dif')}catch(e){}$('mrec').textContent=(r.k?'🏆 Recorde: '+r.k+' abates · nível '+(r.lv|0)+' · ':'')+'🎖️ Conquistas: '+Object.keys(ACH_S.u).length+'/'+ACH.length+(pd?' · 🐻 Urso-trovão liberado':'')}
 let PAUSED=false;
 // pausa/despausa
-function setPause(v){if(NET.on&&NET.ph=='p'&&scr=='play'){onPause(v&&!NET.pm);return}if(v&&(NET.on||dead||cls<0||scr!='play'))return;
+function setPause(v){if(v)pvUI();if(NET.on&&NET.ph=='p'&&scr=='play'){onPause(v&&!NET.pm);return}if(v&&(NET.on||dead||cls<0||scr!='play'))return;
   PAUSED=v;pauseLook(0);$('phelp').textContent=matchMedia('(pointer:coarse)').matches?'Analógico esquerdo: mover. Arraste o lado direito da tela (ou o analógico da câmera) para girar a câmera. ○ golpe rápido, △ golpe forte, □ defesa, ✕ pular, R1 esquivar, L1 habilidade da classe (no mercador: comprar), R2 e L2: habilidades extras de algumas classes, START pausa. Tiros: parado, miram no inimigo mais próximo; andando, saem na direção do analógico':$('help').textContent;$('pause').style.display=v?'flex':'none';if(!v)last=performance.now()}
 // online: o jogo não para; o mesmo painel mostra o placar ao vivo de cada jogador e a opção de desistir
-function pauseLook(on){$('pause').classList.toggle('pon',!!on);$('ptl').textContent=on?'📊 Placar':'PAUSADO';$('pgo').textContent=on?'▶ Voltar ao jogo':'▶ Continuar';$('prs').style.display=on?'none':'';$('pgu').textContent=on?'🏳 Desistir (conta como morte)':'🏳 Desistir da run';$('pesc').textContent=on?'O jogo continua: no online não há pausa':'Esc ou P também continuam';$('psc').style.display=on?'block':'none';$('phelp').style.display=on?'none':''}
+function pauseLook(on){$('pause').classList.toggle('pon',!!on);$('ptl').textContent=on?'📊 Placar':'PAUSADO';$('pgo').textContent=on?'▶ Voltar ao jogo':'▶ Continuar';$('prs').style.display=on?'none':'';$('pgu').textContent=on?'🏳 Desistir (conta como morte)':'🏳 Desistir da run';$('pesc').textContent=on?'O jogo continua: no online não há pausa':'Esc ou P também continuam · M liga e desliga o som';$('psc').style.display=on?'block':'none';$('phelp').style.display=on?'none':''}
 // pause no online (o jogo continua)
-function onPause(v){NET.pm=v?1:0;pauseLook(v);{const b=$('plv');b.style.display=v?'':'none';b.dataset.cf='';b.textContent=NET.h?'🚪 Encerrar a partida e sair':'🚪 Sair da partida'}$('xup').style.visibility=v?'hidden':'';$('pause').style.display=v?'flex':'none';$('pgu').style.display=v&&NET.gh?'none':'';if(v)pscUI()}
+function onPause(v){NET.pm=v?1:0;if(v)pvUI();pauseLook(v);{const b=$('plv');b.style.display=v?'':'none';b.dataset.cf='';b.textContent=NET.h?'🚪 Encerrar a partida e sair':'🚪 Sair da partida'}$('xup').style.visibility=v?'hidden':'';$('pause').style.display=v?'flex':'none';$('pgu').style.display=v&&NET.gh?'none':'';if(v)pscUI()}
 // placar no pause online
 function pscUI(){if(!NET.pm)return;const d=NET.h?rankData():NET.scd;if(!d||!d.rows){$('psc').textContent='…';return}const T=['n','r','c','b','B'],tot=r=>T.reduce((a,k)=>a+(r.k[k]||0),0),rows=d.rows.slice().sort((a,b)=>tot(b)-tot(a)||b.bd-a.bd);
   const esc=x=>String(x).replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;');$('psc').innerHTML='<table><tr><th>Jogador</th><th>Nv</th><th>Abates</th><th>Dano no chefe</th><th>Apoio</th><th></th></tr>'+rows.map(r=>'<tr><td class="notr">'+esc(r.nm)+'</td><td>'+r.lv+'</td><td>'+tot(r)+'</td><td>'+Math.round(r.bd)+'</td><td>'+(r.su||0)+'</td><td>'+(r.dd?'💀':'❤️')+'</td></tr>').join('')+'</table><small>'+'Nível '+d.lv+' · '+'Abates do grupo: '+d.kc+'</small>'}
@@ -6326,7 +6335,10 @@ function pscUI(){if(!NET.pm)return;const d=NET.h?rankData():NET.scd;if(!d||!d.ro
 function netQuit(){if(!NET.on)return;const b=$('plv');if(NET.h){if(!b.dataset.cf){b.dataset.cf='1';b.textContent='⚠️ Toque de novo: encerra a partida para todos';return}nemit('cmd',{t:'hx'});setTimeout(()=>netLeave('Você encerrou a partida'),400);return}netLeave('Você saiu da partida')}
 // desistir no online (conta como morte)
 function giveUpOnline(){if(NET.gh||!NET.on||NET.ph!='p')return;onPause(false);toast('Você desistiu: conta como morte');p.mk=0;p.hp=0;netDie()}
-$('pgo').addEventListener('pointerdown',e=>{e.stopPropagation();setPause(false)});$('plv').addEventListener('pointerdown',e=>{e.stopPropagation();sfx('click');netQuit()});$('lkp').addEventListener('pointerdown',e=>{e.stopPropagation();const t=e.target.closest('[data-lk],[data-co],#lkx');if(!t)return;lkClick(t)});$('prs').addEventListener('pointerdown',e=>{e.stopPropagation();setPause(false);openC()});$('pgu').addEventListener('pointerdown',e=>{e.stopPropagation();if(NET.on&&NET.pm){giveUpOnline();return}setPause(false);if(!dead&&!NET.on){dead=true;$('ovt').textContent='Você desistiu';recSave();rsShow();$('over').style.display='flex'}});
+$('pgo').addEventListener('pointerdown',e=>{e.stopPropagation();setPause(false)});
+// som no menu de pausa (o mesmo volume geral e o mesmo Mudo das configurações)
+function pvUI(){const n=$('pvn'),m=$('pvm');if(n)n.textContent=Math.round(VOL*100)+'%';if(m){m.textContent=MUTE?'Mudo':'Som ligado';m.classList.toggle('on',!!MUTE)}}
+$('pvol').addEventListener('pointerdown',e=>{e.stopPropagation();const t=e.target.closest('[data-pv]');if(!t)return;const v=t.dataset.pv;if(v=='m')MUTE=!MUTE;else{VOL=Math.max(0,Math.min(1,Math.round((VOL+.1*+v)*10)/10));if(+v>0&&MUTE)MUTE=false}musVol();saveSet();pvUI();sfx('pick')});$('plv').addEventListener('pointerdown',e=>{e.stopPropagation();sfx('click');netQuit()});$('lkp').addEventListener('pointerdown',e=>{e.stopPropagation();const t=e.target.closest('[data-lk],[data-co],#lkx');if(!t)return;lkClick(t)});$('prs').addEventListener('pointerdown',e=>{e.stopPropagation();setPause(false);openC()});$('pgu').addEventListener('pointerdown',e=>{e.stopPropagation();if(NET.on&&NET.pm){giveUpOnline();return}setPause(false);if(!dead&&!NET.on){dead=true;$('ovt').textContent='Você desistiu';recSave();rsShow();$('over').style.display='flex'}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!PAUSED)setPause(true)});
 // mostra a ajuda e some depois
 function helpFade(){const h=$('help');h.classList.remove('off');clearTimeout(helpFade.t);helpFade.t=setTimeout(()=>h.classList.add('off'),15000)}
@@ -8000,7 +8012,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão como .glb puro, sem base64/JSON (menos memória e CPU no celular)
-const SWV='1217a';
+const SWV='1217b';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};
