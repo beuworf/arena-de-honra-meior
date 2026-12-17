@@ -1704,7 +1704,7 @@ function strike(){const c=p.c,fx=Math.sin(p.f),fz=Math.cos(p.f),cmMul=cmbMul();l
   if(any&&c.up&&p.y<=.2&&!p.pl){p.vy=10.5;p.y=Math.max(p.y,.06);p.mA=0;p.ct=Math.max(p.ct,.9);puff(p.x,.2,p.z,10,0xffffff,3,3,.4,.15)}
   if(any)cmbHit(p.cmv);if(any&&wi==6)pst=Math.min(100,pst+3*Math.min(3,hit.length));if(any&&wi==10){const n=c.one?1:hit.length;if(!NET.gh&&!dead){const lv=Math.min(2,n)*.5*(p.gi>0?.5:1)*crVamp();p.hp=Math.min(PMX,p.hp+lv)}p.ev=Math.min(.25,(p.ev||0)+.06*n);p.evT=2.5;pst=Math.min(100,pst+(p.gi>0?.5*Math.min(n,3):1.5*n))}if(any){sfx(c.m>=2?'heavy':'hit');if(XL.lh&&!NET.gh&&t-(p.lhT||0)>.25){p.lhT=t;p.hp=Math.min(PMX,p.hp+XL.lh)}if(p.zmb)p.hp=Math.min(PMX,p.hp+1.5);hs=Math.max(hs,.03+c.m*.015+(critAny?.025:0)+(p.k=='H'?.015:0));shake=Math.max(shake,.15+c.m*.1+(critAny?.16:0));if(wi==8){p.hp=Math.min(PMX,p.hp+1.5);healAllies(p.x,p.z,9,1.5)}}pvMelee(c,cmMul);if(c.pf&&wi==7)palPf(c,any);if(c.ls&&dealt>0&&!NET.gh){p.hp=Math.min(PMX,p.hp+dealt*c.ls);ring(p.x,p.z,1.2,0xc0392b)}if(c.mh&&!c._mh){p.mhq=[];for(let i=1;i<=c.mh;i++)p.mhq.push(t+c.mi*i);p.mhc=c}if(AWK)awStrike(c,any,hit)}
 // esquiva (R1/Shift); em algumas classes faz outra coisa (Guardião = investida de escudo etc.)
-function dodge(){if(p.dgr){sepMash();return}if(p.mnt){mntDash();return}if(wi==12&&p.mqB){mqCancel();}if(wi==0&&!dead&&!NET.gh&&!(p.stn>0)&&(K.KeyL||G.b||tb)){shieldBash();return}if(wi==10&&!dead&&!NET.gh&&!(p.stn>0)&&corrDash())return;if(dead||NET.gh||p.dg>0||p.dcd>0||p.stn>0)return;sfx('dash');if(TUT.on&&TUT.st==3&&E.some(e=>e.hp>0&&Math.hypot(e.x-p.x,e.z-p.z)<4)&&++TUT.dg>=4)setTimeout(tutNext,400);if(wi==5){if(pst<30)return toast('Sem estamina para esquivar');pst-=30}if(wi==9&&!(CD.dog>0)&&TM.filter(m=>m.k=='d').length<NDOG+(AWK>=1?1:0)+(AWK>=5?1:0))dogSummon();
+function dodge(){if(p.dgr){sepMash();return}if(p.mnt){mntDash();return}if(wi==12&&p.mqB){mqCancel();}if(wi==0&&!dead&&!NET.gh&&!(p.stn>0)&&(K.KeyL||G.b||tb)){shieldBash();return}if(wi==10&&!dead&&!NET.gh&&!(p.stn>0)&&corrDash())return;if(dead||NET.gh||p.dg>0||p.dcd>0||p.stn>0)return;sfx('dash');vox('j',.5);if(TUT.on&&TUT.st==3&&E.some(e=>e.hp>0&&Math.hypot(e.x-p.x,e.z-p.z)<4)&&++TUT.dg>=4)setTimeout(tutNext,400);if(wi==5){if(pst<30)return toast('Sem estamina para esquivar');pst-=30}if(wi==9&&!(CD.dog>0)&&TM.filter(m=>m.k=='d').length<NDOG+(AWK>=1?1:0)+(AWK>=5?1:0))dogSummon();
   p.dg=W[wi].dg.d;p.dcd=W[wi].dg.c*(RC.dcd||1);if(hasP('san')&&t>=(PAS.san||0))pasWind();if(wi==11&&p.wf&&AWK>=6)awWolfZap();p.inv=W[wi].dg.i;p.dv=W[wi].dg.v;p.att=0;sl.material.opacity=0;if(wi==6){p.mdh=new Set();p.mdCmv=cmbAction('MDASH:'+el,'DASH')}
   p.dir=Math.hypot(mx,mz)>.2?Math.atan2(mx,mz):p.f;p.f=p.dir;puff(p.x,.1,p.z,7,0xcdb58a,2,1.2,.45,.15,.4,-Math.sin(p.dir)*2,-Math.cos(p.dir)*2)
   // Arqueiro: a esquiva é o salto do caçador — parado, salta para longe do inimigo mais perto; e sempre atira uma flecha do tipo atual nele
@@ -1712,7 +1712,7 @@ function dodge(){if(p.dgr){sepMash();return}if(p.mnt){mntDash();return}if(wi==12
 // pulo (Espaço/✕); desce da montaria; Mago no ar = salto heroico
 function jump(){if(p.mnt){mntOff();return}if(NET.gh&&NET.on){ghX();return}if(dead||NET.gh||p.stn>0)return;if(wi==2&&p.y>.3&&!p.hlv){if(CD.hl>0){toast('Salto heroico em recarga: '+Math.ceil(CD.hl)+' s');return}heroLeap();return}if(wi==11){if(p.wf){wolfOff();return}if(p.y>.3){wolfOn();return}}if(wi==10&&p.y>.3&&!(p.gi>0)&&pst>=100){pst=0;p.vy=-22;p.gsl=1;p.inv=.6;return}if(wi==9&&p.y>.3&&!p.vg){p.vg=1;if(CD.vu>0){toast('Demônio voador em recarga: '+Math.ceil(CD.vu)+' s');return}vultSummon();return}
   if(wi==5&&p.y>.3&&!p.tp){const q=nearest(30),a=q?Math.atan2(p.x-q.x,p.z-q.z):p.f+Math.PI;p.x+=Math.sin(a)*9;p.z+=Math.cos(a)*9;bound(p);p.tp=1;return}
-  if(p.y>0||p.att>0||p.dg>0)return;sfx('jump');
+  if(p.y>0||p.att>0||p.dg>0)return;sfx('jump');vox('j',.45);
   p.vy=wi==3?6.5:9.5;if(wi==3)boom(p.x,p.z,2.4,1,6,cmbAction('AJMP','J'))}
 // voo até um ponto (pulo a partir do ar), com ação ao pousar
 function leapTo(x,z,vy,cb){const g=26,T=(vy+Math.sqrt(vy*vy+2*g*Math.max(0,p.y)))/g,dx=x-p.x,dz=z-p.z;p.vy=vy;p.f=p.dir=Math.atan2(dx,dz);p.hlv={vx:dx/T,vz:dz/T,cb:()=>{p.ga='slam';p.gaT=.3;cb()}};p.inv=Math.max(p.inv,T+.2);sfx('jump')}
@@ -1790,13 +1790,13 @@ function rsShow(){const el=$('runsum');if(!el)return;const dr=Object.entries(RSU
   if(RSUM.kb&&dead)h+='<i><span>Golpe final</span>: '+(RSUM.kb.el?'<span>Elite</span> ':'')+'<span>'+RSUM.kb.n+'</span> <em>'+R(RSUM.kb.d)+' de dano</em></i>';
   if(tot>0){h+='<i><span>De onde veio o seu dano</span>:</i><i class="rsb">';for(const [k,nm,c] of [['bas','Básico','#e8e2d0'],['cmb','Combos','#ffd35a'],['hab','Habilidades','#7ac8ff'],['inv','Invocações','#9ae07a']]){const pc=R(D[k]/tot*100);if(pc>0)h+='<u style="color:'+c+'"><span>'+nm+'</span> '+pc+'%</u>'}h+='</i>'}
   el.innerHTML=h;el.style.display=dr.length||tot>0?'block':'none'}
-function hurt(n,nx,nz){if(NET.gh)return;if(FUR.k>1&&PAS.faT===t)n*=FUR.k;PAS.hurtT=t;if(n>=PMX*.15)p.hbT=t;if(n>0&&XL.hs&&XL.hs.size){if(hasP('due')&&PAS.dueE&&PAS.fa===PAS.dueE&&PAS.faT===t)n*=.85;if(hasP('ina')&&(CMB_S.hits|0)>=3){n*=.85;PAS.inaK=t}}if(n>=PMX*.1&&hasP('esb')&&t>=(PAS.esb||0)){PAS.esb=t+25;const x=n*1.5;for(const e of E)if(e.hp>0&&!e.dorm&&Math.hypot(e.x-p.x,e.z-p.z)<4){e.hp-=x;dmgNum(e,x,1)}lring(p.x,p.z,4,0xd8a040);puff(p.x,1,p.z,18,0xd8a040,6,3,.4,.14);toast('🪞 Revide!')}if(n>0&&hasP('esn')&&PAS.fa&&PAS.faT===t&&PAS.fa.hp>0){const x=n*.25;PAS.fa.hp-=x;dmgNum(PAS.fa,x,0)}if(n>0&&hasP('bas')&&PAS.fe&&PAS.feT===t&&PAS.fe.hp>0){const x=n*.35;PAS.fe.hp-=x;dmgNum(PAS.fe,x,0)}if(n>0&&hasP('esa')&&PAS.fe&&PAS.feT===t&&PAS.fe.hp>0){const q=PAS.fe,x=n*.4;q.hp-=x;dmgNum(q,x,0);if(!q.boss)q.slow=Math.max(q.slow>0?q.slow:0,1.5);puff(q.x,1,q.z,6,0xb8c0c8,4,2,.3,.1)}if(n>0&&hasP('col')&&t>=(PAS.col||0)&&p.hp-n<PMX*.3){PAS.col=t+60;PAS.colP=1}if(p.mnt&&n>PMX*.12){mntOff();toast('Você caiu da montaria!')}if(AWK>=5){n=awHurt(n);if(n<=0)return}if(p.shd>0){const ab=Math.min(p.shd,n);p.shd-=ab;n-=ab;if(n<=0)return}achR.hits++;cmbBreak();p.awIl=0;sfx('hurt');if(n>=PMX*.07&&(t>=(PAS.voxT||0)||PAS.voxT-t>2)){PAS.voxT=t+.9;sfx(sex?'voxf':'voxm')}{let d=n*sbOf()[1]*RC.res*(1-MAB.res)*W[wi].tk*(wi==10&&p.gi>0?.7:1)*(wi==9&&NM.s&&NM.s.alive&&Math.hypot(NM.s.x-p.x,NM.s.z-p.z)<4?.6:1);d=bossCap(d)*gbRes()*(PAS.bkM||1);hrtPf(-d/PMX*150);if(p.msh>0&&d>0){const ab=Math.min(p.msh,d);p.msh-=ab;d-=ab;p.mshT=t;if(ab>0){puff(p.x,1.2,p.z,5,0xc8d0dc,4,2,.3,.1);sfx('parry')}}rsTake(Math.min(d,Math.max(0,p.hp)));p.hp-=d;if(AWK>=5)awLow()}p.fl=.15;shake=.4;{const kb=((wi==11&&p.wf)||PAS.inaK===t?0:1.2)*xcc();p.x+=nx*kb;p.z+=nz*kb};hud();
+function hurt(n,nx,nz){if(NET.gh)return;if(FUR.k>1&&PAS.faT===t)n*=FUR.k;PAS.hurtT=t;if(n>=PMX*.15)p.hbT=t;if(n>0&&XL.hs&&XL.hs.size){if(hasP('due')&&PAS.dueE&&PAS.fa===PAS.dueE&&PAS.faT===t)n*=.85;if(hasP('ina')&&(CMB_S.hits|0)>=3){n*=.85;PAS.inaK=t}}if(n>=PMX*.1&&hasP('esb')&&t>=(PAS.esb||0)){PAS.esb=t+25;const x=n*1.5;for(const e of E)if(e.hp>0&&!e.dorm&&Math.hypot(e.x-p.x,e.z-p.z)<4){e.hp-=x;dmgNum(e,x,1)}lring(p.x,p.z,4,0xd8a040);puff(p.x,1,p.z,18,0xd8a040,6,3,.4,.14);toast('🪞 Revide!')}if(n>0&&hasP('esn')&&PAS.fa&&PAS.faT===t&&PAS.fa.hp>0){const x=n*.25;PAS.fa.hp-=x;dmgNum(PAS.fa,x,0)}if(n>0&&hasP('bas')&&PAS.fe&&PAS.feT===t&&PAS.fe.hp>0){const x=n*.35;PAS.fe.hp-=x;dmgNum(PAS.fe,x,0)}if(n>0&&hasP('esa')&&PAS.fe&&PAS.feT===t&&PAS.fe.hp>0){const q=PAS.fe,x=n*.4;q.hp-=x;dmgNum(q,x,0);if(!q.boss)q.slow=Math.max(q.slow>0?q.slow:0,1.5);puff(q.x,1,q.z,6,0xb8c0c8,4,2,.3,.1)}if(n>0&&hasP('col')&&t>=(PAS.col||0)&&p.hp-n<PMX*.3){PAS.col=t+60;PAS.colP=1}if(p.mnt&&n>PMX*.12){mntOff();toast('Você caiu da montaria!')}if(AWK>=5){n=awHurt(n);if(n<=0)return}if(p.shd>0){const ab=Math.min(p.shd,n);p.shd-=ab;n-=ab;if(n<=0)return}achR.hits++;cmbBreak();p.awIl=0;sfx('hurt');if(n>=PMX*.03)vox('h',n>=PMX*.08?1:.6);{let d=n*sbOf()[1]*RC.res*(1-MAB.res)*W[wi].tk*(wi==10&&p.gi>0?.7:1)*(wi==9&&NM.s&&NM.s.alive&&Math.hypot(NM.s.x-p.x,NM.s.z-p.z)<4?.6:1);d=bossCap(d)*gbRes()*(PAS.bkM||1);hrtPf(-d/PMX*150);if(p.msh>0&&d>0){const ab=Math.min(p.msh,d);p.msh-=ab;d-=ab;p.mshT=t;if(ab>0){puff(p.x,1.2,p.z,5,0xc8d0dc,4,2,.3,.1);sfx('parry')}}rsTake(Math.min(d,Math.max(0,p.hp)));p.hp-=d;if(AWK>=5)awLow()}p.fl=.15;shake=.4;{const kb=((wi==11&&p.wf)||PAS.inaK===t?0:1.2)*xcc();p.x+=nx*kb;p.z+=nz*kb};hud();
   if(p.hp<=0&&AWK>=9&&awSave())return;
   if(p.hp<=0&&hasP('nev')&&t>=(PAS.nev||0)&&!pvOn()){PAS.nev=t+120;p.hp=1;p.inv=Math.max(p.inv||0,3);PAS.spdT=Math.max(PAS.spdT||0,t+3);PAS.nevT=t+3;toast('🌫️ Por um Triz: fuja!');puff(p.x,1,p.z,26,0xc8d0dc,4,3,.8,.25);hud()}
   if(p.hp<=0&&hasP('fen')&&t>=(PAS.fen||0)&&!pvOn()){PAS.fen=t+180;p.hp=PMX*.4;p.inv=Math.max(p.inv||0,2);toast('🔥 Brasa do Renascimento: você renasceu!');sfx('lvl');lring(p.x,p.z,3,0xff8a2a);puff(p.x,1.2,p.z,30,0xff8a2a,5,6,.8,.2);hud()}
   if(p.hp<=0&&wi==7&&!pvOn()&&Math.random()<.2){palRise();return}
   if(p.hp<=0&&HRT.n>0&&!pvOn()){hrtUse();return}
-  if(p.hp<=0){sfx('die');sfx(sex?'voxfd':'voxmd');achAdd('dd');if(NET.on){netDie();deathMsg('Aguarde o time te reviver')}else{dead=true;deathMsg('Sua vida chegou a zero');$('ovt').textContent='Você caiu';recSave();rsShow();setTimeout(()=>{if(dead)$('over').style.display='flex'},1900)}}}
+  if(p.hp<=0){sfx('die');sfx(sex?'voxfd':'voxmd',vxRate());achAdd('dd');if(NET.on){netDie();deathMsg('Aguarde o time te reviver')}else{dead=true;deathMsg('Sua vida chegou a zero');$('ovt').textContent='Você caiu';recSave();rsShow();setTimeout(()=>{if(dead)$('over').style.display='flex'},1900)}}}
 // mostra a mensagem grande "VOCÊ MORREU"
 function deathMsg(sub){const d=$('dmsg');d.querySelector('small').textContent=sub;d.style.display='flex';d.style.animation='none';void d.offsetWidth;d.style.animation='dmIn 2.8s forwards';clearTimeout(deathMsg.t);deathMsg.t=setTimeout(()=>{d.style.display='none'},2850)}
 // reinicia a run do zero (fase 1, limpa inimigos, combos, BOTs, construções)
@@ -3234,7 +3234,7 @@ const OBm=new THREE.Mesh(new THREE.SphereGeometry(.55,8,6),new THREE.MeshBasicMa
 function orbUpd(dt){if(wi==8&&p.blk)ob+=dt;else ob=0;const on=ob>.5;OBm.visible=on;
   if(on){OBm.position.set(p.x+Math.sin(p.f)*1.6,1.1+Math.sin(t*6)*.1,p.z+Math.cos(p.f)*1.6);if(!NET.on){p.hp=Math.min(PMX,p.hp+8*dt)}else{NET.obT=(NET.obT||0)-dt;if(NET.obT<=0){NET.obT=.25;if(healAllies(OBm.position.x,OBm.position.z,2.8,5)){if(!orbT){orbT=1;toast('Aliado curado!')}}else orbT=0}}}else orbT=0}
 // dano direto num inimigo com empurrão a partir de (fx, fz)
-function dmgE(e,a,kb,fx,fz,cmv,scmb){if(TWS)twMark(e);DCMV=cmv||null;const bc=RC.bear&&cmv&&!scmb?crit(0):1,dx=e.x-fx,dz=e.z-fz,d=Math.hypot(dx,dz)||.01,mul=(cmv?cmbMul():1)*bc,am=a*mul*(BXF?bxM(e):1);e.hp-=am;dmgNum(e,am,bc>1);if(bc>1)critFx(e,dx/d,dz/d,.36);if(cmv)cmbHit(cmv,scmb);puff(e.x,1.1*(e.sz||1),e.z,3,0xffffff,4,3,.3,.09);e.kx=dx/d*kb;e.kz=dz/d*kb;eHit(e,a>=2?.44:.34,.12)}
+function dmgE(e,a,kb,fx,fz,cmv,scmb){if(e.hp>a&&Math.random()<(e.boss?.35:.22)){const n=performance.now();if(n>(VOXT.e||0)){VOXT.e=n+280;sfx('ehit',e.boss?.78:Math.max(.72,Math.min(1.3,1.1/Math.sqrt(e.sz||1))))}}if(TWS)twMark(e);DCMV=cmv||null;const bc=RC.bear&&cmv&&!scmb?crit(0):1,dx=e.x-fx,dz=e.z-fz,d=Math.hypot(dx,dz)||.01,mul=(cmv?cmbMul():1)*bc,am=a*mul*(BXF?bxM(e):1);e.hp-=am;dmgNum(e,am,bc>1);if(bc>1)critFx(e,dx/d,dz/d,.36);if(cmv)cmbHit(cmv,scmb);puff(e.x,1.1*(e.sz||1),e.z,3,0xffffff,4,3,.3,.09);e.kx=dx/d*kb;e.kz=dz/d*kb;eHit(e,a>=2?.44:.34,.12)}
 const RBG=new THREE.SphereGeometry(.4,6,5),RBM=new THREE.MeshBasicMaterial({color:0xff2a2a}),DKG=new THREE.SphereGeometry(.5,7,6),DKM=new THREE.MeshBasicMaterial({color:0x5a1a8a});
 CD.pk=CD.pr=CD.pb=CD.dk=0;
 // botões do Monge (golpes no chão e no ar)
@@ -3718,9 +3718,12 @@ const SFX_M={
   die:[['die_1.mp3'],.78,0],
   click:[['click_m1.mp3','click_m2.mp3'],.5,.04],
   ach:[['ach_m1.mp3'],.68,0],
-  voxm:[['voxm_1.mp3', 'voxm_2.mp3', 'voxm_3.mp3', 'voxm_4.mp3', 'voxm_5.mp3'],.62,.04],voxf:[['voxf_1.mp3', 'voxf_2.mp3', 'voxf_3.mp3', 'voxf_4.mp3', 'voxf_5.mp3'],.62,.04],
+  // vozes do herói: dor (voxm/voxf), esforço no ataque (vxma/vxfa) e no pulo e na esquiva (vxmj/vxfj, mesmos arquivos mais baixos); o tom muda com a raça (VXR)
+  voxm:[['voxm_1.mp3','voxm_2.mp3','voxm_3.mp3','voxm_4.mp3','voxm_5.mp3','voxm_6.mp3'],.62,.04],voxf:[['voxf_1.mp3','voxf_2.mp3','voxf_3.mp3','voxf_4.mp3','voxf_5.mp3','voxf_6.mp3'],.62,.04],
+  vxma:[['vxma_1.mp3','vxma_2.mp3','vxma_3.mp3','vxma_4.mp3','vxma_5.mp3','vxma_6.mp3','vxma_7.mp3','vxma_8.mp3'],.5,.05],vxfa:[['vxfa_1.mp3','vxfa_2.mp3','vxfa_3.mp3','vxfa_4.mp3','vxfa_5.mp3','vxfa_6.mp3','vxfa_7.mp3','vxfa_8.mp3'],.5,.05],vxmj:[['vxma_1.mp3','vxma_2.mp3','vxma_3.mp3','vxma_4.mp3','vxma_5.mp3','vxma_6.mp3','vxma_7.mp3','vxma_8.mp3'],.3,.06],vxfj:[['vxfa_1.mp3','vxfa_2.mp3','vxfa_3.mp3','vxfa_4.mp3','vxfa_5.mp3','vxfa_6.mp3','vxfa_7.mp3','vxfa_8.mp3'],.3,.06],
+  ehit:[['ehit_1.mp3','ehit_2.mp3','ehit_3.mp3','ehit_4.mp3','ehit_5.mp3','ehit_6.mp3','ehit_7.mp3','ehit_8.mp3','ehit_9.mp3'],.36,.08],
   voxmd:[['voxmd_1.mp3','voxmd_2.mp3'],.75,0],voxfd:[['voxfd_1.mp3','voxfd_2.mp3'],.75,0],
-  edie:[['edie_1.mp3', 'edie_2.mp3', 'edie_3.mp3', 'edie_4.mp3', 'edie_5.mp3', 'edie_6.mp3'],.4,.1],
+  edie:[['edie_1.mp3','edie_2.mp3','edie_3.mp3','edie_4.mp3','edie_5.mp3','edie_6.mp3'],.4,.1],
   bdie:[['bdie_1.mp3','bdie_2.mp3'],.9,.02]
 };
 const MUS_T={menu:'sons/mus_menu.mp3',combat:'sons/mus_combate.mp3',boss:'sons/mus_chefe.mp3'};
@@ -3756,9 +3759,17 @@ const SFX={hit:()=>{sNz(.08,.5,'bandpass',1800,600,1.2);sTn('sine',150,55,.11,.5
   spell:()=>{sNz(.14,.16,'bandpass',900,2600,2);sTn('sine',520,880,.18,.18)},boom:()=>{sNz(.6,.8,'lowpass',900,55,.7);sTn('sine',85,28,.5,.8)},zap:()=>{for(let i=0;i<4;i++)sNz(.035,.22,'highpass',2500+Math.random()*3000,1800,2,AU.fx,i*.03);sTn('sawtooth',1300,400,.12,.08)},
   pick:()=>{sTn('sine',880,880,.09,.25);sTn('sine',1320,1320,.12,.22,.004,AU.fx,.07)},lvl:()=>[523,659,784,1047].forEach((f,i)=>sTn('triangle',f,f,.22,.22,.004,AU.fx,i*.08)),
   boss:()=>{sTn('sawtooth',72,48,.9,.35,.05,AU.fx,0,0);sTn('sawtooth',72,48,.9,.3,.05,AU.fx,0,14);sNz(.9,.3,'lowpass',400,80,.6)},jump:()=>sTn('square',260,480,.08,.06),dash:()=>sNz(.16,.2,'bandpass',700,3200,1.1),
-  heal:()=>{sTn('sine',660,990,.3,.16,.03);sTn('sine',990,1320,.35,.1,.03,AU.fx,.1)},die:()=>{sTn('sawtooth',300,55,.7,.25);sNz(.5,.2,'lowpass',600,80)},click:()=>sTn('sine',620,620,.04,.12),coin:()=>SFX.pick(),bdie:()=>SFX.boom(),voxm:()=>{},voxf:()=>{},voxmd:()=>{},voxfd:()=>{},edie:()=>{},ach:()=>[659,880,1047,1319].forEach((f,i)=>sTn('triangle',f,f,.26,.18,.006,AU.fx,i*.07))};
+  heal:()=>{sTn('sine',660,990,.3,.16,.03);sTn('sine',990,1320,.35,.1,.03,AU.fx,.1)},die:()=>{sTn('sawtooth',300,55,.7,.25);sNz(.5,.2,'lowpass',600,80)},click:()=>sTn('sine',620,620,.04,.12),coin:()=>SFX.pick(),bdie:()=>SFX.boom(),voxm:()=>{},voxf:()=>{},vxma:()=>{},vxfa:()=>{},vxmj:()=>{},vxfj:()=>{},ehit:()=>{},voxmd:()=>{},voxfd:()=>{},edie:()=>{},ach:()=>[659,880,1047,1319].forEach((f,i)=>sTn('triangle',f,f,.26,.18,.006,AU.fx,i*.07))};
+// tom da voz por raça (Humano, Elfo, Anão, Gnomo, Meio-orc, Troll, Minotauro, Goblin, Urso-trovão): <1 mais grave, >1 mais fino
+const VOXR=[1,1.07,.9,1.2,.86,.84,.76,1.27,.8],VOXT={a:0,h:0,e:0};
+// ações automáticas (torres, despertares, reflexos, rastros) e pulo/esquiva não fazem o herói grunhir no ataque
+const VOXNO=new Set(['DASH','J','T','AN','ZP','REFLECT','STGTRAIL','DOUBLEBOOM','LOGDROP','BAITBOOM','T3BOOM','BASTION','GSTEP','CONTAGION','ABYSSBEAM','GOLEMSLAM','POWDERDOOM','CLPB']);
+const vxRate=()=>VOXR[race]||1;
+// voz do herói: q = 'a' ataque, 'j' pulo/esquiva, 'h' dor; ch = chance de tocar
+function vox(q,ch){if(Math.random()>ch)return;const n=performance.now(),c=q=='h'?'h':'a';if(n<VOXT[c])return;VOXT[c]=n+(q=='h'?750:q=='j'?700:480);if(q!='h')VOXT.h=Math.max(VOXT.h,n+250);else VOXT.a=Math.max(VOXT.a,n+400);
+  sfx(q=='h'?(sex?'voxf':'voxm'):(sex?'vxf':'vxm')+q,vxRate())}
 // toca um som gravado (sorteia uma das variações)
-function sfxBuf(k){
+function sfxBuf(k,rt){
   const sp=SFX_M[k];if(!sp||!AC||!AU.fx)return false;
   const list=sp[0],ready=[];for(let i=0;i<list.length;i++)if(AUD_B[list[i]])ready.push(i);
   if(!ready.length){list.forEach(audLoadOne);return false}
@@ -3767,13 +3778,13 @@ function sfxBuf(k){
   AUD_LI[k]=idx;
   const src=AC.createBufferSource(),g=AC.createGain(),jit=sp[2]||0;
   src.buffer=AUD_B[list[idx]];
-  if(jit>0)src.playbackRate.value=1+(Math.random()*2-1)*jit;
+  src.playbackRate.value=(rt||1)*(1+(Math.random()*2-1)*jit);
   g.gain.value=sp[1];
   src.connect(g);g.connect(AU.fx);src.start(0);
   return true;
 }
 // toca o efeito sonoro k (gravado ou sintetizado)
-function sfx(k){if(MUTE||VOL<=0||SFXV<=0)return;const n=performance.now();if(n-(lastS[k]||0)<45)return;lastS[k]=n;if(!acx())return;try{if(!sfxBuf(k))(SFX[k]||SFX.click)()}catch(e){}}
+function sfx(k,rt){if(MUTE||VOL<=0||SFXV<=0)return;const n=performance.now();if(n-(lastS[k]||0)<45)return;lastS[k]=n;if(!acx())return;try{if(!sfxBuf(k,rt))(SFX[k]||SFX.click)()}catch(e){}}
 // Trilha sonora situacional (menu, combate e chefe) via faixas CC0 com transição suave e fallback WebAudio
 const MU={on:0,step:0,nt:0,mode:'menu',ph:[],iv:null,el:{},vol:{menu:0,combat:0,boss:0},err:{},needPlay:0},SCL=[0,1,3,5,7,8,10],PRG=[[0,3,7],[-4,0,3],[-2,2,5],[0,3,7]];
 const sMf=m=>440*Math.pow(2,(m-69)/12);
@@ -4537,7 +4548,7 @@ const CMB_S=cmbClearState({});let CMB_SEQ=0,CMB_MSG='',CMB_MSGT=0;
 const cmbMul=()=>cmbMult(CMB_S.hits);
 const cmbSpd=()=>cmbAtkSpd(CMB_S.hits);
 // cria a "assinatura" de um golpe para o sistema de combo
-function cmbAction(mv,btn){const a={move:mv,btn:btn,seq:++CMB_SEQ};p.cmv=a;return a}
+function cmbAction(mv,btn){const a={move:mv,btn:btn,seq:++CMB_SEQ};if(!NET.gh&&!VOXNO.has(btn)&&!VOXNO.has(mv))vox('a',btn=='L'||btn=='AL'?.3:.7);p.cmv=a;return a}
 // mensagem do combo (ex.: "Combo perdido!")
 function cmbMsg(txt,dur=1.1){CMB_MSG=txt;CMB_MSGT=dur;cmbUI()}
 // atualiza o quadro do combo no HUD
@@ -8019,7 +8030,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão como .glb puro, sem base64/JSON (menos memória e CPU no celular)
-const SWV='1217c';
+const SWV='1217d';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};

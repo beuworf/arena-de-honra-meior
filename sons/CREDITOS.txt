@@ -16,6 +16,6 @@ Efeitos sonoros (CC0 1.0):
 - boom_n*, shot_n* e zap_n* são esses mesmos efeitos CC0 com o volume reforçado.
 
 Efeitos sonoros (CC BY 4.0 — exige crédito):
-- Arquivos *_m*.mp3, vox*.mp3, edie_*.mp3 e bdie_*.mp3 (golpes, defesa, esquiva, pulo, dano, vozes do herói, inimigos e chefes caindo, magia, subida de nível, conquista, coleta, moedas, interface e chegada do chefe):
+- Arquivos *_m*.mp3, vox*.mp3, vx*.mp3, ehit_*.mp3, edie_*.mp3 e bdie_*.mp3 (golpes, defesa, esquiva, pulo, dano, vozes do herói (dor, esforço e morte), inimigos e chefes caindo, magia, subida de nível, conquista, coleta, moedas, interface e chegada do chefe):
   "Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-  Alterações: trechos cortados, alguns mixados entre si (crítico = soco + osso; defesa = espadas + metal), tom ajustado, volume normalizado, convertidos para MP3 mono.
+  Alterações: trechos cortados (os grunhidos de esforço também usam o começo dos gemidos), tom mudado no jogo conforme a raça, alguns mixados entre si (crítico = soco + osso; defesa = espadas + metal), tom ajustado, volume normalizado, convertidos para MP3 mono.
