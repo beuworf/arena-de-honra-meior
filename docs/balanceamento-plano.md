@@ -245,3 +245,7 @@ pronto (decisão do dono).
 - Rodada 13 com o robô melhorado: fase média ~6,6; ajuste final assado no SBS0.
 - Para o dono testar: Necromante (o robô joga muito bem com lacaios), Corrompido e Maquinista (não calibrados pelo robô).
 - Corrompido: o robô agora joga a classe como o dono descreveu — briga de perto (golpe cura e dá esquiva), raio dos olhos no chefe/fila (concentrado no chefe), salto + teleporte, onda no fim do combo ○, forma gigante com a barra cheia, busca os fragmentos de alma, e solta a onda antes da hora para guardar a esquiva (logo depois do combo ○ a esquiva vira onda). Antes: morria na fase 1 (Brunilda) em todas as runs. Agora (Normal, 5 runs): fases 4/6/6/6/6, média 5,6 — na faixa das outras classes, sem mexer na força.
+
+### 17/12 — aparências liberadas por conquista
+- As 48 aparências (15 cores, 9 trajes, 4 armas alternativas, 6 escudos, 10 armaduras) foram espalhadas entre conquistas antigas e novas, do fácil ao lendário: 11 do começo, 13 das primeiras fases e chefes, 9 do meio, 7 difíceis e 3 lendárias. Antes, quase todas vinham das conquistas fáceis.
+- Quem já tinha liberado alguma aparência pela regra antiga continua com ela (vale a conquista antiga liberada antes desta versão, pela hora guardada na conquista).

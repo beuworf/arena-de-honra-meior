@@ -6574,9 +6574,17 @@ function trSyn(c,q,lm){const mg=trNear(c,6),pl=trNear(c,7);
     if(!dead&&!NET.gh&&Math.hypot(p.x-c.x,p.z-c.z)<5)p.hp=Math.min(PMX,p.hp+PMX*.03);for(const b of BOT.l)if(b.alive&&Math.hypot(b.x-c.x,b.z-c.z)<5)b.hp=Math.min(b.mx,b.hp+b.mx*.03);healAllies(c.x,c.z,5,3)}}
 // ===== Aparência travada por conquistas: cada cor, traje, arma e escudo (menos o padrão, índice 0) é liberado por uma conquista =====
 // '#c' = a conquista da própria classe ("Honra do Guerreiro", "Instinto do Caçador"...)
-const LKA={co:[null,'k10','rk25','cr1','lv2','par1','xp5','ee1','eb1','k100','bo1','drp25','bo5','k250','lv8','nhB'],
+// 17/12: redistribuído entre as conquistas antigas e as novas, numa curva do começo ao fim (11 fáceis, 13 de fases/chefes iniciais, 9 do meio, 7 difíceis, 3 lendárias);
+// tema quando dá: verde = Guerreiro Verde, gelo = Muralha do Norte, capuz sombrio = Ninja, escudos = defesas, armaduras = chefes e o Difícil
+const LKA={co:[null,'k10','rk25','bo1','ben100','gup10','lv3','gbt1','cm2','gdd25','hs3','grn50','gpg10000','f5a','lv6','gcr5000'],
+  ou:[null,'lv4','rk50','grn10','f3a','drp25','ef1','ev1','gml30','k1'],a:[null,'#c','f2a','bw6','bw14'],b:[null,'ee1','par25','f4a','gpr250','hs5','par100'],
+  ar:[null,'tm5','bo5','f6a','f7a','f8a','hs9','eb25','ea25','gms9','gml60']};
+// regra antiga: quem já tinha liberado alguma aparência com ela continua com ela — vale a conquista antiga liberada antes desta versão
+// (cada conquista guarda a hora em que saiu; save importado e sincronização levam a hora junto)
+const LKA0={co:[null,'k10','rk25','cr1','lv2','par1','xp5','ee1','eb1','k100','bo1','drp25','bo5','k250','lv8','nhB'],
   ou:[null,'lv3','k50','ex1','lv4','rk50','ef1','ev1','xp10','k1'],a:[null,'#c','cr50','bw6','bw14'],b:[null,'ee30','par25','eb25','ea1','ea25','par100'],
-  ar:[null,'tm5','bh1','exm1','eh25','bi1','bo15','k500','rk100','lv6','lv7']};
+  ar:[null,'tm5','bh1','exm1','eh25','bi1','bo15','k500','rk100','lv6','lv7']},LKCUT=1797526045820;
+function lkVet(k,i){const id=LKA0[k]&&LKA0[k][i];if(!id||id=='#c'||typeof ACH_S=='undefined'||!ACH_S.u)return false;const v=ACH_S.u[id];return !!v&&(typeof v!='number'||v<LKCUT)}
 // o que cada conquista libera na aparência (aparece no cartão da conquista)
 function achRw(id){const r=[];for(const k in LKA)LKA[k].forEach((x,i)=>{if(!x||!(x==id||(x=='#c'&&/^c\d+$/.test(id))))return;const t=k=='co'?['Cor nova']:k=='ou'?['Traje',LKO[i]]:k=='a'?['Arma alternativa da classe']:k=='b'?['Escudo novo']:k=='ar'?['Armadura',ARMN[i-1]]:null;if(t)r.push(t.map(z=>'<span>'+z+'</span>').join(': '))});return r.length?'<small class="ac-rw">🎁 <span>Libera</span> '+r.join(' · ')+'</small>':''}
 // conquista que libera a opção i de k (co, ou, a, b) na classe w
@@ -6584,7 +6592,7 @@ function lkReq(k,i,w){const L=LKA[k];let id=L&&L[i];if(id=='#c')id='c'+clsOf(w==
 // nome da conquista pelo id
 function lkAchNm(id){const a=typeof ACH!='undefined'&&ACH.find(x=>x[0]===id);return a?a[2]:id}
 // a opção i de k está liberada?
-function lkOk(k,i,w){const id=lkReq(k,i,w);return !id||!!(typeof ACH_S!='undefined'&&ACH_S.u&&ACH_S.u[id])}
+function lkOk(k,i,w){const id=lkReq(k,i,w);return !id||!!(typeof ACH_S!='undefined'&&ACH_S.u&&ACH_S.u[id])||lkVet(k,i)}
 const lkLocked=i=>!lkOk('co',i);
 
 // ╔════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -7992,7 +8000,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão como .glb puro, sem base64/JSON (menos memória e CPU no celular)
-const SWV='1216a';
+const SWV='1217a';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};
