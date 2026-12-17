@@ -1,4 +1,4 @@
-Áudio e trilha sonora (todos CC0 1.0 — Domínio Público):
+Áudio e trilha sonora (CC0 1.0 — Domínio Público, exceto o pacote marcado CC BY 4.0 abaixo):
 
 Trilha sonora (mus_menu.mp3, mus_combate.mp3, mus_chefe.mp3):
 - Menu ("Fantasy: Rising Moon"): RandomMind — https://opengameart.org/content/fantasy-rising-moon (CC0 1.0)
@@ -13,3 +13,9 @@ Efeitos sonoros (CC0 1.0):
 - Cura: "Cure Magic" — https://opengameart.org/content/cure-magic
 - Interface: Kenney ("Interface Sounds") — https://opengameart.org/content/interface-sounds · https://kenney.nl
 - Subida de nível, conquista e coleta: "7 Assorted Sound Effects" — https://opengameart.org/content/7-assorted-sound-effects-menu-level-up
+- boom_n*, shot_n* e zap_n* são esses mesmos efeitos CC0 com o volume reforçado.
+
+Efeitos sonoros (CC BY 4.0 — exige crédito):
+- Arquivos *_m*.mp3, vox*.mp3, edie_*.mp3 e bdie_*.mp3 (golpes, defesa, esquiva, pulo, dano, vozes do herói, inimigos e chefes caindo, magia, subida de nível, conquista, coleta, moedas, interface e chegada do chefe):
+  "Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Alterações: trechos cortados, alguns mixados entre si (crítico = soco + osso; defesa = espadas + metal), tom ajustado, volume normalizado, convertidos para MP3 mono.
