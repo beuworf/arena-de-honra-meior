@@ -7,7 +7,7 @@ Atualizado em 17/12. O texto da descrição, com as imagens na ordem certa, est�
 - `arena-de-honra.zip`: o jogo pronto para subir (HTML5).
 - `capa.png`: capa nova, 1260×1000 (mesma proporção dos 630×500 que o itch pede; fica nítida em tela grande).
 - `capturas/`: 10 imagens de 1920×1080 para a galeria, na ordem em que devem aparecer:
-  horda na vila, Demônio do Castelo, Faraó, Maquinista com torretas e golens, Nicolau na Muralha do Norte,
+  horda no castelo, Demônio do Castelo, Faraó, Maquinista com torretas e golens, Nicolau na Muralha do Norte,
   Jack Geisel no Pico Esquecido, Sepúlvia no cemitério, escolha de raça, escolha de classe e mercador.
 - `apresentacao/`: as 4 imagens e o GIF da descrição, mais o texto (`APRESENTACAO.md`).
 - `trailer.mp4`: trailer antigo (36 s). Ainda mostra o visual velho; vale gravar um novo antes de divulgar.
