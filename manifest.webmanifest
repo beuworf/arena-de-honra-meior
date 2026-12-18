@@ -1,8 +1,8 @@
 {
-  "name": "Arena de Honra",
-  "short_name": "Arena",
-  "description": "Action RPG de horda em 3D low-poly, com multiplayer online P2P.",
-  "lang": "pt-BR",
+  "name": "Fall With Honor",
+  "short_name": "Fall With Honor",
+  "description": "3D low-poly horde action RPG with online multiplayer.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

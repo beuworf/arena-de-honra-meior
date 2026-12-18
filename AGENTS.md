@@ -1,7 +1,10 @@
 # Regras para agentes
 
-Este projeto é o **Arena de Honra**, um action RPG de horda feito em um único
+Este projeto é o **Fall With Honor** (antes Arena de Honra), um action RPG de horda feito em um único
 `index.html`. Leia `docs/design.md` antes de mudar regras de jogo.
+
+Antes de mexer na página do itch, no nome, nas artes ou nos textos, leia `docs/CONTEXTO.md`:
+resumo das conversas com o dono, com as decisões, as regras dele e o que falta.
 
 ## Como o código está organizado
 
@@ -45,7 +48,8 @@ Este projeto é o **Arena de Honra**, um action RPG de horda feito em um único
 
 ## Regras
 
-- Todo texto visível para o jogador é em **português do Brasil**.
+- O texto-fonte no código é em **português do Brasil** (as traduções usam o português como chave). Quem tem o navegador
+  num idioma sem tradução vê o jogo em inglês; texto novo precisa de tradução em `idiomas/*.json`.
 - Tudo precisa funcionar no celular (toque, `pointer:coarse`, safe areas) e
   com controle de PlayStation, além de teclado.
 - O multiplayer é host-autoritativo (`NET.h` host, `NET.c` cliente,

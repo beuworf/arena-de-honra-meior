@@ -1,0 +1,52 @@
+# Contexto das conversas com o dono
+
+Resumo para qualquer sessão do Claude continuar de onde paramos. Não é a conversa palavra por palavra.
+Última atualização: 18/12/2026.
+
+## O jogo e os nomes
+
+- **Nome atual: Fall With Honor.** Antes: "arena de heróis", depois "Arena de Honra".
+- O dono escolheu o nome em 18/12, ao passar o jogo para o público de fora. Descartados: *Honorfall*
+  (soa como "queda da honra"), *Arena of Honor* e *Glorious Death* (já existem jogos com esses nomes).
+- Página: https://beuworf.itch.io/fall-with-honor, **só em inglês**. O jogo continua com 6 idiomas.
+- O jogo abre no idioma do navegador (pt, en, es, ru, ja, zh); qualquer outro cai no inglês.
+
+## O que NÃO renomear
+
+Estes nomes antigos ficaram de propósito. Trocar quebra saves, salas online ou pacotes de idioma:
+
+- chaves `arena_*` do `localStorage` e o nome do IndexedDB;
+- tópicos MQTT `arenahonra/...`;
+- endereço `https://beuworf.github.io/arena-de-honra-meior/save.html` (e o nome do repositório, que faz parte dele);
+- texto de formato `Arena de Honra · pacote de idioma 1`.
+
+## Regras do dono
+
+- Responder sempre em português.
+- Nunca pedir, digitar nem aceitar a senha do itch; o login é sempre feito por ele. Nada de chaves de API no chat.
+- Antes de salvar qualquer coisa no painel do itch, mostrar a mudança e esperar o "pode".
+- Nomes e textos não podem lembrar LoL nem outros jogos.
+- A música AlkaKrab nunca entra no jogo, nos repositórios nem na página.
+- Manter os créditos completos na página, com o "Oculus Audio Pack 01" (CC BY 4.0) e o link.
+
+## Feito na página (16 a 18/12)
+
+- Metadados: controles, idiomas, 1 a 5 jogadores, multiplayer com anfitrião (não é "server-based"), Three.js, link do GitHub.
+- Tema "Ferro e areia", com banner, fundo de pedra e fonte Cinzel.
+- 18/12: nome, endereço, tagline, descrição, capa, banner, logo, imagem de redes sociais e as 10 capturas, tudo em inglês.
+- O endereço antigo redireciona para o novo (testado).
+
+## Falta
+
+- [ ] Subir o `itch/fall-with-honor.zip` no itch. Em 18/12, às 12h56, a página ainda rodava o zip antigo.
+- [ ] Testar o online e o celular com a versão renomeada. Só foram testados o menu (pt e en) e uma luta solo.
+- [ ] Post no devlog sobre a atualização de dezembro e o nome novo, em inglês (mostrar ao dono antes de publicar).
+- [ ] Doação sugerida: está em R$ 2; a ideia é US$ 2 quando a conta passar para dólar. O dono cuida do pagamento.
+- [ ] Gravar um trailer novo.
+
+## Dicas técnicas
+
+- As artes são feitas com o jogo aberto no Playwright e o robô `tools/lab-bot.js` (`LAB.begin(classe, dif, modo, fase, nível, pontos)`).
+- O editor do itch aceita até 3 MB por imagem na descrição. Enviar as capturas uma a uma mantém a ordem.
+- O fundo do jogo na página aparece em tamanho natural: usar a versão de 960×540.
+- Desligar a tradução do Chrome antes de salvar no painel do itch.

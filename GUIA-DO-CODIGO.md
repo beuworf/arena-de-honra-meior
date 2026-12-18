@@ -1,4 +1,4 @@
-# Guia do código: Arena de Honra
+# Guia do código: Fall With Honor
 
 Este guia explica como o jogo está organizado. Serve para quando você abrir o `index.html` e quiser
 entender ou mudar alguma coisa. Ele não substitui o código; mostra **onde procurar**.
@@ -22,7 +22,7 @@ entender ou mudar alguma coisa. Ele não substitui o código; mostra **onde proc
 | `sw.js` | Cache offline (service worker): guarda os arquivos para abrir mais rápido |
 | `save.html` | Página fixa no GitHub que guarda uma cópia das conquistas (o itch.io muda de endereço a cada upload) |
 | `manifest.webmanifest`, `icon*` | Ícone e dados para "Adicionar à Tela de Início" |
-| `itch/` | Kit do itch.io: `montar-zip.py` gera o `arena-de-honra.zip`; capa, capturas, trailer e texto da página |
+| `itch/` | Kit do itch.io: `montar-zip.py` gera o `fall-with-honor.zip`; capa, capturas, trailer e texto da página |
 | `ferramentas/`, `tools/` | Scripts usados para converter modelos, animações e para o balanceamento |
 | `docs/` | Imagens e relatórios de balanceamento |
 | `README.md` | O que o jogo tem (classes, fases, chefes, modos) e histórico das mudanças |

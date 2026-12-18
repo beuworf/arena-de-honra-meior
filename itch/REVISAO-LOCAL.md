@@ -1,4 +1,7 @@
-# Tarefa para a sessão local: revisar e melhorar a página do Arena de Honra no itch.io
+# Tarefa para a sessão local: revisar e melhorar a página do jogo no itch.io
+
+> **Concluída em 18/12.** O jogo agora se chama Fall With Honor e a página está só em inglês.
+> As regras do dono abaixo continuam valendo. O estado atual está em `docs/CONTEXTO.md`.
 
 Contexto (16/12): a conversa na nuvem não consegue abrir o itch (rede bloqueada) nem usar o Windows do dono.
 Esta tarefa continua no computador dele.
@@ -29,4 +32,4 @@ Esta tarefa continua no computador dele.
 5. Se a capa/capturas estiverem velhas, propor novas a partir do jogo atual (`index.html`).
 6. Salvar a versão final do texto em `itch/PAGINA.md`, commitar e dar push no branch `ccr-16672f3a-8mk6ca`
    (nos dois repositórios: `Arena-de-honra-` e `arena-de-honra-meior`).
-7. O zip do jogo é gerado com `python itch/montar-zip.py` (sai em `itch/arena-de-honra.zip`).
+7. O zip do jogo é gerado com `python itch/montar-zip.py` (sai em `itch/fall-with-honor.zip`).

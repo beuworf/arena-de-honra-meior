@@ -1,67 +1,51 @@
-# Descrição da página no itch.io
+# Texto da página no itch.io (só em inglês)
 
-No itch, abra **Edit game → Description**, apague o texto antigo e monte nesta ordem.
-Onde aparece `[imagem: arquivo]`, use o botão de imagem do editor e envie o arquivo desta pasta.
-As imagens têm 1260 px de largura (o dobro da coluna do itch), então ficam nítidas em tela de celular.
+Igual ao que está publicado desde 18/12. As imagens ficam nesta pasta e o limite do editor é 3 MB por arquivo.
 
----
+**Title:** Fall With Honor
+**URL:** beuworf.itch.io/fall-with-honor
+**Tagline:** Browser horde action RPG. 14 ways to fight, 8 final bosses and online co-op, on PC and mobile.
 
-`[imagem: 1-topo.png]`
+## Description
 
-**Arena de Honra** é um action RPG de horda em 3D. Roda no navegador do PC e do celular, sem instalar nada, e dá para jogar sozinho ou com os amigos pela internet.
+[1-top.png]
 
-Você escolhe raça e classe, entra na fase e segura as ondas de inimigos até o chefe aparecer. Cada abate dá XP e pontos para gastar no mercador. Se cair, a run acaba: quem joga melhor vai mais longe.
+**Fall With Honor** is a 3D horde action RPG. It runs in your browser on PC and phones, with nothing to install, and you can play alone or online with friends.
 
-`[imagem: 2-gameplay.gif]`
+Pick a race and a class, hold off the waves and take down the boss of each stage. Every kill gives XP and points to spend at the merchant. If you fall, the run is over: the better you play, the further you go.
 
-`[imagem: 3-classes.png]`
+[2-gameplay.gif]
 
-Guardião, Disciplinado, Berserk, Arqueiro, Selvagem, Assassino, Mago, Paladino, Monge, Necromante, Corrompido, Xamã, Maquinista e Armadilheiro. Cada estilo tem combos, habilidades e despertares próprios.
+[3-classes.png]
 
-`[imagem: 4-destaques.png]`
+Guardian, Disciplined, Berserk, Archer, Wild, Assassin, Mage, Paladin, Monk, Necromancer, Corrupted, Shaman, Machinist and Trapper. Each style has its own combos, skills and awakenings.
 
-**Novidades de dezembro**
+[4-highlights.png]
 
-- Sons novos para golpes, defesa, magias e interface, e vozes para os heróis, com tom diferente por raça e por sexo.
-- Golpes com mais peso: parada no impacto, tranco na câmera e vibração no controle.
-- Visual novo nos menus, no mercador e na tela de jogo.
-- Todas as classes e dificuldades foram rebalanceadas. O cooperativo online ficou um pouco mais leve.
-- O escudo segura metade do golpe dos chefes.
-- Os raios do Xamã agora ativam as passivas de magia dos itens.
-- 515 conquistas, que liberam visuais para os personagens.
+**New in December**
 
-`[imagem: 5-controles.png]`
+- New name: this game used to be called Arena de Honra.
+- New sounds for hits, blocks, magic and menus, plus hero voices that change with race and sex.
+- Heavier hits: hit-stop, camera kick and controller vibration.
+- New look for the menus, the merchant and the in-game screen.
+- All classes and difficulties were rebalanced, and online co-op is a little lighter.
+- Shields now hold back half of a boss hit.
+- The Shaman's lightning now triggers the magic passives of items.
+- 515 achievements that unlock looks for your characters.
 
-**Créditos**
+[5-controls.png]
 
-Arena de Honra é feito por beuworf. Os cenários são montados pelo próprio jogo, com three.js.
+**Credits**
 
-- Modelos 3D e animações: Quaternius (CC0), Mesh2Motion (CC0), Kay Lousberg / KayKit (CC0), Kickin' It Studios (Low Poly Weapon Pack), Imphenzia (Modular Warrior), Stylized Skeleton e Modular Temple.
-- Jack Geisel e o Urso-trovão foram inspirados na arte conceitual "INUIT SIRIUS", de Wu Shenyou (ArtStation).
-- Música: RandomMind, cynicmusic e Juhani Junkala (CC0).
-- Efeitos sonoros: rubberduck, Kenney, qubodup e artisticdude (CC0).
-- "Oculus Audio Pack 01" by Oculus VR, LLC, licensed under CC BY 4.0 (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/). Trechos cortados, mixados e normalizados.
-- Efeitos visuais e ícones: Kenney Particle Pack (CC0), Glionox 16x16 RPG Items e o pacote de ícones "FREE".
+Fall With Honor is made by beuworf. The stages are built by the game itself, with three.js.
 
-Obrigado a todos que disponibilizam seus trabalhos de graça. A lista completa está na tela de créditos do jogo.
+- 3D models and animations: Quaternius (CC0), Mesh2Motion (CC0), Kay Lousberg / KayKit (CC0), Kickin' It Studios (Low Poly Weapon Pack), Imphenzia (Modular Warrior), Stylized Skeleton and Modular Temple.
+- Jack Geisel and the Thunder Bear were inspired by the concept art "INUIT SIRIUS", by Wu Shenyou (ArtStation).
+- Music: RandomMind, cynicmusic and Juhani Junkala (CC0).
+- Sound effects: rubberduck, Kenney, qubodup and artisticdude (CC0).
+- "Oculus Audio Pack 01" by Oculus VR, LLC, licensed under CC BY 4.0 (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/). Clips were trimmed, mixed and normalized.
+- Visual effects and icons: Kenney Particle Pack (CC0), Glionox 16x16 RPG Items and the "FREE" icon pack.
 
-O jogo é gratuito. Se você curtir, uma doação de qualquer valor ajuda a continuar.
+Thank you to everyone who shares their work for free. The full list is on the credits screen in the game.
 
----
-
-**English**
-
-Arena de Honra is a 3D horde action RPG. It runs in the browser on PC and phones, with nothing to install, and you can play alone or online with friends.
-
-Pick a race and a class, hold off the waves and take down the boss of each stage. Kills give XP and points to spend at the merchant. If you fall, the run is over.
-
-- 14 ways to fight across 8 classes: Guardian, Disciplined, Berserk, Archer, Wild, Assassin, Mage, Paladin, Monk, Necromancer, Corrupted, Shaman, Machinist and Trapper.
-- 8 stages and 8 final bosses, with heavy attacks marked on the ground before they land.
-- Online with a 4-digit room code: co-op, To the Death (free-for-all) or 2 vs 2.
-- Solo on Easy, Normal or Hard, with up to 3 computer-controlled allies.
-- Level up to 99, mastery tree, awakenings from level 10, 89 items and 515 achievements.
-- Hero voices that change with race and sex, hit-stop, camera kick and controller rumble.
-- Keyboard and mouse, adjustable touch buttons, and PlayStation, Xbox or Switch controllers.
-- Available in Portuguese, English, Spanish, Russian, Japanese and Chinese.
-
-Credits: Quaternius, Mesh2Motion, Kay Lousberg (KayKit), Kickin' It Studios, Imphenzia and other free asset packs listed above. Music by RandomMind, cynicmusic and Juhani Junkala; sound effects by rubberduck, Kenney, qubodup and artisticdude (CC0). "Oculus Audio Pack 01" by Oculus VR, LLC, licensed under CC BY 4.0 (trimmed, mixed and normalized). The game is free; donations help keep it going.
+The game is free. If you enjoy it, a donation of any size helps keep it going.

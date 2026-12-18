@@ -1,4 +1,4 @@
-# Arena de Honra
+# Fall With Honor
 
 Action RPG de horda em 3D low-poly (estilo PS1) que roda direto no navegador,
 no PC e no celular. Escolha raça, classe e build, sobreviva às ondas de
@@ -39,7 +39,7 @@ em **Configurações**.
 
 ## O que mudou em relação ao original
 
-- **Nome e ícone:** o jogo se chama Arena de Honra em toda parte e tem ícone próprio.
+- **Nome e ícone:** o jogo se chama Fall With Honor (antes Arena de Honra) em toda parte e tem ícone próprio.
 - **Instalável:** dá para adicionar à tela inicial do celular (PWA), em tela cheia e na horizontal.
 - **Pausa:** Esc ou P pausam o single player. O jogo também pausa sozinho quando você troca de aba. O multiplayer não pausa.
 - **Números de dano:** cada golpe e cada magia mostra quanto tirou do inimigo, e golpes fortes aparecem em amarelo.
@@ -594,7 +594,7 @@ ohmygame.json          tipo do projeto para o OhMyGame
 modelos/               instruções para usar o seu próprio boneco VRoid (.vrm)
 previas/               animações curtas de gameplay de cada tipo de classe (prévia ao passar o mouse na seleção)
 sw.js                  cache no aparelho (modelos, sons, efeitos, idiomas, three.js)
-itch/montar-zip.py     monta itch/arena-de-honra.zip (modelos em .glb puro)
+itch/montar-zip.py     monta itch/fall-with-honor.zip (modelos em .glb puro)
 docs/design.md         documento de design do jogo
 AGENTS.md              regras para agentes de código (OhMyGame, Claude Code, Codex…)
 ```

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta itch/arena-de-honra.zip para enviar ao itch.io.
+"""Monta itch/fall-with-honor.zip para enviar ao itch.io.
 - Os modelos que são .glb em base64 dentro de JSON viram .glb de verdade (25% menores, sem JSON.parse/atob no celular).
 - O index.html do pacote liga MGLB=1 para o jogo ler os .glb; no repositório continua lendo os .json.
 Uso (na pasta do projeto):  python3 itch/montar-zip.py
@@ -7,7 +7,7 @@ Uso (na pasta do projeto):  python3 itch/montar-zip.py
 import base64, json, os, zipfile, glob
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(raiz)
-saida = os.path.join('itch', 'arena-de-honra.zip')
+saida = os.path.join('itch', 'fall-with-honor.zip')
 fixos = ['manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png', 'sw.js', 'modelos/CREDITOS.txt', 'modelos/orc_vermelho.jpg', 'modelos/orc_azul.jpg', 'modelos/orcf_azul.jpg', 'modelos/elff_roxo.jpg', 'modelos/elfm_roxo.jpg', 'modelos/cabelo_2.jpg', 'modelos/cabelo_3.jpg', 'modelos/orc_areia.jpg', 'modelos/orcf_areia.jpg', 'modelos/orc_cinza.jpg', 'modelos/orcf_cinza.jpg', 'modelos/elff_bronze.jpg', 'modelos/elfm_bronze.jpg', 'modelos/elff_gelo.jpg', 'modelos/elfm_gelo.jpg']
 pastas = ['idiomas', 'sons', 'efeitos', 'previas']
 with zipfile.ZipFile(saida + '.tmp', 'w', zipfile.ZIP_DEFLATED) as z:
