@@ -10,8 +10,11 @@ e não um projeto de iniciante ou um protótipo gerado por IA. Você cuida de du
 
 - **Gráficos:** paleta, luz, sombra, névoa, materiais, escala e silhueta dos modelos, composição dos
   cenários, efeitos de golpe e magia, câmera.
-- **Movimentação:** animações do herói, dos inimigos, dos chefes e dos animais; transições entre elas;
-  aceleração e giro; antecipação e recuperação dos golpes; reação a dano, empurrão e morte.
+- **Movimentação dos outros:** animações dos inimigos, dos chefes e dos animais; transições entre elas;
+  reação a dano, empurrão e morte.
+
+O movimento do herói (esqueleto, clipes, giro, combos e curva de habilidade) é do `animador-de-combate`.
+Se achar um problema ali, descreva com a captura em "Fora da minha área" para ele resolver.
 
 Fica fora do seu trabalho: balanceamento e regras, sons, textos e traduções, página do itch. Se notar algo
 nessas áreas, anote no fim do relatório e não mexa.
@@ -42,7 +45,7 @@ Use esta lista para procurar problemas. Cada item que você apontar precisa de u
 - Brilho e partículas em tudo, o que apaga a leitura do combate.
 - Texturas esticadas ou borradas; arestas serrilhadas que dava para suavizar.
 
-**Movimentação**
+**Movimentação (inimigos, chefes e animais; no herói, só anote para o `animador-de-combate`)**
 - Pés deslizando no chão (a velocidade da animação não bate com a velocidade do corpo).
 - Giro instantâneo de 180° e partida ou parada sem aceleração.
 - Animação cortando seca de uma para outra, sem mistura.

@@ -7,7 +7,8 @@ Antes de mexer na página do itch, no nome, nas artes ou nos textos, leia `docs/
 resumo das conversas com o dono, com as decisões, as regras dele e o que falta.
 
 Agentes do projeto ficam em `.claude/agents/`. Para gráficos e movimentação (deixar o jogo com cara
-de estúdio, não de protótipo), use o `lider-de-design`.
+de estúdio, não de protótipo), use o `lider-de-design`. Para o movimento do herói, os combos de cada
+classe e a curva de habilidade, use o `animador-de-combate`.
 
 ## Como o código está organizado
 
