@@ -6,6 +6,9 @@ Este projeto é o **Fall With Honor** (antes Arena de Honra), um action RPG de h
 Antes de mexer na página do itch, no nome, nas artes ou nos textos, leia `docs/CONTEXTO.md`:
 resumo das conversas com o dono, com as decisões, as regras dele e o que falta.
 
+Agentes do projeto ficam em `.claude/agents/`. Para gráficos e movimentação (deixar o jogo com cara
+de estúdio, não de protótipo), use o `lider-de-design`.
+
 ## Como o código está organizado
 
 - Tudo fica em `index.html`: CSS no `<style>`, HTML do HUD e dos menus, e um
