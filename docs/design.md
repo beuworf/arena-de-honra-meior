@@ -74,3 +74,12 @@ clientes enviam as próprias ações. Quem morre vira fantasma até ser revivido
 - [ ] Tela de fim de nível com melhorias para escolher (estilo roguelite).
 - [ ] Ranking compartilhado dos recordes.
 - [ ] Botão de pausa visível no celular.
+
+## Ideias guardadas
+
+Ideias avaliadas pelo lider-do-projeto como "boa depois". Voltam quando a condição for atendida.
+
+- **Jams do itch** (19/12/2026): só as que aceitam jogo pronto ou atualização. Condição: o dono achar uma.
+- **Portais de jogos de navegador** (Newgrounds, CrazyGames, Poki e parecidos) (19/12/2026): mais gente
+  joga lá do que no itch, mas é publicar em outro site, alguns pedem código próprio deles, e os saves
+  dependem do endereço fixo. Condição: um mês de números do itch e o "pode" do dono.
