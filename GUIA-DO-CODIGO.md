@@ -125,6 +125,8 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | Itens do mercador, preços e passivas | `ITL`, `itP`, `PSV` (§11); no PvP as melhorias de nível continuam em `XUP` |
 | Conquista que libera cada cor/traje/arma | `LKA` (§41) |
 | Raças | `RACES` (§19) e `RBD` (proporções, §21) |
+| Cores e luz de um cenário | `PAL` (céu, chão, folhas, §02) e `PHL` (sol e céu, §03); a vila também tem as cores iniciais em `SKY`, `GM`, `LM1..3`, `HL` |
+| Anel de área no chão | `ring` (§16): anel fino que abre e some em 0,3 s; `fxUpd` anima |
 | Armadilhas do Armadilheiro | `TRPN`, `trPlant`, `trTrig` (§51) |
 | Torretas e golens do Maquinista | `MQK` (§50) |
 | Cores de roupa travadas por conquista | `LKCK` (§41) |
@@ -156,10 +158,10 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 
 | § | Seção | Funções e tabelas principais |
 |---|---|---|
-| 01 | Renderizador, visual PS1, texturas geradas | `R`, `PSU`, `TX` |
+| 01 | Renderizador, visual PS1, recorte na frente da câmera, texturas geradas | `R`, `PSU`, `OCU`/`ocMat` (furo pontilhado no cenário entre a câmera e o herói), `TX` |
 | 02 | Cena, câmera, luzes, chão, obstáculos, paletas | `S`, `C`, `add`, `OB`, `PAL`, `pal` |
 | 03 | Clima | `WX`, `wxApply`, `wxTick` |
-| 04 | Cenários das fases e kit de natureza | `thBuild`, `setTheme`, `NAT` |
+| 04 | Cenários das fases e kit de natureza | `thBuild`, `setTheme`, `NAT`, `natFull` (kit completo, Alta), `natCI`/`natCull` (kit leve da Média: só o que está na frente da câmera), `natPend` (natureza que chega no meio da luta só troca na pausa ou na troca de fase), `N2.rk` (pedras do mapa base) |
 | 05 | Boneco do jogador, armas e aparência | `pg`, `WG`, `LK`, `lkSet`, `APV`, `apGo` |
 | 06 | Estado do jogo | `p`, `E`, `K`, `bound`, `hud` |
 | 07 | Inimigos: criação e nascimento | `EK`, `mkE`, `spawn`, `ENP` |
@@ -208,14 +210,14 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 50 | Maquinista | `MQK`, `MCS`, `mqBuild`, `mqUpd` |
 | 51 | Armadilheiro | `TRPN`, `trPlant`, `trTrig`, `trUpd`, `trCombo`, `trLogHit` (tora rolante), `trEmit`/`trRemote` (efeitos no online) |
 | 52 | Óleo, alvo dos inimigos, Xamã | `ccTick`, `csTarget`, `sham` |
-| 53 | Animação simples, rastro, partículas | `poseUpd`, `trailUpd`, `puff`, `hitFx` |
-| 54 | Câmera | `camUpd`, `occUpd` |
+| 53 | Animação simples, rastro, partículas | `poseUpd`, `trailUpd`, `puff` (manchas viradas para a câmera; as rápidas esticam), `hitFx`, `HITC` (cor da faísca por build) |
+| 54 | Câmera | `camUpd`, `occUpd` (recorte e chefe grande transparente, `ocFade`), `menuFrame` (herói fora de trás dos botões do menu) |
 | 55 | Tela cheia, sombras, contorno, desenho | `fsGo`, `shApply`, `POST`, `renderFrame` |
 | 56 | Editor de layout | `LAY`, `ledOpen` |
 | 57 | Modelos 3D | `VRMS`, `HERO`, `outfit`, `EMD`, `emAttach`, `emAnim`, `MGLB`, `SWV` |
 | 58 | Empunhadura das armas | `HGS`, `hGrip` |
 | 59 | Laço principal | `loop`, `loopBody`, `errLog` |
-| 60 | Lacaios 3D e avatares online | `minion3d`, `avHero` |
+| 60 | Lacaios 3D e avatares online | `minion3d`, `avHero`, `avWait` (sem boneco de blocos enquanto o modelo baixa) |
 | 61 | Animais 3D | `QDM`, `qdLoad` |
 | 62 | Jogador caído no online | `ghDie`, `posStart` |
 | 63 | Animais do cenário e aquecimento | `AMB`, `ambBuild`, `preWarm` |
