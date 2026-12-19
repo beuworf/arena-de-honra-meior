@@ -131,6 +131,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | Torretas e golens do Maquinista | `MQK` (§50) |
 | Cores de roupa travadas por conquista | `LKCK` (§41) |
 | Botões de toque de cada classe | `MB` (§10) |
+| Aceleração ao andar e parar | `upd` (§09), bloco "partida e parada com aceleração curta" |
 | Textos e traduções | Escreva o texto em português no código e acrescente a tradução em `idiomas/*.json`, chave `t` |
 | A versão que aparece no menu | `<div id="ver">` no HTML (e a tradução dele nos `idiomas/*.json`) |
 
@@ -165,7 +166,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 05 | Boneco do jogador, armas e aparência | `pg`, `WG`, `LK`, `lkSet`, `APV`, `apGo` |
 | 06 | Estado do jogo | `p`, `E`, `K`, `bound`, `hud` |
 | 07 | Inimigos: criação e nascimento | `EK`, `mkE`, `spawn`, `ENP` |
-| 08 | Ações do jogador | `atk`, `strike`, `dodge`, `jump`, `foe`, `hurt`, `restart` |
+| 08 | Ações do jogador | `atk`, `strike`, `dodge` (`dgFace`: rosto no inimigo na esquiva para trás/lado), `jump`, `foe`, `hurt` (empurrão em `p.kbx/kbz`, lado do golpe em `p.hdr`), `restart` |
 | 09 | Atualização do jogador | `upd` |
 | 10 | Controles de toque | `MB`, `mbDown`, `mbUp` |
 | 11 | Classes, combos, nível, pontos e mercador/itens | `W`, `XL`, `XUP` (PvP), `ITL`/`ITM` (itens), `PSV` (passivas), `vdOpen`/`vdUI`/`vdBuy`, `xGain`, `crit`, `toast` |
@@ -214,7 +215,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 54 | Câmera | `camUpd`, `occUpd` (recorte e chefe grande transparente, `ocFade`), `menuFrame` (herói fora de trás dos botões do menu) |
 | 55 | Tela cheia, sombras, contorno, desenho | `fsGo`, `shApply`, `POST`, `renderFrame` |
 | 56 | Editor de layout | `LAY`, `ledOpen` |
-| 57 | Modelos 3D | `VRMS`, `HERO`, `outfit`, `EMD`, `emAttach`, `emAnim`, `MGLB`, `SWV` |
+| 57 | Modelos 3D | `VRMS`, `HERO`, `outfit`, `EMD`, `emAttach`, `emAnim`, `MGLB`, `SWV`; animação do herói em `heroDrive` (`HWV`: andar e trote misturados pela velocidade; `hFlinch`/`hNearDir`: reação ao dano pelo lado do golpe; `HVAR`: variação dos golpes de abertura) |
 | 58 | Empunhadura das armas | `HGS`, `hGrip` |
 | 59 | Laço principal | `loop`, `loopBody`, `errLog` |
 | 60 | Lacaios 3D e avatares online | `minion3d`, `avHero`, `avWait` (sem boneco de blocos enquanto o modelo baixa) |
