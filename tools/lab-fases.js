@@ -31,6 +31,6 @@ async function oneRun(w,dif,mode){const {b,pg,ev,errs}=await open();let s,stuck=
   }catch(e){errs.push('LAB: '+e.message.slice(0,200))}
   const le=await ev("localStorage.getItem('arena_errs')").catch(()=>null);await b.close();
   const ph=(s&&s.ph)||[];return{data:new Date().toISOString().slice(0,16),classe:w,tag:process.env.LAB_TAG||undefined,inicio:FASE0>1?{fase:FASE0,nv:+(process.env.LAB_NV||1),pts:+(process.env.LAB_PTS||0)}:undefined,dif,perfil:mode,fase:s?Math.min(s.LV,MAXF+1):0,morreu:s?s.dead:null,preso:stuck,nv:s?s.nv:0,seg:s?s.T:0,coracoes:s?s.cor:0,
-    itens:s?s.inv:[],fases:ph,golpes:s&&s.dead?s.hits:[],botErr:s?s.err:0,botMsg:s?s.em:'',erros:[...new Set(errs)].slice(0,5),erroLaco:le?JSON.parse(le).slice(0,3).map(x=>x.m):[],real_s:Math.round((Date.now()-T0)/1000)}}
+    itens:s?s.inv:[],fases:ph,golpes:s&&s.dead?s.hits:[],botErr:s?s.err:0,botMsg:s?s.em:'',erros:[...new Set(errs)].slice(0,5),erroLaco:le?JSON.parse(le).slice(0,3).map(x=>x.s?x.m+' @ '+x.s:x.m):[],real_s:Math.round((Date.now()-T0)/1000)}}
 (async()=>{const cls=CLS.split(',').map(Number);for(const w of cls)for(let r=0;r<+RUNS;r++){const o=await oneRun(w,+DIF,MODE);fs.appendFileSync(path.resolve(ROOT,OUT),JSON.stringify(o)+'\n');
   console.log(`classe ${w} ${MODE} dif${DIF}: fase ${o.fase}${o.morreu?' (morreu)':''}${o.preso?' (preso)':''} nv ${o.nv} · ${o.seg}s de jogo · ${o.real_s}s reais`+(o.erros.length||o.erroLaco.length||o.botErr?' · ERROS '+JSON.stringify([o.erros,o.erroLaco,o.botMsg]):''))}})();
