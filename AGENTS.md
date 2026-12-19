@@ -8,7 +8,10 @@ resumo das conversas com o dono, com as decisões, as regras dele e o que falta.
 
 Agentes do projeto ficam em `.claude/agents/`. Para gráficos e movimentação (deixar o jogo com cara
 de estúdio, não de protótipo), use o `lider-de-design`. Para o movimento do herói, os combos de cada
-classe e a curva de habilidade, use o `animador-de-combate`.
+classe e a curva de habilidade, use o `animador-de-combate`. Para jogar muitas partidas com o robô,
+achar o que está chato ou injusto e balancear, use o `jogador-teste`. O `lider-do-projeto` decide a
+ordem das tarefas, julga ideias, desempata entre os agentes e cuida da divulgação; o que ele decidiu fica
+em `docs/decisoes.md`. Publicar e gastar dinheiro continuam esperando o "pode" do dono.
 
 ## Como o código está organizado
 
