@@ -18,6 +18,17 @@ são achados do zero para o objetivo abaixo.
 > desafio joga no Difícil — e com BOTs ainda dá a opção "meio difícil". Para os níveis das fases
 > de cima, vale supor pela média das fases anteriores: pode não ser preciso, o que vale é a diversão.
 
+**Atualização de 20/12 (dono): o que cada dificuldade é**
+
+> - **Fácil:** o jogador sozinho, sem saber jogar (só ataca, quase não esquiva), tem que conseguir
+>   desempenhar bem e passar das fases, sem precisar de BOTs no nível mestre.
+> - **Normal (Médio):** curva de habilidade mais exigente, mas ainda focada na diversão.
+> - **Difícil:** desafiador, para quem busca desafio no jogo, mas possível de passar.
+
+Na prática: no Fácil o robô **descuidado** (só ○, sem esquiva) sozinho precisa passar com folga das
+primeiras fases; no Normal o robô bom passa com algum esforço e o descuidado fica para trás; no
+Difícil o robô bom passa às vezes, nunca é impossível.
+
 Por isso a régua abaixo deixou de ser meta: é só um **termômetro** para o robô achar problemas
 (fase-muro, fase entediante, classe muito acima ou abaixo das outras). O que manda é:
 1. **Curva suave:** cada fase um pouco mais difícil que a anterior, sem picos nem vales.
