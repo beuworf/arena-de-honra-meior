@@ -1,10 +1,11 @@
 # Oto Andarilho (chefe final da fase 6, Muralha do Norte)
 
-Brutamontes do gelo: juba e barba brancas, braço esquerdo de gelo, ombreiras em forma de chifre azul, couro marrom e pele pálida.
+Brutamontes do gelo. No jogo (desde 20/12/2026, ver "No jogo"): sem chifres, juba e barba carvão, ombreiras de ferro azulado, braço esquerdo de gelo, couro escuro e pele pálida.
+O `oto_andarilho.glb` desta pasta ainda é a versão antiga (juba branca, ombreiras em forma de chifre azul, gola dourada), usada como base.
 
 ## Créditos
-- Inspirado na arte de **～ 轩 (Xuan)**, artista chinês ("Human Ornn by ～ 轩", repostada no Reddit em r/ornnmains). Modelo 3D gerado pelo autor do jogo num app de IA a partir da arte.
-- A arte é fan art do Ornn (Riot Games). Para o chefe ser um personagem nosso, mudamos o nome, as cores, a lava (agora gelo) e a barba ruiva (agora branca).
+- Base: arte de **～ 轩 (Xuan)**, artista chinês. Modelo 3D gerado pelo autor do jogo num app de IA a partir da arte; o crédito ao Xuan fica nos créditos do jogo e da página.
+- Para o chefe ser um personagem nosso, mudamos o nome, as cores, a lava (agora gelo), a barba e os chifres.
 
 ## Arquivos
 - `oto_andarilho.glb`: modelo para o jogo, **com o esqueleto dos heróis** (mesmas animações). 50 mil triângulos, textura 1024, 2,2 m de altura, de frente para -z como os heróis. Traz `userData.altura` e `userData.rq` (repouso do herói) como o urso do Valrei.
@@ -19,4 +20,10 @@ Como no urso do Valrei: animação como diferença em relação ao repouso do he
 (`EMDMP.oto={Hips:.6,Spine:.35,Chest:.35,UpperChest:.35,Neck:.6,Head:.6, ombros/braços/mãos: -1}`). Assim ele mantém as pernas abertas e o corpo curvado e os golpes aparecem.
 
 ## No jogo
-- Entra como `modelos/oto.json` (o mesmo `oto_andarilho.glb` em base64), inimigo `F7`, chefe final da fase 6 (Muralha do Norte). Golpes e agarrão descritos no README.
+- Entra como `modelos/oto.json`, inimigo `F7`, chefe final da fase 6 (Muralha do Norte). Golpes e agarrão descritos no README.
+- Desde 20/12/2026 o `oto.json` **não** é mais o `oto_andarilho.glb` direto: é a saída de `estilo_gelo.py` ("andarilho do gelo", com visual próprio).
+  O script tira os chifres (os vértices do chifre viram uma membrana presa na ombreira, que fica como um pano escuro) e repinta a textura:
+  juba e barba carvão, ombreiras de ferro azulado sem as espirais, ouro da gola em aço frio, pano vermelho em azul-ardósia e couro mais frio e escuro.
+  Esqueleto, pesos, UV, número de triângulos, `userData` e altura continuam iguais. Para refazer:
+  `python3 -I estilo_gelo.py oto_andarilho.glb /tmp/oto.glb ../../modelos/oto.json` (só numpy e PIL). Se o `oto_andarilho.glb` for refeito,
+  confira as sementes das ombreiras (índices de triângulo) no script.

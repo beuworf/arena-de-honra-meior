@@ -115,7 +115,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 
 | Quero mudar… | Onde mexer |
 |---|---|
-| Dano, alcance ou velocidade de um golpe | `W[build]` (§11): `L` leve, `H` forte, `C` combos, `AC` combos aéreos. `m` = multiplicador de dano, `r` = alcance, `d` = duração |
+| Dano, alcance ou velocidade de um golpe | `W[build]` (§11): `L` leve, `H` forte, `C` combos, `AC` combos aéreos. `m` = multiplicador de dano, `r` = alcance, `d` = duração; `mf` = dano fixo que o medidor de combo não multiplica (Corte Triplo); `st` = atordoamento e `scd` = folga mínima antes de atordoar o mesmo inimigo de novo (escudo do Guardião) |
 | Vida/dano/velocidade de um inimigo | `EK` (§07) |
 | Balanceamento geral de uma classe | `SB0` (§14). **Cuidado:** foi calibrado com simulações (`tools/balanceamento.js`) |
 | Um chefe final | A função AI dele (§36): `brAI`, `dkAI`, `phAI`, `twAI`, `dmAI`, `oAI`, `vrAI`/`vuAI`, `sepAI` |
@@ -184,7 +184,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 23 | Áudio | `SFX_M`, `sfx`, `musTick` |
 | 24 | Teclado e tela de configurações | `kt`, `setUI` |
 | 25 | Conquistas | `ACH`, `achCheck`, `achOn*` |
-| 26 | Combo | `CMB_RANKS`, `cmbHit`, `cmbBreak` |
+| 26 | Combo | `CMB_RANKS`, `cmbStep` (regra: golpe diferente +1; combo de 3 repetido vale 1/3, até `CMB_REP`), `cmbMul` (no Fácil, em classes com combos, nunca abaixo de 1), `cmbHit`, `cmbBreak` |
 | 27 | Menu inicial | `MENU0/1/2`, `menuPick`, `showScr` |
 | 28 | Bestiário | `BST`, `bstUI` |
 | 29 | Projéteis dos inimigos | `EP`, `fireE`, `epUpd` |

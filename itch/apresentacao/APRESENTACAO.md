@@ -41,6 +41,7 @@ Fall With Honor is made by beuworf. The stages are built by the game itself, wit
 
 - 3D models and animations: Quaternius (CC0), Mesh2Motion (CC0), Kay Lousberg / KayKit (CC0), Kickin' It Studios (Low Poly Weapon Pack), Imphenzia (Modular Warrior), Stylized Skeleton and Modular Temple.
 - Jack Geisel and the Thunder Bear were inspired by the concept art "INUIT SIRIUS", by Wu Shenyou (ArtStation).
+- Nicholas the Wanderer is based on an artwork by ～ 轩 (Xuan), with its own colors and details.
 - Music: RandomMind, cynicmusic and Juhani Junkala (CC0).
 - Sound effects: rubberduck, Kenney, qubodup and artisticdude (CC0).
 - "Oculus Audio Pack 01" by Oculus VR, LLC, licensed under CC BY 4.0 (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/). Clips were trimmed, mixed and normalized.

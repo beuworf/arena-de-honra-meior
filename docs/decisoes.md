@@ -14,7 +14,7 @@ decide e conta ao dono no relatório; [dono] espera o "pode" do dono.
 - [sozinho] Nomes dos chefes em inglês padronizados: "Brunilda, the Barbarian Giantess", "Nicholas the Wanderer" (e "Nicholas · Victory" etc.) e "Sepulvia" sem acento. Hoje `idiomas/en.json` mistura "Brunhilda"/"Brunilda", "Nicolau"/"Nicholas" e "Sepúlvia"/"Sepulvia". Motivo: nome trocado no meio do jogo parece descuido. Desfazer: voltar as frases no `en.json`.
 - [avisado] A próxima versão depois da 1218b só leva correções e melhorias já provadas com antes e depois (bonecos de caixas, traduções, o que a equipe provar); nada de classe, fase ou sistema novo até 18/01. Motivo: é o mês em que gente nova vai chegar, e um sistema novo arrisca quebrar o online, que ainda não foi testado com o nome novo. Desfazer: o dono pede o sistema e vale a vontade dele.
 - [dono] Subir o zip 1218b no itch; publicar o devlog e cada post do calendário. Motivo: publicar é sempre do dono. Desfazer: não se aplica.
-- [dono] Decidir sobre o Nicolau (modelo feito num app de IA a partir da fan art "Human Ornn", do artista Xuan): manter como está, pôr o crédito do Xuan na página como já está o do Wu Shenyou, ou pedir ao lider-de-design para afastar mais a silhueta. Conferir também se o painel do itch pede aviso de conteúdo gerado por IA. Motivo: a regra do dono diz que nada pode lembrar o LoL, e é identidade visual. Desfazer: não se aplica.
+- [dono] Nicolau (20/12): o dono escolheu mudar o estilo. O lider-de-design fez o "andarilho do gelo" (sem chifres, juba e barba cor de carvão, ombreiras de ferro, aço no lugar do ouro, panos azul-ardósia). Crédito ao ～ 轩 (Xuan) nos créditos do jogo e da página, sem citar nenhum personagem de outro jogo. Desfazer: voltar o oto.json pela cópia em ferramentas/oto-andarilho/oto_andarilho.glb.
 
 ## Ideias recusadas
 
@@ -31,5 +31,4 @@ decide e conta ao dono no relatório; [dono] espera o "pode" do dono.
 - Dizer quais redes sociais tem (X, Bluesky, TikTok, YouTube, Instagram).
 - "Pode" para o devlog de dezembro (`itch/divulgacao/devlog-dezembro.md`).
 - "Pode" para cada post do calendário (`itch/divulgacao/calendario.md`).
-- Decisão sobre o modelo do Nicolau e o crédito do Xuan na página.
 - Conta de recebimento (Payoneer) e a troca da doação sugerida de R$ 2 para US$ 2.
