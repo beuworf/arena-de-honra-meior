@@ -124,10 +124,15 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | Uma conquista nova | Acrescente uma linha em `ACH` (§25) |
 | Itens do mercador, preços e passivas | `ITL`, `itP`, `PSV` (§11); no PvP as melhorias de nível continuam em `XUP` |
 | Conquista que libera cada cor/traje/arma | `LKA` (§41) |
-| Raças | `RACES` (§19) e `RBD` (proporções, §21) |
+| Roupa principal de cada classe e armaduras extras | `ROUP` (perto do `heroClsAcc`), nomes em `LKO` |
+| Quanto as placas ficam afastadas do corpo | `RTRIM` (por tipo de peça: C peito, S ombreira, G manopla, B cinto, L perna, F bota, H elmo), aplicado por `rouTrim` com a pele de `rouSkin` no `rouFit` (roupas) e no `armFit` (armaduras); o 4º número do peito é a faixa abaixo do pescoço onde o aperto some (a gola fica como no pacote; `rouSkin` devolve a altura do pescoço em `yn`); `rouPad` encolhe as ombreiras em volta da junta (não tapam o rosto nos golpes) |
+| Largura das raças por baixo das placas | `RPLF` (uma fração por raça: quanto da largura de quadril, tronco e ombros fica com peitoral/ombreiras de placa; Anão .35, Meio-orc e Minotauro .4, as outras .3), aplicado por `heroTorso` (que agora também faz quadril e coxas) (chamado no `heroRace` e pelo `rouPlate` no começo do `rouWear`; marca `v.plC`/`v.plS`) |
+| Raças | `RACES` (§19) e `RBD` (proporções, §21); orelhas, narizes, chifres, barba e gorro 3D em `RKP` (§57: arquivo, faixa de cor da pele e opções) e ajuste por sexo em `RKO` |
 | Cores e luz de um cenário | `PAL` (céu, chão, folhas, §02) e `PHL` (sol e céu, §03); a vila também tem as cores iniciais em `SKY`, `GM`, `LM1..3`, `HL` |
 | Anel de área no chão | `ring` (§16): anel fino que abre e some em 0,3 s; `fxUpd` anima |
-| Armadilhas do Armadilheiro | `TRPN`, `trPlant`, `trTrig` (§51) |
+| Armadilhas do Armadilheiro | `TRPN`, `trPlant`, `trTrig` (§51); roleta, faixa do HUD e ícones: `trWheel`, `trHud`, `TRIS` (§51) |
+| Armadilha que emenda no combo do Armadilheiro | presa `trPrey` (`e.prT`, `PRW`); golpe de caçada `trHunt` (no `atk`) e `trHuntHit` (no fim do `strike`), golpes em `TRHE` (Estopim, acende o que `trLit` devolve) e `TRHK` (Chute na Arapuca), bônus da armadilha acesa `TREB`; fumaça `TRSM`/`trSmUpd`; rede `TRNT`; Faraó preso `trPhH` (`e.phH` no `phAI`); anel da presa no chão `trPyUpd`/`trPyM` (lista `TRPY`, só local, chamado no começo do `trUpd`); pavio do Estopim `trFuse`/`trFuUpd` (lista `TRV.f`, animada no `trRemoteUpd`; vai aos outros pelo 'rp' com `fu`) (§51) | Som do Estopim: `sfxFuse(du)` (§23, chiado sintetizado com estalinhos, também no convidado).
+| Poção e bomba que caem dos inimigos | `potMesh` e `bombMesh` (§33, perto de `dropLoot`) |
 | Torretas e golens do Maquinista | `MQK` (§50) |
 | Cores de roupa travadas por conquista | `LKCK` (§41) |
 | Botões de toque de cada classe | `MB` (§10) |
@@ -159,12 +164,12 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 
 | § | Seção | Funções e tabelas principais |
 |---|---|---|
-| 01 | Renderizador, visual PS1, recorte na frente da câmera, texturas geradas | `R`, `PSU`, `OCU`/`ocMat` (furo pontilhado no cenário entre a câmera e o herói), `TX` |
+| 01 | Renderizador, visual PS1, recorte na frente da câmera, texturas geradas | `R`, `PSU`, `OCU`/`ocMat` (furo pontilhado no cenário entre a câmera e o herói; `ocMat(m,1)` = copa de árvore, que abre um cone largo de `OCU.uOcR` m em volta do herói: palmeiras e pinheiros `THVF`/`N2.mtF`, folhas do kit `NAT`), `TX` |
 | 02 | Cena, câmera, luzes, chão, obstáculos, paletas | `S`, `C`, `add`, `OB`, `PAL`, `pal` |
 | 03 | Clima | `WX`, `wxApply`, `wxTick` |
-| 04 | Cenários das fases e kit de natureza | `thBuild`, `setTheme`, `NAT`, `natFull` (kit completo, Alta), `natCI`/`natCull` (kit leve da Média: só o que está na frente da câmera), `natPend` (natureza que chega no meio da luta só troca na pausa ou na troca de fase), `N2.rk` (pedras do mapa base) |
+| 04 | Cenários das fases e kit de natureza | `thBuild`, `thCena` (cenas fixas de cada mapa e os portões entre uma fase e outra), `setTheme`, `NAT`, `natFull` (kit completo, Alta), `natCI`/`natCull` (kit leve da Média: só o que está na frente da câmera), `natPend` (natureza que chega no meio da luta só troca na pausa ou na troca de fase), `N2.rk` (pedras do mapa base), `N2.lv`/`N2.lo`/`n2Low` (kit leve da Baixa); kits de cenário do Blender (`modelos/kit_*.json`): `kc` no `thBuild` (a peça simples vai para `g.userData.kf[kit]` e a troca para `g.userData.kp`, sem mudar sorteio nem colisão), `KIT`, `kitLoad`, `kitNeed` (só os kits da fase; `KLO` = os que a Baixa pula), `kitBuild`/`kitMerge`/`kitMesh` (peças juntadas por pedaço de `KTC` m; pás do moinho em `KAX`), `kitTheme`, `kitPlace` (margens dos lagos, juncos, nenúfares), `kitObj` (portal, obeliscos, coração, chave e relíquias); montados por `ferramentas/kits/pack.py` |
 | 05 | Boneco do jogador, armas e aparência | `pg`, `WG`, `LK`, `lkSet`, `APV`, `apGo` |
-| 06 | Estado do jogo | `p`, `E`, `K`, `bound`, `hud` |
+| 06 | Estado do jogo | `p`, `E`, `K`, `bound`, `pushB` (colisão + borda; na borda, quem ficaria dentro de um obstáculo volta para onde estava: não escorrega para trás de muros), `cwOut` (tira quem cair nos bolsões atrás do muro da Entrada do Castelo), `hud` |
 | 07 | Inimigos: criação e nascimento | `EK`, `mkE`, `spawn`, `ENP` |
 | 08 | Ações do jogador | `atk`, `strike`, `dodge` (`dgFace`: rosto no inimigo na esquiva para trás/lado), `jump`, `foe`, `hurt` (empurrão em `p.kbx/kbz`, lado do golpe em `p.hdr`), `restart` |
 | 09 | Atualização do jogador | `upd` |
@@ -174,7 +179,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 13 | Projéteis e mira | `PR`, `shot`, `projUpd`, `aim`, `ptarget`, `AIMFREE`, `pvAs` |
 | 14 | Balanceamento e Caçador | `SB0`, `DIFS`, `boom`, `arch` |
 | 15 | Animal do Selvagem | `an`, `anUpd` |
-| 16 | HUD e Mago | `bars`, `SP`, `mage`, `dmg`, `area` |
+| 16 | HUD e Mago | `bars`, `SP`, `mage`, `dmg`, `area`; brilho do cristal do cajado `orbGl`; clones da Ilusão com o herói 3D `clMk`/`clAnim`/`clCast`/`clRm` |
 | 17 | Tela de seleção | `CLS`, `BLD`, `pickUI`, `start`, `cpvShow` |
 | 18 | Paladino, Arqueiro, Monge, Necromante, Urso-trovão | `pala`, `volley`, `pugil`, `necro`, `mnUpd` |
 | 19 | Raças e perfis de animação | `RACES`, `heroPickAnim` |
@@ -184,21 +189,21 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 23 | Áudio | `SFX_M`, `sfx`, `musTick` |
 | 24 | Teclado e tela de configurações | `kt`, `setUI` |
 | 25 | Conquistas | `ACH`, `achCheck`, `achOn*` |
-| 26 | Combo | `CMB_RANKS`, `cmbStep` (regra: golpe diferente +1; combo de 3 repetido vale 1/3, até `CMB_REP`), `cmbMul` (no Fácil, em classes com combos, nunca abaixo de 1), `cmbHit`, `cmbBreak` |
+| 26 | Combo | `CMB_RANKS`, `cmbStep` (regra: golpe diferente +1; combo de 3 repetido vale 1/3, até `CMB_REP`), `cmbMul` (no Fácil, em classes com combos, nunca abaixo de 1), `cmbHit`, `cmbBreak`; máquinas do Maquinista em `mqCmb` (cada tipo de torreta/golem é um golpe, 1 por tipo a cada `MQCT` s, até `CMB_REP`) e `mqMul` (bônus no dano delas, `MQCM`); armadilhas do Armadilheiro com `trCm` + `trCmbOk` (cada tipo é um golpe, 1 por tipo a cada `TRCT` s, todas 1 a cada `TRCG` s, sozinhas até `CMB_REP`) |
 | 27 | Menu inicial | `MENU0/1/2`, `menuPick`, `showScr` |
 | 28 | Bestiário | `BST`, `bstUI` |
 | 29 | Projéteis dos inimigos | `EP`, `fireE`, `epUpd` |
 | 30 | Inimigos de fase e BOTs | `VXT`, `BOT`, `botTick` |
 | 31 | PvP | `PV`, `pvHit`, `pvDie`, `pvTick`, `WBN` |
 | 32 | Armas amaldiçoadas | `cwRise`, `vxAI` |
-| 33 | Modelos extras e itens no chão | `DR`, `dropLoot`, `drUpd` |
+| 33 | Modelos extras e itens no chão | `DR`, `dropLoot`, `drUpd`, `hrtMesh` (coração do `kit_itens`; sem o kit, o de esferas) |
 | 34 | Online | `NET`, `nemit`, `npres`, `netTick`, `onEv`, `onCmd`, `netSnap` |
-| 35 | Fases e portal | `LV`, `portOpen`, `lvlUp` |
-| 36 | Controle e chefes finais | `pad`, `FBS`, `brAI` … `sepAI`, `bossAI` |
+| 35 | Fases e portal | `LV`, `portOpen` (portal do `kit_portal`: anel que gira e runas na cor da fase, animados no `portUpd`; sem o kit, os blocos), `lvlUp` |
+| 36 | Controle e chefes finais | `pad`, `FBS`, `brAI` … `sepAI`, `bossAI`; avisos de mecânica do chefe num lugar fixo, um por vez (`bmsg`/`bcall`/`bcDraw`, caixa `#phh`; o guia do Faraó `phHint` divide o mesmo lugar e o Sol de Rá tem prioridade; no celular `#phh` fica no alto e `phhPos` o põe logo abaixo da missão `#msn`, e o tutorial some enquanto isso via `phhUp`; no PC a missão e o tutorial descem quando a barra do chefe `#bb` aparece; conquistas esperam o fim da luta em `achPopNext`); clipes do Demônio `DMC`/`dmClips` (baixa `dm_clipes`), `DMCL` (golpe `e.fmv` → clipe e quadro do impacto), `dmDrive`/`dmShot`/`dmOw`/`dmSide`/`dmDie`; toucado e gola do Faraó `KFA`/`kfaLoad`/`kfaWear`; pilares do Faraó `phObSet` (obeliscos do `kit_obeliscos`, colisão 0,95 igual; sem o kit, os blocos) |
 | 37 | Recorde, pausa, números de dano | `setPause`, `dmgNum` |
 | 38 | Chefes secretos (modelos) | `SEC`, `cerbBuild` |
-| 39 | Missões | `MSD`, `msStart`, `msUpd` |
-| 40 | Baú e Mímico | `bauOpen`, `mimGrab`, `mimAI` |
+| 39 | Missões | `MSD`, `msStart`, `msUpd`, `msVis` (chave e relíquias do `kit_itens`) |
+| 40 | Baú e Mímico | `bauOpen`, `mimGrab`, `mimAI`; baú 3D `KBU`/`kbuLoad`/`bauKit`/`bauKitUpd` (abre com o clipe e some em 2,4 s, lista `BAUO`); Mímico 3D `mimKit`/`mimAnim`/`mimDie` (chamados do `oAnim`, §46) |
 | 41 | Parry, trava suave, sinergia, cores travadas | `prwd`, `softLock`, `trSyn`, `LKCK` |
 | 42 | Montarias | `MNTD`, `mntUpd`, `mntOn`, `mntOff`, `mntDash` (investida no R1) |
 | 43 | Mecânica de cada fase | `PHM`, `phmBuild`, `phmUpd` |
@@ -207,22 +212,22 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 46 | Outros inimigos (ninja, online) | `nDeco`, `ninAI`, `onAI` |
 | 47 | Chefes de fase e animação dos inimigos | `infAI`, `horAI`, `eAnim`, `dieAnim` |
 | 48 | IK dos braços | `armIK`, `armPose` |
-| 49 | Corrompido e Xamã | `corr`, `corrUpd`, `TOT`, `zCast`, `mkWolf` |
-| 50 | Maquinista | `MQK`, `MCS`, `mqBuild`, `mqUpd` |
-| 51 | Armadilheiro | `TRPN`, `trPlant`, `trTrig`, `trUpd`, `trCombo`, `trLogHit` (tora rolante), `trEmit`/`trRemote` (efeitos no online) |
+| 49 | Corrompido e Xamã | `corr`, `corrUpd`, `corrDash`, `crRisk`, `TOT`, `zCast`, `mkWolf` |
+| 50 | Maquinista | `MQK`, `MCS`, `mqBuild`, `mqUpd`, `mqGhost` (holograma da montagem), `csBar` (barra e anel de alcance só quando importam), `glAnim`/`glTurn` (passo e giro dos golens), `mqGear`/`mqGearGeo` (peças no chão = engrenagem instanciada), `csPop`/`csFlash`/`csAura`/`csUpFx`/`csMeFx` (efeitos de melhoria e do Mecha, também nas máquinas dos outros jogadores) |
+| 51 | Armadilheiro | `TRPN`, `trPlant`, `trTrig`, `trUpd`, `trCombo`, `trLogHit` (tora rolante), `trEmit`/`trRemote` (efeitos no online), `trBomb` (bomba 3D do KayKit por tipo), `trLog`/`trLogG` (tronco 3D da natureza 2; cilindro na qualidade Baixa); kit na tela: `trIcon` (ícones desenhados, `TRIS`), roleta `trWheel`/`trWUI` (segurar E/R2), faixa do HUD `trHud` e ícone no □ `trBtn`, mira da isca `trBaitAim`, rede enrolada `trNetOn`/`trNetUpd` (campo `e.netT`), aviso do Faraó `trFlyHint` |
 | 52 | Óleo, alvo dos inimigos, Xamã | `ccTick`, `csTarget`, `sham` |
 | 53 | Animação simples, rastro, partículas | `poseUpd`, `trailUpd`, `puff` (manchas viradas para a câmera; as rápidas esticam), `hitFx`, `HITC` (cor da faísca por build) |
 | 54 | Câmera | `camUpd`, `occUpd` (recorte e chefe grande transparente, `ocFade`), `menuFrame` (herói fora de trás dos botões do menu) |
 | 55 | Tela cheia, sombras, contorno, desenho | `fsGo`, `shApply`, `POST`, `renderFrame` |
 | 56 | Editor de layout | `LAY`, `ledOpen` |
-| 57 | Modelos 3D | `VRMS`, `HERO`, `outfit`, `EMD`, `emAttach`, `emAnim`, `MGLB`, `SWV`; animação do herói em `heroDrive` (`HWV`: andar e trote misturados pela velocidade; `hFlinch`/`hNearDir`: reação ao dano pelo lado do golpe; `HVAR`: variação dos golpes de abertura) |
+| 57 | Modelos 3D | `VRMS`, `HERO`, `outfit`, `EMD`, `emAttach`, `emAnim`, `MGLB`, `SWV`; animação do herói em `heroDrive` (`HWV`: andar e trote misturados pela velocidade; `hFlinch`/`hNearDir`: reação ao dano pelo lado do golpe; `HVAR`: variação dos golpes de abertura; `hHammer`/`HMP`: Maquinista montando ajoelhado e martelando com a chave, faísca e som baixo no impacto); peças 3D das raças `KRA`/`RKP`/`RKO`, `kraLoad`/`kraAcc`/`kraGeo`/`kraVis`/`kraRe` (dentro do `heroAcc`) |
 | 58 | Empunhadura das armas | `HGS`, `hGrip` |
 | 59 | Laço principal | `loop`, `loopBody`, `errLog` |
 | 60 | Lacaios 3D e avatares online | `minion3d`, `avHero`, `avWait` (sem boneco de blocos enquanto o modelo baixa) |
 | 61 | Animais 3D | `QDM`, `qdLoad` |
 | 62 | Jogador caído no online | `ghDie`, `posStart` |
 | 63 | Animais do cenário e aquecimento | `AMB`, `ambBuild`, `preWarm` |
-| 64 | Despertares das classes (níveis 10/17/24/30/40/50/60/70/80/90) e Lenda do nível 99; no arquivo fica antes da §63 | `AWL`, `AWT`, `AWT2`, `AWK`, `awCheck`, `awStrike`, `awStrike2`, `awTick`, `awTick2`, `awFoe`, `awHurt`, `awSave`, `awDK`, `awLegend` |
+| 64 | Despertares das classes (níveis 10/17/24/30/40/50/60/70/80/90) e Lenda do nível 99; no arquivo fica antes da §63 | `AWL`, `AWT`, `AWT2`, `AWK`, `awCheck`, `awStrike`, `awStrike2`, `awTick`, `awTick2`, `awFoe`, `awHurt`, `awSave`, `awDK`, `awLegend`, `awDrone` (drone do Maquinista, modelo do pacote de torretas) |
 
 ---
 
