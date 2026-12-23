@@ -116,6 +116,9 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | Quero mudar… | Onde mexer |
 |---|---|
 | Dano, alcance ou velocidade de um golpe | `W[build]` (§11): `L` leve, `H` forte, `C` combos, `AC` combos aéreos. `m` = multiplicador de dano, `r` = alcance, `d` = duração; `mf` = dano fixo que o medidor de combo não multiplica (Corte Triplo); `st` = atordoamento e `scd` = folga mínima antes de atordoar o mesmo inimigo de novo (escudo do Guardião) |
+| Combos no ar | Nomes em `ACN`, números no laço logo abaixo dele (monta `W[i].AC`) |
+| Combo com pausa | Chave com hífen em `C`, ex.: `'LL-L'`; o tempo da pausa é `RTP` |
+| A animação de um golpe novo (`cS1`, `cGU`…) | `ferramentas/animacoes/combate/golpes.py` (roda no Blender) |
 | Vida/dano/velocidade de um inimigo | `EK` (§07) |
 | Balanceamento geral de uma classe | `SB0` (§14). **Cuidado:** foi calibrado com simulações (`tools/balanceamento.js`) |
 | Um chefe final | A função AI dele (§36): `brAI`, `dkAI`, `phAI`, `twAI`, `dmAI`, `oAI`, `vrAI`/`vuAI`, `sepAI` |
@@ -169,7 +172,7 @@ Se der erro dentro de `upd`, o jogo **não trava**: aparece um aviso "Erro: …"
 | 03 | Clima | `WX`, `wxApply`, `wxTick` |
 | 04 | Cenários das fases e kit de natureza | `thBuild`, `thCena` (cenas fixas de cada mapa e os portões entre uma fase e outra), `setTheme`, `NAT`, `natFull` (kit completo, Alta), `natCI`/`natCull` (kit leve da Média: só o que está na frente da câmera), `natPend` (natureza que chega no meio da luta só troca na pausa ou na troca de fase), `N2.rk` (pedras do mapa base), `N2.lv`/`N2.lo`/`n2Low` (kit leve da Baixa); kits de cenário do Blender (`modelos/kit_*.json`): `kc` no `thBuild` (a peça simples vai para `g.userData.kf[kit]` e a troca para `g.userData.kp`, sem mudar sorteio nem colisão), `KIT`, `kitLoad`, `kitNeed` (só os kits da fase; `KLO` = os que a Baixa pula), `kitBuild`/`kitMerge`/`kitMesh` (peças juntadas por pedaço de `KTC` m; pás do moinho em `KAX`), `kitTheme`, `kitPlace` (margens dos lagos, juncos, nenúfares), `kitObj` (portal, obeliscos, coração, chave e relíquias); montados por `ferramentas/kits/pack.py` |
 | 05 | Boneco do jogador, armas e aparência | `pg`, `WG`, `LK`, `lkSet`, `APV`, `apGo` |
-| 06 | Estado do jogo | `p`, `E`, `K`, `bound`, `pushB` (colisão + borda; na borda, quem ficaria dentro de um obstáculo volta para onde estava: não escorrega para trás de muros), `cwOut` (tira quem cair nos bolsões atrás do muro da Entrada do Castelo), `hud` |
+| 06 | Estado do jogo | `p`, `E`, `K`, `bound`, `pushB` (colisão + borda; na borda, quem ficaria dentro de um obstáculo volta para onde estava: não escorrega para trás de muros), `PK`/`pkCalc`/`pkOut` (grade que acha os bolsões fechados de cada fase; o `bound` devolve quem cair neles e o `msPt` não põe missão lá), `hud` |
 | 07 | Inimigos: criação e nascimento | `EK`, `mkE`, `spawn`, `ENP` |
 | 08 | Ações do jogador | `atk`, `strike`, `dodge` (`dgFace`: rosto no inimigo na esquiva para trás/lado), `jump`, `foe`, `hurt` (empurrão em `p.kbx/kbz`, lado do golpe em `p.hdr`), `restart` |
 | 09 | Atualização do jogador | `upd` |

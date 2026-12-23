@@ -128,7 +128,7 @@
    "Tanque",
    "mur",
    "Muralha",
-   "ao defender um golpe ganha um escudo de 8% da vida máx. e empurra os inimigos a até 4 m (a cada 4 s)"
+   "ao defender um golpe ganha um escudo de 8% da vida máx. e empurra os inimigos a até 4 m (a cada 4 s); sem defender, ao levar um golpe (a cada 10 s)"
   ],
   [
    "cvi",
@@ -181,7 +181,7 @@
    "Tanque",
    "pdv",
    "Peso da Vida",
-   "golpes causam dano extra igual a 2% da sua vida máxima"
+   "golpes causam dano extra igual a 2% da sua vida máxima; tiros e magias, 1%"
   ],
   [
    "mfo",
@@ -215,7 +215,7 @@
    "Lutador",
    "mar",
    "Tremor",
-   "a cada 4 golpes corpo a corpo, uma onda de choque atinge tudo a até 3 m"
+   "a cada 4 golpes (ou 6 tiros ou magias), uma onda de choque atinge tudo a até 3 m"
   ],
   [
    "gse",
@@ -250,7 +250,7 @@
    "Lutador",
    "sdb",
    "Sede de Batalha",
-   "cada inimigo atingido cura 1% da vida máx. (até 3 por golpe)"
+   "cada inimigo atingido cura 1% da vida máx. (até 3 por golpe); tiros e magias, 0,5%"
   ],
   [
    "gdu",
@@ -302,7 +302,7 @@
    "Duelista",
    "rit",
    "Ritmo",
-   "todo 5º golpe do combo é crítico garantido e corta em arco"
+   "todo 5º golpe do combo é crítico garantido e corta em arco; com tiros e magias, um crítico a cada 7 acertos"
   ],
   [
    "pin",
@@ -373,7 +373,7 @@
    "Assassino",
    "crr",
    "Execução",
-   "golpes e tiros matam na hora inimigos comuns com menos de 12% de vida"
+   "golpes, tiros e magias matam na hora inimigos comuns com menos de 12% de vida"
   ],
   [
    "tne",
@@ -390,7 +390,7 @@
    "Assassino",
    "tox",
    "Toxina",
-   "golpes envenenam: 3% da vida máx. do alvo em 3 s (acumula 3 vezes)"
+   "golpes, tiros e magias envenenam: 3% da vida máx. do alvo em 3 s (acumula 3 vezes)"
   ],
   [
    "ave",
@@ -407,7 +407,7 @@
    "Atirador",
    "arc",
    "Rajada",
-   "a cada 4 tiros que acertam, o 4º dá +60% de dano"
+   "a cada 4 tiros que acertam (ou 6 golpes ou magias), o último dá +60% de dano"
   ],
   [
    "ain",
@@ -424,7 +424,7 @@
    "Atirador",
    "prf",
    "Perfurar",
-   "tiros atravessam 1 inimigo a mais"
+   "tiros atravessam 1 inimigo a mais; golpes e magias também acertam o inimigo ao lado com 35% do dano"
   ],
   [
    "lub",
@@ -458,7 +458,7 @@
    "Atirador",
    "bom",
    "Estilhaços",
-   "a cada 3 tiros que acertam, o 3º explode em área (2,5 m)"
+   "a cada 3 tiros que acertam (ou 5 golpes ou magias), o último explode em área (2,5 m)"
   ],
   [
    "cca",
@@ -474,7 +474,7 @@
    "Mago",
    "arq",
    "Sobrecarga Arcana",
-   "a cada 6 s a próxima magia dá +100% de dano em área"
+   "a cada 6 s a próxima magia dá +100% de dano em área; golpes e tiros, +60%"
   ],
   [
    "gec",
@@ -491,7 +491,7 @@
    "Mago",
    "eco",
    "Eco",
-   "20% de chance da magia acertar de novo com 50% do dano"
+   "20% de chance da magia acertar de novo com 50% do dano; golpes e tiros, 10%"
   ],
   [
    "rar",
@@ -525,7 +525,7 @@
    "Mago",
    "ign",
    "Ignição",
-   "magias queimam o alvo por 2 s"
+   "magias, golpes e tiros queimam o alvo por 2 s"
   ],
   [
    "cle",
@@ -597,7 +597,7 @@
    "Invocador",
    "rea",
    "Reaproveitar",
-   "25% de chance do upgrade de torreta sair de graça (as peças não são gastas)"
+   "25% de chance do upgrade de torreta ou golem sair de graça (as peças não são gastas)"
   ],
   [
    "eva",
@@ -651,7 +651,7 @@
    "Suporte",
    "amg",
    "Proteção",
-   "a cada 10 s, o aliado mais ferido a até 12 m ganha um escudo"
+   "a cada 10 s, o aliado mais ferido a até 12 m ganha um escudo; sem aliado ferido, o escudo é seu"
   ],
   [
    "mau",
@@ -669,7 +669,7 @@
    "Suporte",
    "bal",
    "Aurora",
-   "quando você cura um aliado, também recebe 50% dessa cura"
+   "quando você cura um aliado, também recebe 50% dessa cura; suas curas em você valem +10%"
   ],
   [
    "egu",
@@ -686,7 +686,7 @@
    "Suporte",
    "est",
    "Grito de Guerra",
-   "aliados a até 10 m causam +15% de dano"
+   "aliados a até 10 m causam +15% de dano e você, +7%"
   ],
   [
    "ein",
@@ -774,7 +774,7 @@
    "Estilo: lentidão",
    "gla",
    "Gelo Cortante",
-   "golpes e tiros deixam o inimigo lento por 2 s"
+   "golpes, tiros e magias deixam o inimigo lento por 2 s"
   ],
   [
    "cge",
@@ -791,7 +791,7 @@
    "Estilo: lentidão",
    "inv",
    "Toque Gélido",
-   "magias deixam os inimigos lentos por 2 s"
+   "magias, golpes e tiros deixam os inimigos lentos por 2 s"
   ],
   [
    "gte",
@@ -826,7 +826,7 @@
    "Estilo: roubo de vida",
    "sng",
    "Sangria",
-   "golpes fazem o inimigo sangrar por 3 s; acertar quem sangra cura você"
+   "golpes, tiros e magias fazem o inimigo sangrar por 3 s; acertar quem sangra cura você"
   ],
   [
    "msg",
@@ -860,7 +860,7 @@
    "Estilo: roubo de vida",
    "vam",
    "Vampirismo Arcano",
-   "magias curam 8% do dano que causam"
+   "magias curam 8% do dano que causam; golpes e tiros, 3%"
   ],
   [
    "ofa",
@@ -894,7 +894,7 @@
    "Estilo: crítico",
    "oco",
    "Ressonância",
-   "críticos mágicos reduzem 0,5 s de todas as recargas"
+   "críticos mágicos reduzem 0,5 s de todas as recargas; críticos físicos, 0,25 s"
   ],
   [
    "mfr",
@@ -998,6 +998,288 @@
    "prd",
    "Caçada",
    "abates zeram a recarga da esquiva e curam 3% da vida"
+  ],
+  [
+   "qml",
+   "Lança Quebra-Muralha",
+   88,
+   {
+    "dp": 0.1,
+    "bd": 0.12
+   },
+   [
+    "ils",
+    "amo"
+   ],
+   "Antitanque",
+   "arp",
+   "Quebra-muralha",
+   "cada acerto tira mais 2,5% da vida atual do alvo e atravessa armaduras (bom contra chefes e inimigos grandes)"
+  ],
+  [
+   "pfo",
+   "Prisma da Forja",
+   89,
+   {
+    "dq": 0.12,
+    "bd": 0.1
+   },
+   [
+    "ifa",
+    "amo"
+   ],
+   "Antitanque",
+   "der",
+   "Derreter",
+   "cada acerto derrete a defesa do alvo: +3% do seu dano nele por 4 s (acumula 5 vezes)"
+  ],
+  [
+   "apr",
+   "Anel do Prelúdio",
+   90,
+   {
+    "dq": 0.1,
+    "qd": 0.3
+   },
+   [
+    "ifa",
+    "pri"
+   ],
+   "Dano instantâneo",
+   "run",
+   "Prelúdio",
+   "depois de usar uma habilidade, o próximo acerto em até 4 s dá o dobro de dano"
+  ],
+  [
+   "esg",
+   "Esporas de Guerra",
+   91,
+   {
+    "dp": 0.1,
+    "pd": 0.25,
+    "sp": 0.04
+   },
+   [
+    "imc",
+    "fio"
+   ],
+   "Dano instantâneo",
+   "esr",
+   "Investida",
+   "depois de correr 2 s, o próximo acerto dá +60% de dano e derruba inimigos comuns"
+  ],
+  [
+   "fes",
+   "Faca de Esfolar",
+   92,
+   {
+    "dp": 0.1,
+    "as": 0.08
+   },
+   [
+    "ils",
+    "luv"
+   ],
+   "Dano contínuo",
+   "ser",
+   "Ferida Aberta",
+   "acertos fazem sangrar por 3 s; inimigos sangrando levam +12% do seu dano"
+  ],
+  [
+   "cpg",
+   "Caldeirão da Praga",
+   93,
+   {
+    "dq": 0.1,
+    "rg": 0.4
+   },
+   [
+    "ifa",
+    "erv"
+   ],
+   "Dano contínuo",
+   "pra",
+   "Praga",
+   "18% do dano de cada acerto volta como veneno em 3 s; se o alvo cair, a praga passa para o inimigo mais perto"
+  ],
+  [
+   "pbr",
+   "Peitoral em Brasas",
+   94,
+   {
+    "hp": 30,
+    "rm": 0.1,
+    "dp": 0.06
+   },
+   [
+    "icv",
+    "cot|lam"
+   ],
+   "Offtank",
+   "brs",
+   "Brasas",
+   "inimigos a até 3 m queimam sem parar: 1,2% da sua vida máx. por segundo"
+  ],
+  [
+   "ber",
+   "Broquel do Eremita",
+   95,
+   {
+    "hp": 25,
+    "rp": 0.08,
+    "rm": 0.07,
+    "cd": 0.04
+   },
+   [
+    "bro",
+    "eng"
+   ],
+   "Offtank",
+   "col",
+   "Firmeza",
+   "abaixo de 30% de vida ganha um escudo de 25% da vida máx. (a cada 45 s)"
+  ],
+  [
+   "rsv",
+   "Relicário da Segunda Vida",
+   96,
+   {
+    "hp": 25,
+    "rg": 0.6,
+    "rm": 0.05
+   },
+   [
+    "irp",
+    "elm"
+   ],
+   "Estilo: sobrevivência",
+   "fen",
+   "Segunda Vida",
+   "ao cair, volta com 40% da vida e 2 s invulnerável (a cada 180 s)"
+  ],
+  [
+   "ees",
+   "Escudo Espelhado",
+   97,
+   {
+    "rp": 0.14,
+    "ev": 0.04,
+    "hp": 12
+   },
+   [
+    "bro",
+    "pen"
+   ],
+   "Estilo: sobrevivência",
+   "esp",
+   "Reflexo",
+   "20% de chance de devolver um projétil inimigo"
+  ],
+  [
+   "mka",
+   "Máscara do Agouro",
+   98,
+   {
+    "hp": 20,
+    "hl": 0.06,
+    "cd": 0.04
+   },
+   [
+    "ins",
+    "cri"
+   ],
+   "Suporte",
+   "ido",
+   "Agouro",
+   "seus acertos amaldiçoam o inimigo por 4 s: ele causa 20% menos dano em você"
+  ],
+  [
+   "fic",
+   "Fita do Campeão",
+   99,
+   {
+    "cb": 0.2,
+    "as": 0.08,
+    "dp": 0.07
+   },
+   [
+    "fit",
+    "luv"
+   ],
+   "Estilo: combo",
+   "cgl",
+   "Embalo",
+   "com 10 ou mais acertos no combo, +15% de dano; levar dano só tira metade do combo (a cada 6 s)"
+  ],
+  [
+   "alg",
+   "Algibeira do Agiota",
+   100,
+   {
+    "gp": 0.12,
+    "hp": 15
+   },
+   [
+    "moe",
+    "car"
+   ],
+   "Estilo: ouro",
+   "bol",
+   "Juros",
+   "quando o mercador chega, você ganha 15% dos pontos que guardou (até o preço de 2 itens básicos)"
+  ],
+  [
+   "ctr",
+   "Colar de Troféus",
+   101,
+   {
+    "dp": 0.1,
+    "kh": 2
+   },
+   [
+    "car",
+    "lam"
+   ],
+   "Estilo: escala",
+   "trf",
+   "Troféus",
+   "+0,5% de dano físico por abate (até +30%); perde metade ao cair"
+  ],
+  [
+   "uec",
+   "Urna dos Ecos",
+   102,
+   {
+    "mn": 0.1,
+    "dp": 0.05,
+    "dq": 0.05
+   },
+   [
+    "iae",
+    "sab"
+   ],
+   "Invocador",
+   "urn",
+   "Espectro",
+   "ao matar, invoca um espectro por 8 s que ataca o inimigo mais perto (a cada 18 s)"
+  ],
+  [
+   "ett",
+   "Estrela da Tormenta",
+   103,
+   {
+    "pc": 0.05,
+    "qc": 0.05,
+    "cd": 0.05
+   },
+   [
+    "iar",
+    "gem"
+   ],
+   "Estilo: crítico",
+   "ess",
+   "Tormenta",
+   "todo crítico solta um raio que salta para até 3 inimigos"
   ]
  ],
  "basicos": [

@@ -1,7 +1,7 @@
 # Contexto das conversas com o dono
 
 Resumo para qualquer sessão do Claude continuar de onde paramos. Não é a conversa palavra por palavra.
-Última atualização: 18/12/2026.
+Última atualização: 23/12/2026.
 
 ## O jogo e os nomes
 
@@ -38,13 +38,16 @@ Estes nomes antigos ficaram de propósito. Trocar quebra saves, salas online ou 
 
 ## Falta
 
-- [ ] Subir o `itch/fall-with-honor.zip` no itch. Em 18/12, às 12h56, a página ainda rodava o zip antigo.
+- [x] Subir o zip: em 23/12 a página já roda a versão 1223l (combate novo).
 - [ ] Testar o online e o celular com a versão renomeada. Só foram testados o menu (pt e en) e uma luta solo.
-- [ ] Post no devlog sobre a atualização de dezembro e o nome novo, em inglês (mostrar ao dono antes de publicar). Rascunho em `itch/divulgacao/devlog-dezembro.md`.
+- [x] Post no devlog: "Every class fights differently now", publicado em 23/12 (`itch/divulgacao/devlog-23-12/`). A lista "New in December" da página também ganhou a linha do combate.
 - [ ] Doação sugerida: está em R$ 2; a ideia é US$ 2 quando a conta passar para dólar. O dono cuida do pagamento.
 - [ ] Gravar um trailer novo. Roteiro em `itch/divulgacao/trailer-roteiro.md`.
 - [ ] Seguir o plano de divulgação de 19/12 a 18/01 (`itch/divulgacao/calendario.md`). Decisões do líder em `docs/decisoes.md`.
 
+- [ ] Jogar os combos novos de 23/12 no celular, no controle e no online com dois jogadores (só foram testados no navegador do PC, com teclado e robô).
+
+- [ ] Conferir no celular e no online com dois jogadores os chefes, armaduras e roupas novos de 23/12 e a opção "sem elmo" (só foram testados no navegador do PC).
 ## Dicas técnicas
 
 - As artes são feitas com o jogo aberto no Playwright e o robô `tools/lab-bot.js` (`LAB.begin(classe, dif, modo, fase, nível, pontos)`).

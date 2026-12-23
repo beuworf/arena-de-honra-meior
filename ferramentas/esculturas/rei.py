@@ -1,0 +1,24 @@
+import sys, os; A = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [A, os.path.join(A, "..", "combate")]
+from pecas import *
+C = c = Hum('rei'); mat('osso', 0xcfc0a0, 0x3c2a24, 0xfff6e0, .9, .4, 9, mancha=(0x80604a, .55, 5)); mat('ouro', 0xd0982c, 0x4a2008, 0xfff0b0, 1, .4, 9, 'martelado', met=.8); mat('aco', 0x4a4058, 0x100a1a, 0xc8b8e8, 1, .5, 8, 'martelado', met=.6); mat('pano', 0x4a1a7a, 0x12041e, 0xa070e0, .3, .7, 8, 'pano'); mat('arminho', 0xe8e4e0, 0x5a4a5a, 0xffffff, .3, .9, 9, 'pelo', mancha=(0x141018, .9, 7)); mat('luz', 0xb468ff, brilho=1); mat('rubi', 0xc02838, 0x3a0610, 0xffa0a0, .9, .3); mat('couro', 0x2a1a24, 0x0a0408, 0x7a5a70, .7, .6); mat('preto', 0x0a060e, 0x020104, None)
+c.esqueleto('osso', 1.12); yc = c.UC.y; u = c.UA; h = c.HA; l = c.LA; c.v(c.loft([(c.SP.y, .07, .055, 0, -.02), (yc, .11, .075, 0, -.01), (yc+.12, .10, .06, 0, -.02)], 'preto', 12, esp=0))
+# meia couraça real: gola, peitoral aberto sobre as costelas
+c.v(c.loft([(yc+.02, .186, .150, 0, -.012), (yc+.07, .188, .146, 0, -.018), (yc+.13, .160, .122, 0, -.03), (yc+.175, .115, .098, 0, -.036)], 'aco', 28, esp=.014, rel=lambda a, y: .012*max(0, math.cos(a)))); c.v(c.friso(0, 'ouro', .014)); c.v(c.friso(-1, 'ouro', .012))
+c.poe(torno('gm', [(0,.022),(.024,.018),(.034,.006),(.042,.010),(.050,-.004)], 'ouro', 14, (0, yc+.055, .148), eixo=(0,.1,1)), 'UpperChest'); c.poe(esfera('gj', (0, yc+.056, .166), .024, 'luz', (1,1.2,.6)), 'UpperChest'); c.poe(esfera('al', (0, yc-.06, .02), .045, 'luz'), 'Chest')
+c.cinto('couro', 'ouro', b=1.0); c.saia('aco', 'ouro', 9, comp=.24, b=1.0, linhas=2, seed=3, vao=26); c.v(c.loft([(c.HI.y+.05, .150, .130, 0, -.01), (c.HI.y-.15, .185, .170, 0, -.006), (c.HI.y-.42, .225, .215, 0, -.01), (c.HI.y-.62, .250, .240, 0, -.01)], 'pano', 40, (32, 328), .010, rel=lambda a, y: .012*math.sin(a*10)), lambda p: c.wb(p, .45)); c.v(c.friso(-1, 'ouro', .010), lambda p: c.wb(p, .45))
+for L_ in (0, -1): c.v(c.frisoL(L_, 'ouro', .010), lambda p: c.wb(p, .45))
+c.ombreira('aco', 'ouro', 1.12, 4, alto=.012); W = lambda p: {'LeftUpperArm': .30, 'LeftShoulder': .70}; c.par(caveira('cv', 'ouro', TM((u.x+.095, u.y+.045, u.z+.075), y=38, x=-6, e=.13), 420, False, True), W)
+c.bracal('aco', 'ouro', 1.05); c.coxote('aco', 'ouro', .90); c.joelheira('aco', None, 1.0, .06); c.greva('aco', 'ouro', 1.0); c.capa('pano', 'ouro', .05, .23, .52, 6, 0, fund=-.16); c.manto('arminho', 1.06, 170, .10, .032, larg=.28, seed=9)
+c.cranio('osso', 'luz', 1.28, 1100, .02); f = c.fc
+# coroa imperial alta
+S = [(f.y+.050, .112, .122, 0, f.z-.026), (f.y+.085, .118, .128, 0, f.z-.026), (f.y+.105, .114, .124, 0, f.z-.026)]; c.poe(c.loft(S, 'ouro', 26, esp=.016), 'Head'); c.poe(c.friso(0, 'ouro', .012), 'Head'); c.poe(c.friso(-1, 'ouro', .009), 'Head')
+for k in range(8):
+    a = 2*PI*k/8; H_ = .17 if k % 2 == 0 else .10; p = V((math.sin(a)*.116, f.y+.10, f.z-.026+math.cos(a)*.126)); o = V((math.sin(a), 0, math.cos(a))); c.poe(prisma('pc', [(-.034, 0), (.034, 0), (.022, H_*.45), (.012, H_*.62), (0, H_), (-.012, H_*.62), (-.022, H_*.45)], .014, 'ouro', TM(p, y=math.degrees(a), x=12), .004), 'Head'); q = p+o*.012+V((0, H_*.38, 0)); c.poe(esfera('jc', q+o*.010, .013, 'luz' if k % 2 == 0 else 'rubi', (1, 1.3, 1), 1), 'Head'); c.poe(esfera('jb', p+o*.012+V((0, -.022, 0)), .011, 'rubi' if k % 2 == 0 else 'luz', sub=1), 'Head')
+# espadão real e escudo com caveira
+c.haste('couro', -.24, .10, .021, tr='ouro'); c.poe(poe(junta([torno('pm', [(0,.045),(.030,.030),(.038,0),(.030,-.030),(0,-.045)], 'ouro', 10, (0,-.28,0)), tubo('gd', [(-.24,.17,0,.006),(-.17,.125,0,.024),(-.07,.115,0,.026),(0,.120,0,.032),(.07,.115,0,.026),(.17,.125,0,.024),(.24,.17,0,.006)], 'ouro', 7, 13), esfera('gg', (0,.120,.028), .020, 'luz', (1,1,.7)), esfera('gg', (0,.120,-.028), .020, 'luz', (1,1,.7))]), c.MW), 'LeftHand')
+c.lamina([(.12,.060,0),(.20,.072,0),(.32,.062,0),(1.10,.052,0),(1.24,.060,0),(1.46,.001,0)], 'aco', esp=.018); 
+for s_ in (1, -1): c.lamina([(.20,.012,0),(.60,.014,0),(1.0,.008,0),(1.16,.001,0)], 'luz', esp=.0215*s_)
+SM = Matrix.Translation((-(l.x+.13), l.y, l.z+.02))@Matrix.Rotation(math.radians(-90), 4, 'X')@Matrix.Rotation(math.radians(90), 4, 'Z'); SM = Matrix(((0, 1, 0, -(l.x+.12)), (0, 0, 1, l.y+.085), (1, 0, 0, l.z), (0, 0, 0, 1)))   # escudo nas costas do antebraço direito
+pol = [(-.24,.30),(0,.36),(.24,.30),(.27,.05),(.20,-.20),(0,-.44),(-.20,-.20),(-.27,.05)]; cv = lambda x, y, z: (x, y, z-.9*x*x-.12*y*y); c.poe(prisma('ec', pol, .030, 'aco', SM, .010, curva=cv), 'RightLowerArm'); c.poe(poe(tubo('eb', [(*cv(x, y, .012), .018) for x, y in pol+pol[:1]], 'ouro', 6), SM), 'RightLowerArm'); c.poe(caveira('es', 'ouro', SM@TM((0, -.10, -.0), x=-0, e=.24), 700, True, True), 'RightLowerArm')
+for sg in (-1, 1): c.poe(poe(esfera('eo', (sg*.030, .014, .085), .017, 'luz'), SM), 'RightLowerArm')
+C.fecha()

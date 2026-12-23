@@ -24,6 +24,7 @@ Guardian, Disciplined, Berserk, Archer, Wild, Assassin, Mage, Paladin, Monk, Nec
 
 **New in December**
 
+- New combat for all 14 classes: 272 new animations, air combos, launchers and pause combos.
 - New name: this game used to be called Arena de Honra.
 - New sounds for hits, blocks, magic and menus, plus hero voices that change with race and sex.
 - Heavier hits: hit-stop, camera kick and controller vibration.

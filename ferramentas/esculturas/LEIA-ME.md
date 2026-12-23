@@ -1,0 +1,13 @@
+# Esculturas (Blender)
+
+Scripts que esculpem e pintam chefes, armaduras e roupas do zero, sem abrir a janela do Blender (5.3 ou mais novo):
+
+    blender -b --factory-startup -P roupas.py
+
+- `esc.py`: oficina (formas, materiais pintados com luz, sombra e desgaste, textura e exportação). `pecas.py`: corpo, couraça, saia, capa, elmo, barba, esqueleto…
+- Chefes (`modelos/chefe_<nome>.json`): `brunilda`, `campeao`, `cerbero`, `corcel` (os dois cavalos), `demonio`, `farao`, `guardas` (sol e lua), `infernal`, `peste`, `rei`, `sepulvia`, `sombrio`. Jack urso: `urso.py` (`modelos/jack_urso.json`).
+- `arm_lib.py` + `armaduras.py` (10 conjuntos) e `roupas.py` (R00 a R22) → `modelos/arm_<id>.json`. A variável de ambiente `SO=08,09` escolhe quais refazer.
+- `corpo_inteiro.py <pasta>`: devolve as faces do corpo dos heróis a partir do "Universal Base Characters" (Quaternius, CC0) → `modelos/corpo_inteiro.json`.
+
+Rode um de cada vez (cada peça leva de 10 a 20 segundos). Depois mude o `SWV` no `index.html`.
+- `armas_lib.py` + `armas.py`: armas de todas as classes e escudos → `modelos/armas_c<classe>.json` (`SO=c0,c0b,c7` escolhe). Eixos na hora de desenhar: y = ponta, x = fio, z = grossura.
