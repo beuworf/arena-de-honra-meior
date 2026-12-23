@@ -1953,7 +1953,7 @@ function mkKeyedPool(opts){const capPerKey=opts.capPerKey|0,totalCap=opts.totalC
     clear(){for(const k in buckets)buckets[k].length=0;while(lru.length){const o=lru.pop();if(dispose)dispose(o)}}}}
 /* POOL_PURE_END */
 // prende o modelo 3D de verdade no esqueleto simples do inimigo
-function emAttachRig(rig,k){if(!EMD.ok||rig.md)return;const tmp={g:rig.g,k,aL:rig.aL,aR:rig.aR,lL:rig.lL,lR:rig.lR,md:null,bow3:0};emAttach(tmp);rig.md=tmp.md;rig.bow3=tmp.bow3;if(rig.md){if(k=='I')rig.g.children.forEach(c=>{if(IFM.includes(c.material)||c===rig.g.iau)c.visible=true});rig.g.children.forEach(c=>{if(c.userData.old)c.visible=false});if(k=='j')jSpikes(rig)}}
+function emAttachRig(rig,k){if(!EMD.ok||rig.md)return;const tmp={g:rig.g,k,aL:rig.aL,aR:rig.aR,lL:rig.lL,lR:rig.lR,md:null,bow3:0};emAttach(tmp);rig.md=tmp.md;rig.bow3=tmp.bow3;if(rig.md){if(k=='I')rig.g.children.forEach(c=>{if(IFM.includes(c.material)||c===rig.g.iau)c.visible=true});rig.g.children.forEach(c=>{if(c.userData.old)c.visible=false});if(k=='j')jSpikes(rig);rig.uni=uniMerge(rig.md,k);sbReg(rig)}}
 // empunhadura dos NPCs no modelo 3D: tipo de pegada de cada malha (mesma tabela HGS do herói; 'shield' = no antebraço, 'palm' = apoiado na palma)
 // ponto do cabo que fica na mão nos itens do KayKit (os machados têm cabo curto: a mão vai para perto do pé do cabo; espadas, logo abaixo da guarda)
 const EQZ={kSword:-.1,sBlade:-.17,kGreat:.12,kAxe:-.15,sAxe:-.14,kGAxe:-.38,kDagger:-.06,kWand:-.13,kStaff:0};
@@ -2017,7 +2017,7 @@ function enPoseReset(rig,k,sx,sz){const K=EK[k],g=rig.g;if(!rig.md)emAttachRig(r
   if(g.qc)g.chm=0;
   if(rig.md){const d=rig.md,A=d.A;if(d.one)d.one.stop();for(const ak in A)if(A[ak].isScheduled())A[ak].stop();d.one=null;d.pw=false;d.pf=0;d.phc=0;d.ow=0;d.bw={idle:1};d.gl=0;if(d.y0!==undefined)d.sc.position.y=d.y0;if(A.idle){A.idle.reset();A.idle.setEffectiveWeight(1);A.idle.play()}d.mx.update(Math.random()*.5);if(d.body&&d.body.material&&d.body.material.emissive)d.body.material.emissive.setHex(0)}}
 // apaga de vez um boneco de inimigo (memória da placa de vídeo)
-function enDispose(rig){S.remove(rig.g);if(rig.m)rig.m.dispose();if(rig.md&&rig.md.body&&rig.md.body.material)rig.md.body.material.dispose();if(rig.md&&rig.md.mx)rig.md.mx.stopAllAction()}
+function enDispose(rig){S.remove(rig.g);{const i=SBI.l.indexOf(rig);if(i>=0)SBI.l.splice(i,1)}if(rig.uni)rig.uni.material.dispose();if(rig.m)rig.m.dispose();if(rig.md&&rig.md.body&&rig.md.body.material)rig.md.body.material.dispose();if(rig.md&&rig.md.mx)rig.md.mx.stopAllAction()}
 const ENP=mkKeyedPool({capPerKey:28,totalCap:96,create:k=>mkRig(k),reset:enPoseReset,hide:rig=>{rig.g.visible=false},dispose:enDispose});
 // devolve o boneco de um inimigo morto para o estoque
 function enRelE(e){if(!e)return;if(e.pssA){e.g.remove(e.pssA);e.pssA.material.dispose();e.pssA=null}if(e._rig){const r=e._rig;e._rig=null;ENP.release(r)}}
@@ -8833,7 +8833,7 @@ document.addEventListener('fullscreenchange',fsUI);document.addEventListener('we
  if(vv&&mv)vv.addEventListener('resize',()=>{if(vv.scale<=1.02||zt)return;zt=setTimeout(()=>{zt=0;const c=mv.content;mv.content=c.replace('initial-scale=1','initial-scale=1.0001');requestAnimationFrame(()=>{mv.content=c;scrollTo(0,0)})},60)})}
 // Sombras: o sol acompanha o jogador; sombra em pixels duros combina com a resolução baixa
 R.shadowMap.type=THREE.BasicShadowMap;sun.shadow.mapSize.set(512,512);{const c=sun.shadow.camera;c.left=c.bottom=-24;c.right=c.top=24;c.near=1;c.far=80}sun.shadow.bias=-.002;sun.shadow.normalBias=.04;S.add(sun.target);
-let shT=0;function shCast(){S.traverse(o=>{if(!o.isMesh||o===SKYD||o===PIM||(o.userData&&o.userData.vfx))return;const tr=o.material&&o.material.transparent,fl=o.geometry&&/Plane|Circle|Ring/.test(o.geometry.type);o.receiveShadow=!tr;o.castShadow=!tr&&!fl&&!GRS.includes(o)&&!o.isInstancedMesh&&!(typeof NAT!='undefined'&&NAT.gr.includes(o))})}
+let shT=0;function shCast(){S.traverse(o=>{if(!o.isMesh||o===SKYD||o===PIM||(o.userData&&o.userData.vfx))return;const tr=o.material&&o.material.transparent,fl=o.geometry&&/Plane|Circle|Ring/.test(o.geometry.type);o.receiveShadow=!tr;o.castShadow=!tr&&!fl&&!GRS.includes(o)&&(!o.isInstancedMesh||!!o.userData.sb)&&!(typeof NAT!='undefined'&&NAT.gr.includes(o))})}
 // liga/desliga sombras
 function shApply(){R.shadowMap.enabled=!!SHV;sun.castShadow=!!SHV;sun.intensity=SHV?1.05:.72;HL.intensity=SHV?.62:.84;{const L=PHL[THM&&THM.cur>0?THM.cur%NPH:0]||PHL[0];sun.color.setHex(L[0]);HL.color.setHex(L[1])}BLM.opacity=SHV?0:.32;S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)});shCast()}
 // por quadro: sombra segue o jogador
@@ -8892,7 +8892,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão compactados (ver fhUnz, no começo da página), sem base64/JSON
-const SWV='1223o';
+const SWV='1223p';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};
@@ -9476,7 +9476,7 @@ async function emLod(){if(!EMD.ok)return;const r0=ELOD;if(r0<1&&!window.MeshoptS
       const I=new Uint32Array(u.i0.array),tg=Math.max(3,Math.floor(I.length*r/3)*3);let res=I;try{res=MeshoptSimplifier.simplify(I,P,3,tg,.03,['LockBorder'])[0]}catch(e){}
       u[key]=new THREE.BufferAttribute(pa.count>65535?new Uint32Array(res):new Uint16Array(res),1)}
     if(g.index!==u[key]){g.setIndex(u[key]);ch=1}})}
-  if(ch)for(const k in EMG)delete EMG[k]}
+  if(ch){for(const k in EMG)delete EMG[k];for(const r of SBI.l)if(r.uni)r.uni.userData.refaz()}}
 // junta geometrias
 function geoJoin(gs){const at={},I=[];let base=0;const ks=Object.keys(gs[0].attributes);
   for(const g of gs){if(Object.keys(g.attributes).length!==ks.length||!ks.every(k=>g.attributes[k]))return null}
@@ -9493,6 +9493,49 @@ function rigMerge(sc,key){if(window.__noMerge)return;const L=[];sc.traverse(o=>{
     const gk=key+'|'+(mt.name||mt.uuid)+'|'+ms.map(o=>o.name+o.geometry.uuid).join(',');let geo=EMG[gk];if(geo===undefined)geo=EMG[gk]=geoJoin(ms.map(o=>o.geometry));if(!geo)continue;
     const m=new THREE.SkinnedMesh(geo,mt);m.name=ms[0].name+'+';m.frustumCulled=false;m.position.copy(ms[0].position);m.quaternion.copy(ms[0].quaternion);m.scale.copy(ms[0].scale);
     ms[0].parent.add(m);m.bind(sk,ms[0].bindMatrix);for(const o of ms)o.parent.remove(o)}}
+// ---- Inimigo comum em UMA malha: corpo, roupas, cabelo e olhos usavam uma chamada de desenho cada. uniMerge junta tudo (atributo aPt = de qual
+// pintura é cada triângulo) e o material lê todo quadro as pinturas das malhas de origem, que continuam no boneco, escondidas. Por isso quem mexe em
+// d.body.material (piscar, gelo), no tom da fase (orcTone) ou na roupa não precisa saber da junção. Lado duplo (cabelo) = cópia dos triângulos virada.
+// Ficam de fora: chefes, tipos com escultura (CHK), fantasmas (sp, gw) e quem só tem uma malha.
+function uniGeo(ms,sl){const F=[];let N=0,NI=0;ms.forEach((o,i)=>{const g=o.geometry,n=g.attributes.position.count,ix=g.index?g.index.count:n;for(const fl of o.material.side==THREE.DoubleSide?[0,1]:[0]){F.push([g,sl[i],fl,n,ix]);N+=n;NI+=ix}});
+  const P=new Float32Array(N*3),M=new Float32Array(N*3),U=new Float32Array(N*2),J=new Uint8Array(N*4),W=new Float32Array(N*4),K=new Uint8Array(N),I=N>65535?new Uint32Array(NI):new Uint16Array(NI);let b=0,q=0;
+  for(const [g,s,fl,n,ix] of F){const a=g.attributes,dz=x=>x.normalized?{Uint8Array:255,Int8Array:127,Uint16Array:65535,Int16Array:32767}[x.array.constructor.name]||1:1,wd=dz(a.skinWeight),ud=dz(a.uv),nd=dz(a.normal)*(fl?-1:1);
+    for(let i=0;i<n;i++){const k=b+i;P[k*3]=a.position.getX(i);P[k*3+1]=a.position.getY(i);P[k*3+2]=a.position.getZ(i);M[k*3]=a.normal.getX(i)/nd;M[k*3+1]=a.normal.getY(i)/nd;M[k*3+2]=a.normal.getZ(i)/nd;U[k*2]=a.uv.getX(i)/ud;U[k*2+1]=a.uv.getY(i)/ud;
+      J[k*4]=a.skinIndex.getX(i);J[k*4+1]=a.skinIndex.getY(i);J[k*4+2]=a.skinIndex.getZ(i);J[k*4+3]=a.skinIndex.getW(i);W[k*4]=a.skinWeight.getX(i)/wd;W[k*4+1]=a.skinWeight.getY(i)/wd;W[k*4+2]=a.skinWeight.getZ(i)/wd;W[k*4+3]=a.skinWeight.getW(i)/wd;K[k]=s}
+    for(let i=0;i<ix;i+=3){const v=j=>b+(g.index?g.index.getX(j):j);I[q++]=v(i);I[q++]=v(i+(fl?2:1));I[q++]=v(i+(fl?1:2))}b+=n}
+  const G=new THREE.BufferGeometry(),A=(n,a,z)=>G.setAttribute(n,new THREE.BufferAttribute(a,z));A('position',P,3);A('normal',M,3);A('uv',U,2);A('skinIndex',J,4);A('skinWeight',W,4);A('aPt',K,1);G.setIndex(new THREE.BufferAttribute(I,1));G.computeBoundingSphere();return G}
+function uniMat(n){const u={uC:{value:[]},uK:{value:[]},uM:{value:[]},uE:{value:new THREE.Color(0)}};for(let i=0;i<n;i++){u.uC.value.push(new THREE.Color(1,1,1));u.uK.value.push(new THREE.Vector4());u.uM.value.push(0);if(i)u['uT'+i]={value:null}}
+  const m=new THREE.MeshLambertMaterial({skinning:true}),base=THREE.Material.prototype.onBeforeCompile;m.name='Inimigo';
+  m.onBeforeCompile=function(sh){Object.assign(sh.uniforms,u);let pk='vec4 tx=texture2D(map,vUv);vec3 cc=uC[0];vec4 kk=uK[0];float md=uM[0];',un='';for(let i=1;i<n;i++){un+='uniform sampler2D uT'+i+';\n';pk+='{vec4 a=texture2D(uT'+i+',vUv);if(vPt>'+(i-.5)+'){tx=a;cc=uC['+i+'];kk=uK['+i+'];md=uM['+i+'];}}'}
+    sh.vertexShader='attribute float aPt;\nvarying float vPt;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPt=aPt;');
+    sh.fragmentShader='varying float vPt;\nuniform vec3 uC['+n+'];\nuniform vec4 uK['+n+'];\nuniform float uM['+n+'];\nuniform vec3 uE;\n'+un+sh.fragmentShader.replace('#include <map_fragment>','{'+pk+'diffuseColor.rgb*=cc;diffuseColor*=mapTexelToLinear(tx);if(vPt<.5)totalEmissiveRadiance=uE;vec3 t=diffuseColor.rgb;float l=dot(t,vec3(.299,.587,.114));'
+      +'if(md>2.5){float gq=t.g-max(t.r,t.b);if(gq>0.)diffuseColor.rgb=mix(t,kk.rgb*(.3+1.6*l),clamp(gq*8.,0.,1.));}'
+      +'else if(md>.5){float w=md>1.5?smoothstep(0.,.08,max(t.g-t.r,t.b-t.r)):smoothstep(.42,.62,l);vec3 c=kk.rgb*l*(md>1.5?2.2:1.5);diffuseColor.rgb=mix(t,min(c,vec3(1.)),w*kk.a);}}');base.call(this,sh)};
+  m.customProgramCacheKey=()=>'uni'+n;m.uni=u;return m}
+function uniMerge(d,k){let bd=null;if(d&&d.body)d.sc.traverse(o=>{if(!bd&&o.isSkinnedMesh&&o.visible&&o.material===d.body.material)bd=o});   // d.body pode ser a malha de antes do rigMerge, já fora do boneco
+  if(!bd||CHK[k]||k=='sp'||k=='gw'||window.__noUni)return null;const b0=bd.skeleton.bones,T=bd.material,ms=[],sl=[],src=[];
+  const ok=o=>o.isSkinnedMesh&&o.visible&&o.parent===bd.parent&&o.skeleton.bones.length===b0.length&&o.skeleton.bones.every((b,i)=>b===b0[i])&&o.bindMatrix.equals(bd.bindMatrix)&&o.matrix.equals(bd.matrix)&&!o.morphTargetInfluences&&o.geometry.attributes.uv&&
+    o.material.isMeshLambertMaterial&&o.material.map&&o.material.map.encoding===T.map.encoding&&!o.material.transparent&&!o.material.alphaTest&&!o.material.vertexColors&&/^(Corpo|RoupaP|RoupaR|Olhos|Eyes_.*|FantasyHair.*)$/.test(o.material.name);
+  if(!T.map||T.name!='Corpo'||(T.userData.u&&!T.userData.u.uSkn)||!ok(bd))return null;
+  for(const o of [bd,...bd.parent.children.filter(o=>o!==bd&&ok(o))]){let i=src.findIndex(s=>s.material===o.material);if(i<0){if(src.length>5)continue;i=src.length;src.push(o)}ms.unshift(o);sl.unshift(i)}if(ms.length<2)return null;   // corpo por último: é a ordem em que as peças soltas eram desenhadas (decide os empates pele/roupa)
+  const gk='U|'+ms.map((o,i)=>o.geometry.uuid+sl[i]+o.material.side).join(),geo=()=>EMG[gk]||(EMG[gk]=uniGeo(ms,sl));const m=new THREE.SkinnedMesh(geo(),uniMat(src.length)),u=m.material.uni;m.name='Inimigo';m.frustumCulled=false;m.castShadow=bd.castShadow;m.receiveShadow=bd.receiveShadow;
+  m.position.copy(bd.position);m.quaternion.copy(bd.quaternion);m.scale.copy(bd.scale);bd.parent.add(m);m.bind(bd.skeleton,bd.bindMatrix);for(const o of ms)o.visible=false;m.userData.refaz=()=>{m.geometry=geo()};   // a qualidade mudou (emLod troca os triângulos das peças): junta de novo
+  
+  const sy=mt=>{src.forEach((s,i)=>{const M=s.material,c=M.userData.u;if(i)u['uT'+i].value=M.map;else mt.map=M.map;u.uC.value[i].copy(M.color);const md=!c?0:c.uSkn?3:M.name=='RoupaR'?2:1;u.uM.value[i]=md;if(md)u.uK.value[i].set(...(md==3?c.uSkn:c.uCls).value.toArray(),md==3?1:c.uAmt.value)});u.uE.value.copy(bd.material.emissive)};
+  sy(m.material);m.onBeforeRender=(r,s,c,g,mt)=>sy(mt);return m}
+// ---- Armas e sombras do chão dos inimigos do estoque: todas as iguais (mesma malha e mesmo material) saem numa chamada só (InstancedMesh). A malha de cada
+// boneco continua lá, na camada 1 (não é desenhada), e dá a posição. Se alguém trocar o material dela (dissolver, transparência), ela volta a ser desenhada sozinha.
+const SBI={l:[],g:[]};
+function sbReg(rig){const L=[];rig.g.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&(o.material===WPM||(window.WPMR&&o.material===WPMR)||(o.geometry===BLG&&o.material===BLM))){o.layers.set(1);L.push(o)}});rig.sb=L;if(!SBI.l.includes(rig))SBI.l.push(rig)}
+function sbGrp(o){let q=o.userData.sbg;if(q&&q.geo===o.geometry&&q.mt===o.material)return q;q=SBI.g.find(g=>g.geo===o.geometry&&g.mt===o.material);if(!q){q={geo:o.geometry,mt:o.material,m:null,n:0,cap:0};SBI.g.push(q)}
+  Object.defineProperty(o.userData,'sbg',{value:q,enumerable:false,configurable:true});return q}
+function sbCap(q,n){const old=q.m,m=new THREE.InstancedMesh(q.geo,old?old.material:q.mt.clone(),n);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.matrixAutoUpdate=false;m.userData.sb=1;m.receiveShadow=!q.mt.transparent;m.castShadow=!q.mt.transparent&&!!SHV;
+  if(old){m.instanceMatrix.array.set(old.instanceMatrix.array);S.remove(old);old.dispose()}q.m=m;q.cap=n;S.add(m)}
+function sbUpd(){for(const q of SBI.g)q.n=0;
+  for(const r of SBI.l){if(!r.g.visible||r.g.parent!==S)continue;for(let i=r.sb.length-1;i>=0;i--){const o=r.sb[i];if(o.material!==WPM&&o.material!==window.WPMR&&o.material!==BLM||o.matrixWorld.determinant()<0){o.layers.set(0);r.sb.splice(i,1);continue}
+    let a=o;while(a&&a!==r.g&&a.visible)a=a.parent;if(a!==r.g)continue;const q=sbGrp(o);if(q.n>=q.cap)sbCap(q,Math.max(16,q.cap*2));o.matrixWorld.toArray(q.m.instanceMatrix.array,q.n++*16)}}
+  for(const q of SBI.g){const m=q.m;if(!m)continue;m.count=q.n;m.visible=q.n>0;if(!q.n)continue;m.instanceMatrix.updateRange.count=q.n*16;m.instanceMatrix.needsUpdate=true;m.material.opacity=q.mt.opacity;m.material.color.copy(q.mt.color);if(q.mt.emissive)m.material.emissive.copy(q.mt.emissive)}}
+S.onBeforeRender=sbUpd;   // o three.js chama depois de recalcular as posições e antes de listar o que vai desenhar
 const EMQ=new THREE.Quaternion(),EMQY=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI);
 // veste o inimigo e com um modelo 3D sorteado do tipo dele
 // ---- Esqueletos inimigos com o "Stylized Skeleton" (modelos/esqueleto.json, esqueleto CC_Base): a malha é encaixada (rigFit) no esqueleto do
@@ -9568,7 +9611,8 @@ function emAnim(e,dt,fr,wa){const d=e.md,A=d.A;if(CHK[e.k]){if(!d.chw)chWear(d,e
   d.mx.update(e.ice>0?0:e.stun>0?dt*.3:dt);
   emLook(e,d,dt);
   // chão: os pés não descem além do piso (usa a posição do quadro anterior; o esqueleto só é recalculado no desenho)
-  {const B=d.B,g=e.g,gy=g.position.y,sy=g.scale.y||1;if(Math.abs(g.rotation.x)<.3&&Math.abs(g.rotation.z)<.3){let need=-1e9;for(const n of EMGN){const b=B[n[0]];if(b){const y=b.matrixWorld.elements[13]-gy;if(n[1]-y>need)need=n[1]-y}}
+  // (escondido não é recalculado: fora da tela, e no primeiro quadro de volta, a conta usaria uma posição velha e o boneco subiria do chão)
+  const vz=d.sc.visible&&d.vz1;d.vz1=d.sc.visible;if(vz){const B=d.B,g=e.g,gy=g.position.y,sy=g.scale.y||1;if(Math.abs(g.rotation.x)<.3&&Math.abs(g.rotation.z)<.3){let need=-1e9;for(const n of EMGN){const b=B[n[0]];if(b){const y=b.matrixWorld.elements[13]-gy;if(n[1]-y>need)need=n[1]-y}}
     if(need>-1e8){const tgt=Math.max(0,Math.min(.6,(d.gl||0)+need/sy));d.gl=(d.gl||0)+(tgt-(d.gl||0))*.5;if(d.y0===undefined)d.y0=d.sc.position.y;d.sc.position.y=d.y0+d.gl}}}
   // cor de estado (acertado, gelo, fogo…) vem do material antigo: no modelo, vira brilho
   const mc=e.m.color,bm=d.body.material,vr=e.k=='F6'||e.k=='F6u'||e.k=='F7';if(mc.getHex()!==e.cl){if(vr&&mc.getHex()==0xffd34d)bm.emissive.setHex(0x1a3a5a).multiplyScalar(.28+.3*Math.abs(Math.sin(t*9)));else if(d.chw&&mc.getHex()==0xffd34d)bm.emissive.setHex(0x5a3408).multiplyScalar(.12+.28*Math.abs(Math.sin(t*9)));else bm.emissive.copy(mc).multiplyScalar(vr?.25:d.chw?.3:.45)}else bm.emissive.setHex(0)}   // no Jack Geisel o aviso de golpe é um brilho azul fraco (não pinta o modelo de dourado)
