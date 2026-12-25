@@ -19,15 +19,6 @@ def tempo():   # ampulheta
     for q in(-1,1):s.cil(.36,.36,.09,0,q*.5,0,M,12,bv=.02).cil(.28,.28,.05,0,q*.43,0,OURO,12)
     s.cil(.25,.045,.38,0,-.2,0,0xa8e4ff,12).cil(.045,.25,.38,0,.2,0,0xc8f0ff,12).cil(.26,.06,.2,0,-.31,0,0xffd070,12)
     for k in range(3):a=k/3*2*pi+.4;s.tubo([(sin(a)*.31,-.47,cos(a)*.31),(sin(a)*.27,0,cos(a)*.27),(sin(a)*.31,.47,cos(a)*.31)],.032,OURE,6)
-def cranio(s,c=OSSO,e=OSSE,olho=0x201018,k=1):
-    """caveira: crânio, testa, maçãs do rosto, órbitas fundas com brilho, nariz, dentes e queixo; rosto em +z"""
-    s.em(k=k).bola(.32,0,.15,-.08,c,(.98,.86,1.12),11,8,liso=0,jt=.05).cubo(.5,.13,.16,0,.13,.2,c,bv=.05).cubo(.3,.34,.2,0,-.08,.17,c,bv=.05,topo=1.25)
-    for a in(-1,1):
-        s.cubo(.2,.12,.18,a*.2,-.08,.17,c,ry=a*.5,bv=.04).bola(.105,a*.135,.02,.255,0x140c10,(1.05,1,.5),8,6,liso=0).bola(.045,a*.135,.02,.31,olho,(1,1,.6),8,6)
-        s.cubo(.2,.055,.08,a*.14,.115,.29,e,rz=a*.32,bv=.02).cubo(.07,.26,.14,a*.19,-.24,.04,e,rz=a*-.12,bv=.03)
-    s.cubo(.075,.1,.05,0,-.085,.27,0x140c10,bv=.012,topo=.25).cubo(.3,.11,.2,0,-.375,.13,e,bv=.045,topo=1.1)
-    for i in range(5):s.cubo(.044,.07,.05,-.1+i*.05,-.235,.25,0xf6eccc,bv=.01).cubo(.04,.055,.05,-.1+i*.05,-.31,.225,0xe6d8b0,bv=.01)
-    return s.fim()
 def pacto():   # caveira com chifres
     s=Peca('pacto');cranio(s,0x8a78a0,0x5c4a78,0xffd040,1)
     for a in(-1,1):s.tubo([(a*.22,.25,-.02),(a*.44,.33,0),(a*.58,.54,.06),(a*.5,.84,.16)],[.105,.095,.06,.008],0x2c2034,7).aro(.112,.022,a*.32,.285,-.01,OURE,8,4,rz=a*-1.25)

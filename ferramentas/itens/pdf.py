@@ -38,6 +38,11 @@ for i,b in enumerate(d['grandes'],1):
     if b[5]!=g0:g0=b[5];F.append(Paragraph(g0,st(f='Helvetica-Bold',fontSize=11,leading=14,textColor=CIN,spaceBefore=6,spaceAfter=4)))
     F.append(row(b[2],[Paragraph('%d. %s'%(i,b[1]),N),Spacer(1,2),Paragraph('<b>Habilidade:</b> <font color="#8a5a12"><b>%s</b></font> — %s'%(b[7],b[8]),Hab),Spacer(1,2),
         Paragraph('<b>Status:</b> '+' · '.join(tx(k,v) for k,v in b[3].items()),At),Spacer(1,2),Paragraph('Receita: '+' + '.join(rec(q) for q in b[4])+' &nbsp;|&nbsp; Arquétipo: '+b[5],Mi)]))
+F+=[PageBreak(),Paragraph('Os 28 itens lendários',H2),Paragraph('Dois pensados para cada classe, mas qualquer classe pode montar qualquer um. Só cabe 1 lendário por build. O efeito acontece sozinho e aparece na tela, também para os outros jogadores.',Sub)]
+CL=['Guardião','Disciplinado','Berserk','Arqueiro','Selvagem','Assassino','Mago','Paladino','Monge','Necromante','Corrompido','Xamã','Maquinista','Armadilheiro']
+for i,b in enumerate(d['lendarios']):
+    F.append(row(104+i,[Paragraph('%d. %s'%(i+1,b[1]),N),Spacer(1,2),Paragraph('<b>Efeito:</b> <font color="#8a5a12"><b>%s</b></font> — %s'%(b[5],b[6]),Hab),Spacer(1,2),
+        Paragraph('<b>Status:</b> '+' · '.join(tx(k,v) for k,v in b[3].items()),At),Spacer(1,2),Paragraph('Receita: '+' + '.join(rec(q) for q in b[4])+' &nbsp;|&nbsp; Pensado para: '+CL[b[2]],Mi)]))
 def foot(c,doc):
     c.saveState();c.setFont('Helvetica',8);c.setFillColor(CIN);c.drawRightString(A4[0]-16*mm,8*mm,'página %d'%doc.page);c.restoreState()
 doc.build(F,onFirstPage=foot,onLaterPages=foot);print('ok')

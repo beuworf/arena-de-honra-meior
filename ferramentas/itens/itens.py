@@ -82,22 +82,56 @@ BIG=[
  ['ctr','Colar de Troféus',101,{'dp':.1,'kh':2},['car','lam'],'Estilo: escala','trf','Troféus','+0,5% de dano físico por abate (até +30%); perde metade ao cair'],
  ['uec','Urna dos Ecos',102,{'mn':.1,'dp':.05,'dq':.05},['iae','sab'],'Invocador','urn','Espectro','ao matar, invoca um espectro por 8 s que ataca o inimigo mais perto (a cada 18 s)'],
  ['ett','Estrela da Tormenta',103,{'pc':.05,'qc':.05,'cd':.05},['iar','gem'],'Estilo: crítico','ess','Tormenta','todo crítico solta um raio que salta para até 3 inimigos']]
-assert len(BIG)==67 and len({b[0] for b in BIG})==67 and len({b[2] for b in BIG})==67 and len({x[0] for x in BAS+INI+BIG})==len(BAS+INI+BIG)
+# lendários: [id (= código da habilidade), nome, classe para quem foi pensado, atributos, receita, nome da habilidade, descrição]
+# Qualquer classe pode montar qualquer um, mas só cabe 1 dos 28 por build. O efeito trabalha sozinho e aparece na tela (LGF/LGP no index.html).
+# Ordem = 2 por classe (0 Guardião ... 13 Armadilheiro) = ordem dos ícones 104 a 131 (icones_lendarios.py).
+LEN=[
+ ['lesp','Espelho da Bruxa',0,{'hp':25,'rm':.08,'rp':.08},['icv','bro'],'Devolução','a cada 10 s o espelho engole um golpe (até 25% da vida máx.) e atira os cacos em quem bateu e em quem está a até 3 m dele'],
+ ['lsin','Sino do Bastião',0,{'hp':30,'dp':.06,'rc':.2},['icv','elm'],'Badalada','a cada 10 s, com inimigo a até 4,5 m, um sino gigante bate em cima de você: dano físico em volta e 1 s de atordoamento'],
+ ['lvul','Lâmina do Vulto',1,{'dp':.08,'dq':.08,'as':.08},['iar','luv'],'Vulto','um vulto imita tudo o que você faz com um pouco de atraso; cada acerto seu é repetido por ele com 30% do dano, físico ou mágico como o seu'],
+ ['lgir','Espada do Vigia',1,{'dp':.12,'pc':.05,'hp':10},['ils','adp'],'Ronda de Aço','a cada 5 s, com inimigo a até 3,4 m, uma espada gigante gira em volta de você: dano físico'],
+ ['lmac','Machado do Lenhador',2,{'dp':.14,'lh':.5},['ils','lam'],'Derrubada','a cada 7 s, com inimigo a até 4 m, um machado gigante dá a volta: dano físico e 4 s de sangramento'],
+ ['lbra','Aço em Brasa',2,{'dp':.12,'as':.08,'hp':10},['ils','luv'],'Terceiro Golpe','o 3º acerto seguido pega fogo e o inimigo queima por 4 s: dano físico (acertos seguidos têm menos de 2,5 s entre um e outro)'],
+ ['lchf','Aljava da Chuva',3,{'pj':.12,'dp':.06,'pc':.04},['imc','fle'],'Chuva de Flechas','a cada 8 s chovem flechas por 1,6 s em cima do inimigo mais perto (até 16 m): dano físico em área'],
+ ['lfal','Luva do Falcoeiro',3,{'pc':.07,'dp':.07,'sp':.04},['imc','luv'],'Falcão de Prata','um falcão voa com você e a cada 3,5 s mergulha no inimigo que você acertou por último: dano físico'],
+ ['lmat','Chifre da Matilha',4,{'dp':.1,'hp':15,'sp':.04},['ils','car'],'Matilha','a cada 9 s três lobos espirituais atravessam o campo na direção do inimigo mais perto: dano físico e sangramento'],
+ ['lgar','Garra Ancestral',4,{'dp':.12,'lh':.4,'as':.04},['ils','pre'],'Rasgo','a cada 5 s o próximo acerto abre três rasgos gigantes à sua frente: dano físico e sangramento'],
+ ['lfac','Capa das Mil Facas',5,{'dp':.1,'ev':.04,'pc':.05},['imc','pen'],'Leque de Facas','a cada 6 s, com inimigo a até 4,5 m, doze facas voam para todos os lados: dano físico'],
+ ['lgui','Selo do Cadafalso',5,{'dp':.12,'pd':.3},['imc','fio'],'Guilhotina','o 3º acerto no mesmo inimigo faz cair uma guilhotina nele: dano físico, maior quanto menos vida ele tiver (a cada 3 s)'],
+ ['lest','Cajado da Estrela Cadente',6,{'dq':.14,'qd':.2},['ifa','pri'],'Estrela Cadente','a cada 10 s uma estrela cai no inimigo mais perto (até 16 m): dano mágico em área e fogo por 2 s'],
+ ['lorb','Trindade Elemental',6,{'dq':.12,'cd':.08},['ifa','eng'],'Três Orbes','fogo, gelo e raio giram em volta de você e um deles ataca a cada 2 s: queima, deixa lento ou salta para outro inimigo (dano mágico)'],
+ ['lsol','Juramento do Sol',7,{'hl':.08,'dq':.08,'hp':15},['irp','cri'],'Luz do Meio-dia','a cada 9 s uma coluna de luz desce no inimigo mais perto (até 12 m): dano mágico em área e cura você e os aliados a até 8 m'],
+ ['lasa','Asas da Promessa',7,{'hp':30,'hl':.06,'rm':.06},['icv','tal'],'Asas de Luz','abaixo de 35% de vida, asas de luz se abrem: 1,5 s sem tomar dano, cura 20% da vida e empurra os inimigos (a cada 45 s)'],
+ ['lpal','Faixas da Palma de Ouro',8,{'dp':.1,'as':.1,'ev':.02},['ils','luv'],'Palma de Ouro','a cada 8 acertos uma mão de energia sai à sua frente, atravessa e empurra os inimigos: dano físico'],
+ ['lros','Rosário das Oito Contas',8,{'dp':.09,'hl':.05,'cb':.15},['ils','fit'],'Oito Contas','cada acerto acende uma conta; com as oito acesas, elas voam nos inimigos perto: dano físico (no máximo a cada 4 s)'],
+ ['lcra','Crânio Faminto',9,{'dq':.12,'mn':.08},['iae','cra|chv'],'Presságio','a cada 12 s uma caveira em chamas voa até o inimigo mais perto (até 14 m) e explode: dano mágico em área'],
+ ['lmao','Lanterna do Coveiro',9,{'mn':.1,'dq':.08,'hp':12},['iae','cri'],'Mãos da Cova','a cada 9 s mãos de ossos saem do chão e seguram até 6 inimigos por 1,5 s: dano mágico (chefes não ficam presos)'],
+ ['lten','Semente do Abismo',10,{'dp':.07,'dq':.07,'hp':15},['ils','var'],'Tentáculos','a cada 8 s três tentáculos brotam em volta do inimigo mais perto e açoitam por 3 s: dano físico ou mágico, o que for maior em você'],
+ ['lolh','Olho do Vazio',10,{'dp':.06,'dq':.06,'lh':.4},['ifa','pre'],'Olhar Fixo','a cada 6 s o olho que flutua com você solta um raio de 1 s no inimigo mais perto (até 14 m) e em quem estiver no caminho: dano físico ou mágico, o que for maior em você'],
+ ['lnev','Manto da Nevasca',11,{'dq':.1,'hp':20,'hl':.04},['irp','cri'],'Nevasca','uma nevasca gira em volta de você: inimigos a até 4 m tomam dano mágico sem parar e ficam lentos'],
+ ['lnuv','Tambor da Tormenta',11,{'dq':.1,'cd':.07,'rg':.3},['irp','eng'],'Nuvem Brava','uma nuvem segue você e a cada 2,5 s solta um raio num inimigo a até 10 m: dano mágico'],
+ ['lbes','Colmeia de Latão',12,{'dp':.08,'mn':.1,'cd':.04},['iae','chv|cra'],'Besouros','a cada 8 s três besouros de latão voam em inimigos a até 14 m e explodem: dano físico em área'],
+ ['lser','Serra do Inventor',12,{'dp':.1,'mn':.08,'pc':.03},['iae','lam'],'Disco Dentado','a cada 6 s um disco salta por até 5 inimigos: dano físico e 2 s de sangramento'],
+ ['lgra','Cinto de Granadas',13,{'dp':.1,'tc':1,'pj':.05},['imc','din'],'Pino Solto','a cada 7 s arremessa uma granada no inimigo mais perto (até 12 m): dano físico explosivo em área'],
+ ['lman','Mandíbula de Ferro',13,{'dp':.1,'tc':1,'rc':.15},['iar','din'],'Bote','a cada 8 s uma armadilha gigante se fecha no inimigo mais perto (até 10 m): dano físico, prende por 1,5 s e faz sangrar por 4 s']]
+assert len(LEN)==28 and all(LEN[i][2]==i//2 for i in range(28))
+assert len(BIG)==67 and len({b[0] for b in BIG})==67 and len({b[2] for b in BIG})==67 and len({x[0] for x in BAS+INI+BIG+LEN})==len(BAS+INI+BIG+LEN)
 ids={x[0] for x in BAS}|{x[0] for x in INI}
-for b in BIG:
+for b in BIG+LEN:
     for q in b[4]:
         for o in q.split('|'):assert o in ids,(b[0],o)
 js=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
 # itens que crescem em ritmo menor (60%): os de 23/12, para os arquétipos novos acompanharem o fim do jogo sem passar dos antigos
-LVH=['qml','pfo','apr','esg','fes','cpg','pbr','rsv','uec','ett']
+LVH=['qml','pfo','apr','esg','fes','cpg','pbr','rsv','uec','ett']+[b[0] for b in LEN]
 rows=[]
 for r in BAS:rows.append([r[0],r[1],r[2],r[3],0,0,r[4] if len(r)>4 else 1])
 for r in INI:rows.append([r[0],r[1],r[2],r[3],0,0,1.2,0,r[4],r[5],1])
 for b in BIG:rows.append([b[0],b[1],b[2],b[3],0,b[4],1,b[6]])
-out='// ITENS-INICIO (gerado por ferramentas/itens/itens.py — editar lá)\n// [id, nome, ícone, atributos, classes (0 = todas: qualquer classe compra qualquer item), receita (\'a|b\' = um dos dois), peso de preço, código da habilidade, crescimento por nível, limite do crescimento, item inicial]\n'
+for i,b in enumerate(LEN):rows.append([b[0],b[1],104+i,b[3],0,b[4],1,b[0],None,None,2,b[2]])
+out='// ITENS-INICIO (gerado por ferramentas/itens/itens.py — editar lá)\n// [id, nome, ícone, atributos, classes (0 = todas: qualquer classe compra qualquer item), receita (\'a|b\' = um dos dois), peso de preço, código da habilidade, crescimento por nível, limite do crescimento, 1 = item inicial e 2 = lendário, classe do lendário]\n'
 out+='const ITL='+js(rows)+';\n'
-out+='const PSV='+js({b[0]:[b[7],b[8]] for b in BIG})+';\n'
-out+='const IGRP='+js({b[0]:b[5] for b in BIG})+';\nconst LVH='+js(LVH)+';\n// ITENS-FIM\n'
+out+='const PSV='+js({**{b[0]:[b[7],b[8]] for b in BIG},**{b[0]:[b[5],b[6]] for b in LEN}})+';\n'
+out+='const IGRP='+js({**{b[0]:b[5] for b in BIG},**{b[0]:'Lendário' for b in LEN}})+';\nconst LVH='+js(LVH)+';\n// ITENS-FIM\n'
 open(sys.argv[1],'w').write(out)
-json.dump({'iniciais':INI,'grandes':BIG,'basicos':BAS},open(sys.argv[2],'w'),ensure_ascii=False,indent=1)
+json.dump({'iniciais':INI,'grandes':BIG,'basicos':BAS,'lendarios':LEN},open(sys.argv[2],'w'),ensure_ascii=False,indent=1)
 print('ok',len(rows),'itens')

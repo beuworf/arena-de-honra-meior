@@ -97,6 +97,15 @@ class Peca:
                 ix.append(j)
             for k in range(1,len(ix)-1):I+=[ix[0],ix[k],ix[k+1]]
         return np.array(P,np.float32),np.array(C,np.float32),np.array(I,np.uint32)
+def cranio(s,c=0xf2ead2,e=0xb8a888,olho=0x201018,k=1):
+    """caveira: crânio, testa, maçãs do rosto, órbitas fundas com brilho, nariz, dentes e queixo; rosto em +z"""
+    s.em(k=k).bola(.32,0,.15,-.08,c,(.98,.86,1.12),11,8,liso=0,jt=.05).cubo(.5,.13,.16,0,.13,.2,c,bv=.05).cubo(.3,.34,.2,0,-.08,.17,c,bv=.05,topo=1.25)
+    for a in(-1,1):
+        s.cubo(.2,.12,.18,a*.2,-.08,.17,c,ry=a*.5,bv=.04).bola(.105,a*.135,.02,.255,0x140c10,(1.05,1,.5),8,6,liso=0).bola(.045,a*.135,.02,.31,olho,(1,1,.6),8,6)
+        s.cubo(.2,.055,.08,a*.14,.115,.29,e,rz=a*.32,bv=.02).cubo(.07,.26,.14,a*.19,-.24,.04,e,rz=a*-.12,bv=.03)
+    s.cubo(.075,.1,.05,0,-.085,.27,0x140c10,bv=.012,topo=.25).cubo(.3,.11,.2,0,-.375,.13,e,bv=.045,topo=1.1)
+    for i in range(5):s.cubo(.044,.07,.05,-.1+i*.05,-.235,.25,0xf6eccc,bv=.01).cubo(.04,.055,.05,-.1+i*.05,-.31,.225,0xe6d8b0,bv=.01)
+    return s.fim()
 def grava(arq,gerador):
     """grava no formato dos outros kits (posição, cor em bytes, índices)"""
     bins=b'';bvs=[];accs=[];meshes=[];nodes=[];tot=0
