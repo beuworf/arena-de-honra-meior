@@ -239,7 +239,8 @@ function think0(){const pf=ST.pf;clearIn();applyHolds();if(dead||scr!='play')ret
   // 4) missão (o chefe só aparece com ela feita)
   if(gx===null&&MS.on&&!MS.st){const D=msD();
     if(D.t=='f'){const f=near(80,e=>e.k=='fz');if(f&&(!q||d>3.5||f===q)){q=f;d=d2(f.x,f.z,p.x,p.z)}}
-    else if(D.t=='c'&&MS.it){let bi=null,bd=1e9;MS.it.forEach(a=>{if(!a[2]){const dd=d2(a[0],a[1],p.x,p.z);if(dd<bd){bd=dd;bi=a}}});if(bi&&(!q||d>3)){gx=bi[0];gz=bi[1];stop=.3;fight=d<2.5}}
+    else if(MS.it&&!MS.it.some(a=>!a[2])){const o=MSITE[MS.p];if(!q||d>3){gx=o.x;gz=o.z;stop=o.r-.7;fight=d<2.5}}   // leva os itens ao lugar
+    else if(MS.it){let bi=null,bd=1e9;MS.it.forEach(a=>{if(!a[2]){const dd=d2(a[0],a[1],p.x,p.z);if(dd<bd){bd=dd;bi=a}}});if(bi&&(!q||d>3)){gx=bi[0];gz=bi[1];stop=.3;fight=d<2.5}}
     else if(D.t=='e'&&MS.npc){const n=MS.npc,dn=d2(n.x,n.z,p.x,p.z);const qn=near(9,e=>d2(e.x,e.z,n.x,n.z)<7);if(qn){q=qn;d=d2(q.x,q.z,p.x,p.z)}else if(dn>4){gx=n.x;gz=n.z;stop=2;fight=d<3}}
     else if(D.t=='k'){const e=E.find(o=>o.id==MS.e&&o.hp>0);if(e&&(!q||d>4)){q=e;d=d2(e.x,e.z,p.x,p.z)}
       if(e&&(pf.hum?pf.foco:pf.mix)){const h=near(16,o=>o.k=='h'&&d2(o.x,o.z,e.x,e.z)<8);if(h){q=h;d=d2(h.x,h.z,p.x,p.z)}}}}   // curandeiro perto do Capitão (anel verde de 7 m): derruba ele antes (senão o Capitão volta à vida cheia; lab "preso" de 10+ min)
