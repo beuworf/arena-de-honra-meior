@@ -6120,7 +6120,7 @@ function hrtUse(){HRT.n--;p.hp=PMX*.5;p.inv=Math.max(p.inv||0,2.5);p.stn=0;const
 // PWD: [emoji, nome, duração em s (0 = na hora), cor, peça do kit poderes, o que faz]. Chefes, subchefes e alvos marcados de missão são imunes (pwC).
 // PWT = tempo que falta de cada um. O anfitrião sorteia (pwDrop), aplica nos inimigos (pwE/pwTick) e avisa com secFx({a:'pw'}); os tempos também vão no snapshot (pwSnap).
 // PWH = teste: abrindo o jogo com #poderes no endereço, quase todo inimigo solta um poder, um de cada vez na ordem da lista (sem conquistas).
-var PWH=/poderes/.test(location.hash);const PWR=PWH?.2:1e-5;   // chance por inimigo comum abatido: 0,001%
+var PWH=/poderes/.test(location.hash);const PWR=PWH?.2:1e-3;   // chance por inimigo comum abatido: 0,1% (1 ou 2 por partida completa)
 const PWD=[['🗡️','Golpe Fatal',20,0xff4a3a,'golpe','Qualquer golpe derruba o inimigo, não importa a vida dele.'],
  ['⭐','Pontos em Dobro',0,0xffc94a,'pontos','Os pontos valem o dobro por mais 2 minutos.'],
  ['⏳','Tempo Parado',8,0x8ac8ff,'tempo','Os inimigos e os tiros deles congelam no lugar. Aproveite para bater ou fugir.'],
@@ -9464,7 +9464,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão compactados (ver fhUnz, no começo da página), sem base64/JSON
-const SWV='1225d';
+const SWV='1225e';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};
