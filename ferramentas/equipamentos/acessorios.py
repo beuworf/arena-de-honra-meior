@@ -5,12 +5,13 @@
 # modelos/acessorios.json no mesmo formato compacto de modelos/equip.json:
 #   [posição Int16 ×10000, normal Int8 ×127, cor Uint8 (amostrada da textura pela UV), índices Uint16], em base64.
 # A malha fica nas unidades do KayKit, com a rotação e a posição do nó já aplicadas (origem = osso da cabeça ou do peito); o jogo ajusta escala e posição ao prender no osso.
-# Uso: python3 acessorios.py <pasta Characters/gltf do pacote> <saída.json>
+# Os que começam com 's' (inimigos comuns) vêm do "KayKit Character Pack: Skeletons" (Kay Lousberg, CC0; repositório KayKit-Character-Pack-Skeletons-1.0).
+# Uso: python3 acessorios.py <pasta Characters/gltf do Adventurers> <idem do Skeletons> <saída.json>
 import base64, json, struct, sys
 from PIL import Image
 import math
 
-SRC, OUT = sys.argv[1], sys.argv[2]
+SRC, SRC2, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 # nome no jogo: (arquivo, nó, textura)
 ITENS = {
     'aMageHat': ('Mage.glb', 'Mage_Hat'),
@@ -20,6 +21,10 @@ ITENS = {
     'aBarbHat': ('Barbarian.glb', 'Barbarian_Hat'),
     'aBarbCape': ('Barbarian.glb', 'Barbarian_Cape'),
     'aRogueCape': ('Rogue.glb', 'Rogue_Cape'),
+    'sMageHat': ('Skeleton_Mage.glb', 'Skeleton_Mage_Hat'),
+    'sHood': ('Skeleton_Rogue.glb', 'Skeleton_Rogue_Hood'),
+    'sCape': ('Skeleton_Rogue.glb', 'Skeleton_Rogue_Cape'),
+    'sHelm': ('Skeleton_Warrior.glb', 'Skeleton_Warrior_Helmet'),
 }
 CT = {5120: 'b', 5121: 'B', 5122: 'h', 5123: 'H', 5125: 'I', 5126: 'f'}
 NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
@@ -72,7 +77,7 @@ def qrot(q, v):
 
 res, info = {}, {}
 for key, (fn, node) in ITENS.items():
-    j, bin_ = glb(SRC + '/' + fn)
+    j, bin_ = glb((SRC2 if fn.startswith('Skeleton') else SRC) + '/' + fn)
     tex = texture(j, bin_)
     W, H = tex.size
     nd = next(n for n in j['nodes'] if n['name'] == node)

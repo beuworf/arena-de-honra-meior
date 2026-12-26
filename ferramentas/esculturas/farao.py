@@ -1,6 +1,7 @@
 import sys, os; A = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [A, os.path.join(A, "..", "combate")]
-from pecas import *
-C = c = Hum('farao'); mat('pele', 0xa8683a, 0x3a180c, 0xe8b080, .35, .35, 7, var=.15); mat('ouro', 0xd8a02c, 0x54280a, 0xfff0b0, 1, .4, 9, 'martelado', met=.8); mat('lapis', 0x2448a8, 0x080e34, 0x90b8ff, .9, .3, 9); mat('rubi', 0xb02a1a, 0x30060a, 0xff9a70, .9, .3); mat('linho', 0xe8dcc0, 0x7a6448, 0xffffff, .4, .8, 9, 'pano'); mat('sol', 0xffc040, brilho=1); mat('olho', 0xfff0a0, brilho=1); mat('kohl', 0x0a0c18, 0x020204); mat('escuro', 0x2a1a10, 0x0a0604, 0x8a6040)
+from heroi import *
+esc.CEL[0] = .56
+C = c = Hum('farao'); H = Heroi(c); mat('pele', 0xa86436, 0x542614, 0xd89a68, .3, .3, 7, var=.12); mat('cara', 0, 0x4a2012, None, img=H.img('Corpo', .9), tom=0xb06a3a, var=.06, rug=.10, pinta=1); mat('branco', 0xfff4d8, 0xb09070, None, rug=.05, var=0); mat('ouro', 0xd8931c, 0x5c260a, 0xfff2b0, .8, .12, 9, 'placa', met=1, var=.10); mat('lapis', 0x1e44b0, 0x0a1444, 0x90b8ff, .8, .12, 9, 'placa', met=.6, var=.10); mat('rubi', 0xb02a1a, 0x30060a, 0xff9a70, .9, .3); mat('linho', 0xe8dcc0, 0x7a6448, 0xffffff, .4, .8, 9, 'pano'); mat('sol', 0xffc040, brilho=1); mat('olho', 0xfff0a0, brilho=1); mat('kohl', 0x0a0c18, 0x020204); mat('escuro', 0x2a1a10, 0x0a0604, 0x8a6040)
 c.corpo('pele', 1.03, 'TBPNp', 5600); yc = c.UC.y; u = c.UA; h = c.HD
 # colar largo de faixas (ouro, lápis, rubi)
 for i, m in enumerate(['ouro', 'lapis', 'ouro', 'rubi', 'ouro', 'lapis', 'ouro']):
@@ -16,10 +17,15 @@ c.v(c.loft([(c.HI.y+.05, .165, .142, 0, -.006), (c.HI.y-.04, .214, .182, 0, 0), 
 for i, m in enumerate(['ouro', 'lapis', 'ouro', 'rubi', 'ouro', 'lapis', 'ouro']): y0 = c.HI.y+.04-.058*i; w0, w1 = .050+.006*i, .056+.006*i; c.poe(prisma('av', [(-w0, 0), (w0, 0), (w1, -.056), (-w1, -.056)], .022, m, TM((0, y0, .166+.0165*i), x=-16), .004), lambda p: c.wb(p, .3))
 c.par(tubo('sd', [(c.FO.x+.007+math.sin(a)*.052, c.FO.y+.06, c.FO.z+math.cos(a)*.055, .012) for a in [2*PI*k/12 for k in range(13)]], 'ouro', 5), 'LeftFoot'); c.par(prisma('sl', [(-.045, -.07), (.045, -.07), (.056, .10), (.02, .165), (-.03, .165), (-.05, .10)], .016, 'escuro', TM((c.FO.x+.010, .008, c.FO.z+.03), x=90)@Matrix.Diagonal((1, 1, 1, 1)), .003), c.wb); c.greva('ouro', 'lapis', .98) if False else c.par(c.loft([(c.LL.y-.06, .080, .084, c.LL.x+.014, -.036), (c.LL.y-.16, .078, .082, c.LL.x+.012, -.044), (c.FO.y+.17, .062, .064, c.FO.x+.010, -.050)], 'ouro', 16, (-100, 100), .012), 'LeftLowerLeg'); c.par(c.friso(0, 'lapis', .009), 'LeftLowerLeg'); c.par(c.friso(-1, 'lapis', .009), 'LeftLowerLeg')
 # máscara de ouro do deus-sol, olhos acesos, barba postiça, nemes listrado
-A_ = c.rosto('ouro', 'olho', 1.06, orelha=1)
+off = c.HD-H.junta_('Head'); c.fc = c.HD+V((0, .105, .012)); f = c.fc
+def corr(p, n): return (0x0c1630, .85) if abs(abs(p.x)-.032) < .024 and abs(p.y-(f.y+.010)) < .014 and p.z > f.z+.03 else None   # sombra azul em volta dos olhos
+cab = H.malha('Corpo', 'cara', lambda p, d: d in ('Head', 'Neck') and p.y > 1.52, True, lambda p, n, w: p+off, 1); pinta(cab, corr); H.alvo(cab); H.malha('Eyes', 'branco', move=lambda p, n, w: p+off, red=.5)
+def A_(x, y, z=.004, r=.004): q, n = H.cola(V((x, f.y+y, f.z+.4)), V((x*.7, f.y+y, f.z))); q = q or V((x, f.y+y, f.z+.09)); return (*(q+(n or V((0, 0, 1)))*z), r)
 for sg in (-1, 1):
-    c.poe(tubo('kh', [(*A_(sg*.012, .004, .094), .004), (*A_(sg*.034, .014, .090), .0055), (*A_(sg*.056, .002, .074), .005), (*A_(sg*.088, -.006, .030), .004)], 'kohl', 5, 9), 'Head'); c.poe(tubo('kb', [(*A_(sg*.014, -.010, .092), .003), (*A_(sg*.034, -.017, .086), .004), (*A_(sg*.056, -.004, .072), .004)], 'kohl', 5, 7), 'Head'); c.poe(tubo('sb', [(*A_(sg*.010, .030, .098), .005), (*A_(sg*.036, .040, .088), .0065), (*A_(sg*.076, .028, .046), .004)], 'lapis', 5, 8), 'Head')
-f = c.fc; c.poe(tubo('br', [(0, f.y-.105, f.z+.070, .016), (0, f.y-.16, f.z+.085, .018), (0, f.y-.225, f.z+.105, .021), (0, f.y-.25, f.z+.120, .010)], 'lapis', 7, 12, aneis=.10), 'Head')
+    c.poe(esfera('iris', (sg*.0325, f.y+.0085, f.z+.069), .0096, 'olho', (1.3, .85, .6)), 'Head')
+    c.poe(tubo('kh', [A_(sg*.014, .004, .001, .0028), A_(sg*.034, .018, .001, .0042), A_(sg*.054, .008, .001, .0040), A_(sg*.074, .000, .001, .0030), A_(sg*.086, -.001, .001, .0012)], 'kohl', 5, 14, .6), 'Head'); c.poe(tubo('kb', [A_(sg*.014, .003, .001, .0022), A_(sg*.032, -.004, .001, .0030), A_(sg*.050, .004, .001, .0030), A_(sg*.056, -.020, .001, .0026), A_(sg*.048, -.036, .001, .0012)], 'kohl', 5, 14, .6), 'Head')
+    c.poe(tubo('sb', [A_(sg*.012, .027, .001, .0040), A_(sg*.036, .037, .001, .0052), A_(sg*.066, .028, .001, .0022)], 'kohl', 5, 10, .6), 'Head')
+c.poe(tubo('br', [(0, f.y-.092, f.z+.074, .015), (0, f.y-.16, f.z+.085, .018), (0, f.y-.225, f.z+.105, .021), (0, f.y-.25, f.z+.120, .010)], 'lapis', 7, 12, aneis=.10), 'Head')
 def wn(p): t = 1-sm(f.y-.18, f.y-.04, p.y); return {'Head': 1-.75*t, 'UpperChest': .75*t} if t > 0 else {'Head': 1}
 for i in range(13):   # capuz: faixas de cima para baixo, aberto na frente
     q0, q1 = i/13, (i+1)/13+.006
@@ -46,4 +52,4 @@ K = [(-.022,.10),(.022,.10),(.022,.34),(.06,.44),(.135,.55),(.165,.70),(.135,.86
 c.haste('escuro', -.20, .10, .020, tr='ouro'); c.lam(K, 'ouro', .030, bis=.010); c.lam([(x*.96+.012, y) for x, y in [(.10,.56),(.140,.70),(.115,.84),(.05,.96),(.07,.90),(.10,.80),(.112,.69),(.085,.575)]], 'sol', .012, bis=0)
 R_ = dict(M=c.MWR, w='RightHand'); c.haste('ouro', -.42, .58, .016, tr='lapis', **R_); c.poe(poe(torno('dc', [(0,.016),(.07,.014),(.085,0),(.07,-.014),(0,-.016)], 'sol', 20, (0,.70,0), eixo=(0,0,1)), c.MWR), 'RightHand'); c.poe(poe(tubo('dr', [(math.sin(a)*.090, .70+math.cos(a)*.090, 0, .012) for a in [2*PI*k/20 for k in range(21)]], 'ouro', 5), c.MWR), 'RightHand')
 for k in range(8): a = 2*PI*k/8; c.poe(poe(tubo('rr', [(math.sin(a)*.095, .70+math.cos(a)*.095, 0, .012), (math.sin(a)*.150, .70+math.cos(a)*.150, 0, .001)], 'ouro', 5), c.MWR), 'RightHand')
-C.fecha()
+C.fecha(2048, zoom=lambda p, n, m: 2.4 if m in ('cara', 'branco', 'kohl') else 1.5 if p.z > .05 and p.y > c.HI.y and m != 'pele' else .7 if n.z < -.2 else 1)

@@ -37,6 +37,7 @@ def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilh
     if tipo == 'pelo': x = N('ShaderNodeTexNoise'); x.inputs['Scale'].default_value = esca; x.inputs['Detail'].default_value = 6; x.inputs['Roughness'].default_value = .7; L(alonga(5, 1.6, 1.0), x.inputs['Vector']); h = x.outputs[0]
     elif tipo == 'martelado': x = N('ShaderNodeTexVoronoi'); x.inputs['Scale'].default_value = esca*3; L(co, x.inputs['Vector']); h = mm('ADD', mm('MULTIPLY', x.outputs['Distance'], .5), mm('MULTIPLY', ns(esca*2), .6))
     elif tipo == 'pano': x = N('ShaderNodeTexNoise'); x.inputs['Scale'].default_value = esca; x.inputs['Detail'].default_value = 5; L(alonga(4, 4, .55), x.inputs['Vector']); h = x.outputs[0]
+    elif tipo == 'placa': h = mm('ADD', mm('MULTIPLY', ns(esca*3, 3), .35), mm('MULTIPLY', ns(2.2, 2), .3))
     elif tipo == 'escama': x = N('ShaderNodeTexVoronoi'); x.inputs['Scale'].default_value = esca*3; L(alonga(1, 1, .7), x.inputs['Vector']); h = x.outputs['Distance']
     else: h = ns(esca)
     bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = rug; bp.inputs['Distance'].default_value = .02; L(h, bp.inputs['Height']); nr = bp.outputs[0]
@@ -59,7 +60,12 @@ def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilh
     sh = mm('MULTIPLY', aof, luz, True)
     if CEL[0]: sh = mm('ADD', mm('MULTIPLY', mm('SUBTRACT', sh, CEL[0]-.05), 10, True), 0)   # sombra marcada, de desenho
     cor = mix(sh, som, cor)
-    if met: cor = mix(mm('MULTIPLY', mm('POWER', mm('MAXIMUM', dot(nr, tuple(V((-.3, -.75, .6)).normalized())), 0), 9), met, True), cor, rgb(quina if quina is not None else 0xffffff))
+    if met and tipo != 'placa': cor = mix(mm('MULTIPLY', mm('POWER', mm('MAXIMUM', dot(nr, tuple(V((-.3, -.75, .6)).normalized())), 0), 9), met, True), cor, rgb(quina if quina is not None else 0xffffff))
+    if tipo == 'placa':   # metal de desenho: chão escuro embaixo, faixa clara cortada seca, risco fino ao lado dela, luz de volta na beirada de baixo e arranhões
+        cl_ = rgb(quina); d1 = dot(nr, tuple(V((-.30, -.62, .72)).normalized())); fx = lambda x, a, b, d=30: mm('MULTIPLY', mm('MULTIPLY', mm('SUBTRACT', x, a), d, True), mm('MULTIPLY', mm('SUBTRACT', b, x), d, True))
+        cor = mix(mm('MULTIPLY', mm('MULTIPLY', mm('SUBTRACT', .12, dot(nr, (0, 0, 1))), 2.6, True), .72), cor, som); lz = mm('MULTIPLY', sh, met); cor = mix(mm('MULTIPLY', mm('MULTIPLY', mm('SUBTRACT', d1, .60), 2.2, True), .16), cor, cl_)
+        cor = mix(mm('MULTIPLY', fx(d1, .915, 2), lz), cor, cl_); cor = mix(mm('MULTIPLY', fx(d1, .80, .86), mm('MULTIPLY', lz, .55)), cor, cl_); cor = mix(mm('MULTIPLY', fx(dot(nr, tuple(V((.62, -.25, -.72)).normalized())), .80, 2, 14), .38), cor, cl_)
+        ri = N('ShaderNodeTexNoise'); ri.inputs['Scale'].default_value = 16; ri.inputs['Detail'].default_value = 3; L(alonga(9, 9, .8), ri.inputs['Vector']); cor = mix(mm('MULTIPLY', mm('MULTIPLY', mm('SUBTRACT', ri.outputs[0], .66), 14, True), .45), cor, som)
     if quina is not None: cor = mix(ed, cor, rgb(quina))
     if pinta: at = N('ShaderNodeAttribute'); at.attribute_name = 'pin'; cor = mix(at.outputs['Alpha'], cor, mix(1.0, mix(.35, cor, (1, 1, 1, 1)), at.outputs['Color'], 'MULTIPLY') if pinta == 2 else at.outputs['Color'])
     gl = (0, 0, 0, 1)
