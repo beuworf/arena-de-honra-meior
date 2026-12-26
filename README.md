@@ -23,15 +23,18 @@ python3 -m http.server 8000
 | Ação | Teclado | Controle (PlayStation) |
 | --- | --- | --- |
 | Mover | WASD / setas | Analógico esquerdo |
-| Golpe rápido / forte | J / K | ○ / △ |
-| Bloqueio (parry no tempo certo) | L | □ |
+| Golpe rápido / forte | Botões do mouse conforme a classe, ou T / C (J / K também valem) | ○ / △ |
+| Bloqueio (parry no tempo certo) | V (L também vale) | □ |
 | Pular | Espaço | ✕ |
 | Esquivar | Shift | R1 |
-| Melhoria de nível (toque troca, segure escolhe) | Q (ou Z, X, V direto) | L1 |
-| Elemento do Mago | 1–4 | Direcional |
-| Reiniciar a fase (troca classe e build) | C, ou no menu de pausa | Share |
+| Melhoria de nível (toque troca, segure escolhe) | Q (ou Z troca e X escolhe) | L1 |
+| Elemento, flecha ou armadilha | 1–8 ou a roda do mouse | Direcional |
+| Sinais do time (online) | G e depois 1–4 | R3, L3 + direcional |
+| Habilidades extras | E e R | R2 e L2 |
+| Menu das máquinas / favoritar | F | SELECT |
+| Reiniciar a fase (troca classe e build) | Delete, ou no menu de pausa | Share |
 | **Pausar** | **Esc / P** | — |
-| Cone de flechas (só Arco) | E | R2 |
+| Cone de flechas (só Arco) | E ou botão direito | R2 |
 | **Girar a câmera** | Clique na tela e mova o mouse | Analógico direito |
 
 No celular os botões seguem o padrão do PPSSPP: L1 e R1 nos cantos de cima, △○✕□ em losango à direita, SELECT (Arma, só no Mago) e START (Pausa) embaixo no meio; Reiniciar fica no menu de pausa. Em *Configurações → Botões na tela → Editar layout* dá para arrastar cada botão e analógico para onde quiser, mudar o tamanho de cada um e de todos de uma vez, ajustar a transparência e escolher se o analógico de movimento é flutuante (aparece onde você toca) ou fixo. As posições ficam salvas em % da tela, então funcionam em celulares e tablets de tamanhos diferentes. O jogo roda deitado (tela cheia), com analógico de movimento à esquerda, analógico da câmera (📷) à direita e botões na tela; também dá para arrastar a tela para girar a câmera, e o analógico da câmera pode ser desligado nas configurações. As teclas podem ser trocadas

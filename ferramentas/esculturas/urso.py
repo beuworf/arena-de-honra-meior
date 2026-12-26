@@ -78,21 +78,7 @@ def esp(d):   # espelha uma pose
     return o
 C = {}; S, Co, PI = math.sin, math.cos, math.pi
 def g(n, ks, ti, t0=0): C[n] = amostra(chaves(ks), ks[-1][0], ti, t0)
-def lp(n, f, dur): C[n] = amostra(lambda t: f(2*PI*t/dur), dur, dur*.5)
-# ---------- bases
-def idle(a):
-    r = S(a); r2 = S(a-.7); l = S(a*1)   # respira fundo e troca o peso
-    return dict(q=(.035*Co(a), -.03-.02*r, 0), qr=(2*Co(a), 0, 1.5*Co(a)), t=(-3*Co(a), -4-3.5*r, -2*Co(a)), c=(5*Co(a+.5), 3-2*r2, 3*Co(a)), g=(.25+.25*r, .25+.25*r), m=(.74, .80+.03*r, .50+.03*r2), o=(-.76, .80+.03*r2, .47+.03*r))
-lp('idle', idle, 3.4)
-def anda(a, passo=.34, sob=.17):
-    def pe(f):   # f=0..1: 0-.58 no chão indo para trás, resto no ar
-        f %= 1
-        if f < .6: u = f/.6; return passo*(1-2*u), 0, 0 if u < .75 else (u-.75)*110
-        u = (f-.6)/.4; e = u*u*(3-2*u); return -passo+2*passo*e, sob*S(PI*u), 26*(1-u)-14*u
-    f = a/(2*PI); zl, yl, al = pe(f); zr, yr, ar = pe(f+.5); w = Co(a)
-    return dict(q=(.07*Co(a-1.9), -.05+.035*Co(2*a-.6), .04), qr=(9*w, 3, 5*Co(a-1.9)), t=(-15*w, 4+2*Co(2*a), -5*Co(a-1.9)), c=(3*w, 4, -2*Co(a-1.9)), g=(.2,.2), pe=(.52, yl, -.16+zl), pd=(-.52, yr, -.16+zr), pea=(8, al), pda=(-8, ar),
-        m=(.74-.04*w, .82+.05*abs(w), .52-.36*w), o=(-.74-.04*w, .82+.05*abs(w), .52+.36*w), md=(-.15, -.9, .35-.35*w), od=(.15, -.9, .35+.35*w))
-lp('walk', anda, 1.15); lp('walkBack', lambda a: {**anda(-a, .24, .12), 't': (8*Co(a), -6, 0)}, 1.2)
+# parado, andar, correr, cansado e levar golpe = animações normais do jogo (as mesmas das pessoas); aqui ficam só os golpes, a morte e a transformação
 def galope(a, k=1.0, zf=.30, zt=-.85, som=.36):   # de quatro: traseiras empurram, corpo estica, patas da frente caem e puxam
     def leg(f, zf, zt, al, som=.42):
         f %= 1
@@ -103,15 +89,6 @@ def galope(a, k=1.0, zf=.30, zt=-.85, som=.36):   # de quatro: traseiras empurra
     pata = lambda v: (-.95, .3) if v < 0 else (-.25-.6*v, .95-.9*v)
     return dict(q=(0, -.20+.10*k*S(a+2.2), .02), qr=(0, 16+15*k*c, 0), t=(0, 6-19*k*c, 0), c=(0, 4-6*k*c, 0), pe=(.44, yl, -.20+zl), pd=(-.44, yr, -.20+zr), pea=(4, 45*ul if ul > 0 else 40), pda=(-4, 45*ur if ur > 0 else 40),
         m=(.40, .16+wl, ml), o=(-.40, .16+wr, mr), md=(0, *pata(vl)), od=(0, *pata(vr)), mp=(0, -.6, -.8), op=(0, -.6, -.8), g=(.3,.3))
-trote = lambda a: galope(a, .62, .34, -.64, .5)   # passada longa no ritmo da velocidade dele no jogo (4,6 m/s): as patas não escorregam
-lp('sprint', trote, .98); lp('jog', trote, .98)
-def lado(a, d):
-    w = Co(a); u = S(a); f = lambda q: max(0, S(a+q))
-    return dict(q=(.10*d*u, -.08+.03*Co(2*a), 0), qr=(0, 3, 5*d*u), t=(0, 2, -5*d*u), c=(0, 2, 0), pe=(.60+.17*d*w, .15*f(PI/2*(1 if d > 0 else 3)), -.18), pd=(-.60+.17*d*Co(a+PI), .15*f(PI/2*(3 if d > 0 else 1)), -.18), g=(.3,.3), m=(.82, .86+.04*u, .55), o=(-.82, .86-.04*u, .55))
-lp('strafeL', lambda a: lado(a, 1), .95); lp('strafeR', lambda a: lado(a, -1), .95)
-def cansa(a):
-    r = S(a); return dict(q=(.0, -.30-.02*r, -.02), qr=(6, 10, 3), t=(6, 16-5*r, 4), c=(4, 26-6*S(a-.6), 5), m=(.52, .17, .92), md=(0, -.5, .86), mp=(0, -.86, -.5), o=(-.70, .52+.03*r, .62), od=(.2, -.95, .2), g=(.3+.4*r, .1+.4*r), pe=(.66, 0, -.10), pd=(-.66, 0, -.34), pda=(-16, 18))
-lp('crouchIdle', cansa, 1.5)
 # ---------- golpes (o segundo número = instante do impacto)
 CHAO = dict(m=(.74,.80,.50), o=(-.74,.80,.50), md=(-.15,-.93,.35), od=(.15,-.93,.35), mp=(-.55,-.15,-.8), op=(.55,-.15,-.8)); FIM = j(CHAO, q=(0,-.03,0), qr=(0,0,0), t=(0,-4,0), c=(0,3,0), g=(.25,.25), pe=(.62,0,-.20), pd=(-.62,0,-.20), pea=(12,0), pda=(-12,0), y=0, gir=0)
 # patada larga com a direita: gira o corpo inteiro atrás da pata
@@ -148,7 +125,6 @@ for k in range(12):   # corrida: duas passadas de galope dentro do bote
 ks += [(1.28, j(QUA, q=(0,-.30,.02), qr=(0,18,0), t=(0,16,0), c=(0,0,0), y=0, pe=(.58,0,-.02), pd=(-.58,0,.02), pea=(10,-6), pda=(-10,-6))), (1.40, dict(q=(0,-.34,-.04), t=(0,20,0))), (1.95, FIM)]
 g('uInveste', ks, .80)
 # apanhou / morte / transformação
-g('hit', [(0, FIM), (.07, dict(q=(.04,-.05,-.12), qr=(8,-5,3), t=(14,-12,6), c=(-14,-4,-8), m=(.90,.98,.40), o=(-.88,.90,.30))), (.18, dict(q=(.03,-.08,-.10), t=(10,-8,4), c=(-9,2,-5))), (.42, FIM)], .1)
 g('death', [(0, FIM), (.25, dict(q=(0,.02,-.12), qr=(0,-14,4), t=(8,-24,6), c=(10,-24,6), m=(1.10,1.55,.40), md=(.5,.6,.6), o=(-1.12,1.40,.25), od=(-.5,.6,.6), g=(.8,.8))), (.80, dict(q=(.02,.0,-.14), t=(6,-20,8), c=(-6,-18,-8), m=(1.0,1.30,.55), o=(-1.0,1.25,.45))), (1.15, dict(q=(.04,-.52,-.02), qr=(4,8,6), t=(4,10,6), c=(6,24,6), m=(.60,.42,.72), md=(0,-.8,.6), o=(-.62,.40,.70), od=(0,-.8,.6), g=(0,0), pea=(14,30), pda=(-14,30))), (1.40, dict(q=(.04,-.56,.02), t=(4,16,6))),
     (1.85, j(q=(.05,-.74,.30), qr=(0,52,8), t=(6,10,8), c=(16,56,12), m=(.86,.14,1.15), md=(.2,-.1,.95), mp=(0,-1,0), o=(-.70,.12,1.42), od=(-.1,-.1,1), op=(0,-1,0), pe=(.60,0,-.62), pd=(-.62,0,-.70), pea=(20,70), pda=(-20,70))), (2.0, dict(q=(.05,-.79,.32), qr=(0,56,8), c=(18,60,14))), (2.4, dict(q=(.05,-.78,.32)))], .5)
 g('uSurge', [(0, dict(q=(0,-.62,.05), qr=(0,24,0), t=(0,30,0), c=(0,40,0), m=(.40,.17,.70), md=(0,-.4,.92), mp=(0,-.92,-.4), o=(-.40,.17,.70), od=(0,-.4,.92), op=(0,-.92,-.4), pea=(12,30), pda=(-12,30))), (.5, dict(q=(0,-.55,.03), t=(0,24,0), c=(0,30,0))), (1.0, FIM)], .5)
