@@ -88,6 +88,8 @@ function nav(gx,gz,luta){const A=ST.av,mvg=Math.hypot(J.x,J.z)>.1;
 // loja: mesma lógica de compra dos BOTs (plano IREC da classe), comprando de verdade pelo vdBuy
 function shop(){const b={inv:XL.inv,pt:XL.pt,plan:IREC[wi]||[],w:wi};let n=0;
   for(let k=0;k<10;k++){b.pt=XL.pt;b.inv=XL.inv;const id=botWant(b);if(id==null)break;VND.flt='';VND.items=vdItems();let i=VND.items.indexOf(id);if(i<0)break;const pt0=XL.pt,n0=XL.inv.length;vdBuy(i);if(XL.pt===pt0&&XL.inv.length===n0)break;n++}
+  // com os 6 avançados, o que sobra vai para o aprimoramento sem limite (sempre o mais barato)
+  for(let k=0;k<60&&typeof upK=='function'&&upOpen();k++){let j=0;XL.inv.forEach((q,i)=>{if(upCost(q)<upCost(XL.inv[j]))j=i});if(upCost(XL.inv[j])>XL.pt)break;vdUp(j)}
   ST.shopLV=LV;return n}
 // kit da classe (perfil estratégico): o que um jogador que conhece a classe faz
 function kit(q,d){const w=wi;

@@ -133,5 +133,10 @@ out+='const ITL='+js(rows)+';\n'
 out+='const PSV='+js({**{b[0]:[b[7],b[8]] for b in BIG},**{b[0]:[b[5],b[6]] for b in LEN}})+';\n'
 out+='const IGRP='+js({**{b[0]:b[5] for b in BIG},**{b[0]:'Lendário' for b in LEN}})+';\nconst LVH='+js(LVH)+';\n// ITENS-FIM\n'
 open(sys.argv[1],'w').write(out)
+# efeitos visuais dos itens normais (efeitos.py)
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)));import efeitos as EF;NIF,NIE=EF.efeitos()
+assert set(NIE)=={x[0] for x in BAS+INI+BIG}
+out=out.replace('// ITENS-FIM','// efeitos visuais dos itens normais: [forma, peça, cor, gatilho, n, recarga, dano, estado, extras, nome, frase] e qual item usa qual\nconst NIF='+js(NIF)+';\nconst NIE='+js(NIE)+';\n// ITENS-FIM')
+open(sys.argv[1],'w').write(out)
 json.dump({'iniciais':INI,'grandes':BIG,'basicos':BAS,'lendarios':LEN},open(sys.argv[2],'w'),ensure_ascii=False,indent=1)
 print('ok',len(rows),'itens')
