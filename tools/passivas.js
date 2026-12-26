@@ -1,9 +1,9 @@
-// cada passiva x cada tipo de acerto (m golpe, p tiro físico, q tiro mágico, g magia de área, z raio do Xamã): muda alguma coisa contra o controle sem passiva?
+// cada passiva x cada tipo de acerto (m golpe, p tiro físico, q tiro mágico, g magia de área, z raio do Xamã, t raio solto pelo totem): muda alguma coisa contra o controle sem passiva?
 // uso: node tools/passivas.js m,p,q,g,z,e   (e = por eventos: abate, dano levado, esquiva, corrida, crítico); sai um JSON por tipo com a diferença contra o controle
 const fs=require('fs'),path=require('path');const LF=path.join(__dirname,'lab-fases.js');
 let src=fs.readFileSync(LF,'utf8');src=src.slice(0,src.indexOf('(async()=>{const cls='));
 const M={exports:{}};new Function('require','module','__dirname','process',src+'\nmodule.exports={open};')(require,M,path.dirname(LF),process);
-const G={e:1,m:1,p:3,q:6,g:6,z:11};
+const G={e:1,m:1,p:3,q:6,g:6,z:11,t:11};
 (async()=>{const {b,ev,errs}=await M.exports.open();
  for(const g of process.argv[2].split(',')){
  await ev(`window.__STEP=1;LV=1;dead=false;restart();LAB.begin(${G[g]},1,'pro',3,24,0);R.render=()=>{};1`);await ev('LAB.run(40)');
@@ -15,7 +15,7 @@ const G={e:1,m:1,p:3,q:6,g:6,z:11};
    for(let n=0;n<14;n++){for(let i=0;i<T.length;i++){T[i].x=mk[i][0];T[i].z=mk[i][1];T[i].kx=T[i].kz=0;if(T[i].hp<100)T[i].hp=1}
     const X=T.map(e=>e.x);p.f=Math.atan2(T[0].x-p.x,T[0].z-p.z);const hp=p.hp;
     if(g=='m'){p.att=1;p.c={m:1,r:4,a:2,b:0,d:.5,h:.2};strike();p.att=0}
-    else if(g=='g')for(const e of T)dmg(e,1);else if(g=='z')zapFrom(p.x,1,p.z,T.slice(0,3),1,[]);
+    else if(g=='g')for(const e of T)dmg(e,1);else if(g=='z')zapFrom(p.x,1,p.z,T.slice(0,3),1,[]);else if(g=='t'){TWS=1;for(const e of T.slice(0,3))zapFrom(p.x,1.8,p.z,[e],1,[]);TWS=0}
     else {const a={dmg:1,x:0};const n0=PR.length;shot(p.f,g=='p'?{dmg:1}:{dmg:1,m:MF,g:SG});const q=PR[PR.length-1];q.m.position.set(T[0].x-Math.sin(p.f)*1.2,1,T[0].z-Math.cos(p.f)*1.2)}
     st.pull+=T.some((e,i)=>Math.abs(e.x-X[i])>.05)?1:0;
     for(let k=0;k<7;k++){t+=.05;const h=p.hp;p.hp=Math.max(p.hp,h);projUpd(.05);pasTick(.05);supTick();for(const e of T){if(e.burn>0){e.hp-=.7*.05;e.burn-=.05}if(e.bleed>0){e.hp-=.6*.05;e.bleed-=.05}if(e.psn>0){e.hp-=.8*.05;e.psn-=.05}if(e.tox>0&&e.toxT>t)e.hp-=1.2*e.tox*.05}}

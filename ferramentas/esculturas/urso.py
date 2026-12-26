@@ -1,19 +1,18 @@
-# Animações próprias do Jack urso (modelo valrei_u). blender -b --factory-startup -P urso.py
+# Animações próprias do Jack homem-urso (escultura chefe_fera.json, corpo padrão com as medidas do urso). Rodar depois do fera.py: python3 urso.py
 # Eixos do autor: x = esquerda do boneco, y = cima, z = frente. Tronco = giro somado ao repouso curvado do modelo; braços e pernas por alvos (IK).
-import sys, os, json, math, struct, base64; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os, json, math, struct, base64; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'animacoes', 'combate'))
 import anima; from anima import V, Q, rot, base, ik, curva, B22, FPS, REPO
-from urso_med import esq
-N_, par, L_, W_, _ = esq('valrei_u'); fx = lambda q: Q((q.w, -q.x, q.y, -q.z)); fv = lambda v: V((-v.x, v.y, -v.z))
-ID = {x['name']: i for i, x in enumerate(N_) if x.get('name')}; T, RL, RG, P, X0 = {}, {}, {}, {}, {}
-for n, i in ID.items():
-    t, r, s = L_[i].decompose(); T[n] = fv(t); RL[n] = fx(r); w = W_(i).decompose(); RG[n] = fx(w[1]); X0[n] = fv(w[0]); P[n] = N_[par[i]].get('name') if i in par else None
+J_ = json.load(open(os.path.join(REPO, 'modelos', 'chefe_fera.json')))['J']; fx = lambda q: Q((q.w, -q.x, q.y, -q.z)); fv = lambda v: V((-v.x, v.y, -v.z))
+T, RL, RG, P, X0 = {}, {}, {}, {}, {}; CV = dict(Hips=0, Spine=10, Chest=20, UpperChest=30, Neck=16, Head=4, LeftShoulder=16, RightShoulder=16)   # repouso curvado (graus para a frente)
+for n, p_, x, y, z in J_: X0[n] = fv(V((x, y, z))); P[n] = J_[p_][0] if p_ >= 0 else None; T[n] = X0[n]-X0[P[n]] if P[n] else X0[n]; RG[n] = rot(0, CV.get(n, 0), 0); RL[n] = Q()
+AP, PX = .82, X0['LeftFoot'].y; X0H = X0['Hips']+V((0, -.07, -.06)); PT = T['LeftToes'].z   # pés um pouco mais juntos que no urso antigo; quadril mais baixo (joelho dobrado)
 PAD = dict(q=(0,0,0), qr=(0,0,0), t=(0,0,0), c=(0,0,0), y=0, gir=0, g=(0,0), m=(.72,.78,.50), md=(-.15,-.93,.35), mp=(-.55,-.15,-.8), o=(-.72,.78,.50), od=(.15,-.93,.35), op=(.55,-.15,-.8),
     pe=(.62,0,-.20), pd=(-.62,0,-.20), pea=(12,0), pda=(-12,0), cot=(0,0))
 LAG = dict(q=-.012, qr=-.02, t=-.004, c=.02, md=.018, od=.018, mp=.012, op=.012)
 def orto(F, pn):
     F = F.normalized(); pn = (pn-F*pn.dot(F)); pn = pn.normalized() if pn.length > 1e-3 else V((0,-1,0)); return F, pn, F.cross(pn)
 def pose(c):
-    G, X = {}, {}; hr = rot(*c['qr']); Y = V((0, c['y'], 0)); G['Hips'] = hr@RG['Hips']; X['Hips'] = X0['Hips']+V(c['q'])+Y
+    G, X = {}, {}; hr = rot(*c['qr']); Y = V((0, c['y'], 0)); G['Hips'] = hr@RG['Hips']; X['Hips'] = X0H+V(c['q'])+Y
     ps = 'Hips'; tr = c['t']; ac = 0
     for b, k in (('Spine',.3),('Chest',.35),('UpperChest',.35)):
         ac += k; G[b] = hr@rot(tr[0]*ac, tr[1]*ac, tr[2]*ac)@RG[b]; X[b] = X[ps]+G[ps]@T[b]; ps = b
@@ -33,8 +32,8 @@ def pose(c):
         G[s+'LowerArm'] = fa@Q(r1, max(-1.4, min(1.4, ta*.6))); G[s+'Hand'] = mao
     for s, k, ka in (('Left','pe','pea'),('Right','pd','pda')):
         sg = 1 if s == 'Left' else -1; L1, L2 = T[s+'LowerLeg'].length, T[s+'Foot'].length; hp = X['Hips']+G['Hips']@T[s+'UpperLeg']; y, pp = c[ka]; fr = rot(y, pp)
-        al = V((c[k][0], c[k][1]+.203, c[k][2]-.10))+Y
-        if pp > 0 and c[k][1] < .15: al = V((c[k][0], c[k][1]+.05, c[k][2]+.26))+Y-fr@T[s+'Toes']
+        al = V((c[k][0]*AP, c[k][1]+PX, c[k][2]-.05))+Y
+        if pp > 0 and c[k][1] < .15: al = V((c[k][0]*AP, c[k][1]+X0[s+'Toes'].y, c[k][2]-.05+PT))+Y-fr@T[s+'Toes']
         kn, an = ik(hp, al, L1, L2, rot(y*.6)@V((sg*.45, .1, 1))); X[s+'UpperLeg'], X[s+'LowerLeg'], X[s+'Foot'] = hp, kn, an; u = (kn-hp).normalized(); A = (an-kn).normalized(); f1 = fr@V((1,0,0)); la = u.cross(A)
         la = f1 if la.length < .05 else la.normalized()*(1 if la.dot(f1) > 0 else -1)
         def mp(dv, e, dr): e = (e-dv*e.dot(dv)).normalized(); r = V((1,0,0)); r = (r-dr*r.dot(dr)).normalized(); return base(dv, e, dv.cross(e))@base(dr, r, dr.cross(r)).inverted()

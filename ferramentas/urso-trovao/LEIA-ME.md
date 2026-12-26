@@ -1,5 +1,7 @@
 # Valrei, o Esquecido (forma humana e de urso)
 
+> Desde a 1226a o jogo não usa mais estes modelos: Jack Geisel foi refeito no corpo padrão (`ferramentas/esculturas/`). Esta pasta fica como referência.
+
 Modelos do chefe final da fase 6. No jogo eles entram como `modelos/valrei_h.json` (humano, feito do `urso_base.glb` desta pasta) e `modelos/valrei_u.json` (urso, feito do `forma-urso/urso_forma.glb`), no formato `{b: GLB em base64}`. A raça secreta Urso-trovão usa o herói humano com acessórios, não estes modelos.
 
 ## Créditos

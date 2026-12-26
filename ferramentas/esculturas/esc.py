@@ -11,9 +11,10 @@ def limpa():
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = 6; s.cycles.use_denoising = False; s.render.threads_mode = 'FIXED'; s.render.threads = max(2, (os.cpu_count() or 4)-1)
     s.view_settings.view_transform = 'Standard'
 # ---------- materiais pintados: cor clara, cor escura (sombra), brilho da quina, textura
-MT = {}
-def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilho=0, met=0, var=.25, img=None, tom=None, mancha=None, glow=None):
-    """c = cor; esc = cor na sombra; quina = cor do desgaste nas pontas; rug = força do relevo; brilho>0 = parte que brilha no jogo; mancha = (cor, quanto, escala)"""
+MT = {}; CEL = [0]   # CEL[0] = corte da sombra marcada (0 = sombra macia, como nos outros chefes)
+def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilho=0, met=0, var=.25, img=None, tom=None, mancha=None, glow=None, pinta=0, proj=None):
+    """c = cor; esc = cor na sombra; quina = cor do desgaste nas pontas; rug = força do relevo; brilho>0 = parte que brilha no jogo; mancha = (cor, quanto, escala);
+    tipo 'mecha' (pelo) e 'cristal' usam o atributo 'mec' = (0 raiz..1 ponta, sorteio, 1 no meio): esc na raiz, c no meio, quina na ponta; pinta=1 mistura a cor pintada nos pontos (atributo 'pin', ver pinta())"""
     if nome in MT: return MT[nome]
     m = bpy.data.materials.new(nome); m.use_nodes = True; n = m.node_tree; n.nodes.clear(); N, L = n.nodes.new, n.links.new; MT[nome] = m
     def mm(op, a, b, cl=False):
@@ -44,7 +45,9 @@ def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilh
     ao = N('ShaderNodeAmbientOcclusion'); ao.samples = 6; ao.inputs['Distance'].default_value = .16; L(nr, ao.inputs['Normal']); aof = mm('POWER', ao.outputs['AO'], 1.25)
     bv = N('ShaderNodeBevel'); bv.samples = 6; bv.inputs['Radius'].default_value = .011; x = N('ShaderNodeVectorMath'); x.operation = 'DOT_PRODUCT'; L(bv.outputs[0], x.inputs[0]); L(ge.outputs['Normal'], x.inputs[1]); ed = mm('MULTIPLY', mm('SUBTRACT', 1, x.outputs['Value']), 7*q, True)
     ed = mm('MULTIPLY', ed, mm('MULTIPLY', aof, mm('ADD', ns(14), .35)), True)
-    if img: t = N('ShaderNodeTexImage'); t.image = img; base = t.outputs['Color']; base = mix(1.0, base, rgb(tom) if tom else (1, 1, 1, 1), 'MULTIPLY') if tom else base
+    if img:   # pintura de origem (UV 'orig'); com tom, só o claro/escuro dela é usado, na cor pedida
+        t = N('ShaderNodeTexImage'); t.image = img; uvm = N('ShaderNodeUVMap'); uvm.uv_map = 'orig'; L(uvm.outputs[0], t.inputs[0]); base = t.outputs['Color']
+        if tom: pb = N('ShaderNodeRGBToBW'); L(base, pb.inputs[0]); cb = N('ShaderNodeCombineColor'); k = mm('POWER', mm('DIVIDE', pb.outputs[0], img.get('media', .2)), img.get('forca', 1)); [L(k, cb.inputs[i]) for i in range(3)]; base = mix(1.0, cb.outputs[0], rgb(tom), 'MULTIPLY')
     else: base = rgb(c)
     if img and not isinstance(base, tuple): pass
     v1 = mm('MULTIPLY', mm('SUBTRACT', ns(2.6, 3), .5), var*4); bs = N('ShaderNodeHueSaturation'); L(mm('ADD', 1, v1), bs.inputs['Value'])
@@ -53,10 +56,24 @@ def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilh
     cor = bs.outputs[0]
     if mancha: cor = mix(mm('MULTIPLY', mm('MULTIPLY', mm('SUBTRACT', ns(mancha[2], 6, .65), .48), 9, True), mancha[1]), cor, rgb(mancha[0]))
     som = rgb(esc) if esc is not None else mix(1.0, cor, (.16, .15, .22, 1), 'MULTIPLY')
-    cor = mix(mm('MULTIPLY', aof, luz, True), som, cor)
+    sh = mm('MULTIPLY', aof, luz, True)
+    if CEL[0]: sh = mm('ADD', mm('MULTIPLY', mm('SUBTRACT', sh, CEL[0]-.05), 10, True), 0)   # sombra marcada, de desenho
+    cor = mix(sh, som, cor)
     if met: cor = mix(mm('MULTIPLY', mm('POWER', mm('MAXIMUM', dot(nr, tuple(V((-.3, -.75, .6)).normalized())), 0), 9), met, True), cor, rgb(quina if quina is not None else 0xffffff))
     if quina is not None: cor = mix(ed, cor, rgb(quina))
+    if pinta: at = N('ShaderNodeAttribute'); at.attribute_name = 'pin'; cor = mix(at.outputs['Alpha'], cor, mix(1.0, mix(.35, cor, (1, 1, 1, 1)), at.outputs['Color'], 'MULTIPLY') if pinta == 2 else at.outputs['Color'])
     gl = (0, 0, 0, 1)
+    if proj:   # desenho projetado (atributo 'prj' = u, v, quanto; ver heroi.projeta); proj = (imagem, brilho do que é azul aceso)
+        at = N('ShaderNodeAttribute'); at.attribute_name = 'prj'; sp = N('ShaderNodeSeparateXYZ'); L(at.outputs['Vector'], sp.inputs[0]); tx = N('ShaderNodeTexImage'); tx.image = proj[0]; tx.extension = 'EXTEND'; L(at.outputs['Vector'], tx.inputs[0]); oc = mm('ADD', .70, mm('MULTIPLY', aof, .30)); hs = N('ShaderNodeHueSaturation'); L(tx.outputs[0], hs.inputs['Color']); L(oc, hs.inputs['Value']); cor = mix(sp.outputs[2], cor, hs.outputs[0])
+        if proj[1]: sc = N('ShaderNodeSeparateColor'); L(tx.outputs[0], sc.inputs[0]); az = mm('MULTIPLY', mm('SUBTRACT', mm('SUBTRACT', sc.outputs[2], sc.outputs[0]), .22), 3.5, True); gl = mix(mm('MULTIPLY', mm('MULTIPLY', az, sp.outputs[2]), proj[1]), (0, 0, 0, 1), tx.outputs[0])
+    if tipo in ('mecha', 'cristal'):
+        at = N('ShaderNodeAttribute'); at.attribute_name = 'mec'; sp = N('ShaderNodeSeparateXYZ'); L(at.outputs['Vector'], sp.inputs[0]); t, sr, me_ = sp.outputs; rp = N('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].position = .04; e[0].color = rgb(esc); e[1].position = .97; e[1].color = rgb(quina); k = e.new(.42 if tipo == 'mecha' else .58); k.color = rgb(c)
+        if tipo == 'mecha':   # fio: raiz funda, meio na cor, ponta clara; beirada mais escura separa uma mecha da outra
+            L(mm('ADD', t, mm('MULTIPLY', mm('SUBTRACT', ns(esca*3, 3), .5), .35)), rp.inputs[0]); k = mm('MULTIPLY', mm('ADD', .70, mm('MULTIPLY', me_, .36)), mm('ADD', 1-var*.5, mm('MULTIPLY', sr, var))); k = mm('MULTIPLY', k, mm('ADD', .45, mm('MULTIPLY', ao.outputs['AO'], .55)))
+        else:   # cristal: cada face com o seu tom, quina acesa e ponta que brilha
+            L(mm('ADD', t, mm('MULTIPLY', mm('SUBTRACT', ns(7, 3), .5), .25)), rp.inputs[0]); k = mm('ADD', .62, mm('MULTIPLY', dot(ge.outputs['Normal'], tuple(V((-.35, -.55, .76)).normalized())), .55)); k = mm('MULTIPLY', mm('MAXIMUM', k, .22), mm('ADD', .5, mm('MULTIPLY', ao.outputs['AO'], .5)))
+        hs = N('ShaderNodeHueSaturation'); L(rp.outputs[0], hs.inputs['Color']); L(k, hs.inputs['Value']); cor = hs.outputs[0]
+        if tipo == 'cristal': cor = mix(mm('MULTIPLY', ed, .85), cor, rgb(quina)); gl = mix(mm('MULTIPLY', mm('POWER', t, 3), .30), (0, 0, 0, 1), rgb(quina))
     if tipo == 'lava' or glow:   # rachaduras acesas
         gc, ge_, gw = glow or (0xff5a10, 5, .05); vo = N('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = ge_; di = N('ShaderNodeMix'); di.data_type = 'VECTOR'; nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 5; L(co, nz.inputs['Vector'])
         i = [k for k in di.inputs if k.enabled]; i[0].default_value = .12; L(co, i[1]); L(nz.outputs['Color'], i[2]); L(next(o for o in di.outputs if o.enabled), vo.inputs['Vector']); f = mm('SUBTRACT', 1, mm('DIVIDE', vo.outputs['Distance'], gw), True); f = mm('MULTIPLY', mm('POWER', f, 1.6), mm('MULTIPLY', mm('SUBTRACT', ns(2.2, 2), .46), 9, True), True)
@@ -187,7 +204,18 @@ def poe(o, M):   # aplica uma matriz do autor
     return o
 def TM(p=(0, 0, 0), y=0, x=0, z=0, e=1): return Matrix.Translation(p)@Matrix.Rotation(math.radians(y), 4, 'Y')@Matrix.Rotation(math.radians(x), 4, 'X')@Matrix.Rotation(math.radians(z), 4, 'Z')@(Matrix.Scale(e, 4) if isinstance(e, (int, float)) else Matrix.Diagonal((*e, 1)))
 ESP = Matrix.Diagonal((-1, 1, 1, 1))
-def esp(o, nome=None): c = o.copy(); c.data = o.data.copy(); bpy.context.scene.collection.objects.link(c); c.name = nome or o.name+'_e'; poe(c, ESP); return c
+def esp(o, nome=None):
+    c = o.copy(); c.data = o.data.copy(); bpy.context.scene.collection.objects.link(c); c.name = nome or o.name+'_e'; poe(c, ESP); a = c.data.attributes.get('nrm')
+    if a:
+        for d in a.data: d.vector = (-d.vector[0], d.vector[1], d.vector[2])
+    return c
+def pinta(o, f):
+    """pinta nos pontos: f(ponto do autor, normal) -> (cor 0xRRGGBB, quanto 0..1) ou None (materiais com pinta=1)"""
+    a = o.data.attributes.get('pin') or o.data.attributes.new('pin', 'FLOAT_COLOR', 'POINT')
+    for i, v in enumerate(o.data.vertices):
+        q = f(a_(v.co), a_(v.normal))
+        a.data[i].color = (*rgb(q[0])[:3], q[1]) if q else (0, 0, 0, 0)
+    return o
 # ---------- modelo: esqueleto {osso: (pai, posição no mundo)} + partes com pesos
 class Chefe:
     def __init__(s, nome, J): s.nome, s.J, s.P = nome, J, []; s.seg = {}
@@ -216,14 +244,20 @@ class Chefe:
         elif callable(w): w2 = lambda p: {tr(k): x for k, x in w(V((-p.x, p.y, p.z))).items()}
         else: w2 = [tr(b) for b in w]
         return o, s.poe(e, w2)
-    def fecha(s, tam=1024, luz=512, q=84, prev=True, clipes=None, extra=None):
+    def fecha(s, tam=1024, luz=512, q=84, prev=True, clipes=None, extra=None, zoom=None):
         t0 = time.time(); base = 0; WT = []
         for o, w in s.P: WT += w
         for o, _ in s.P:
-            if o.data.uv_layers: 
-                while o.data.uv_layers: o.data.uv_layers.remove(o.data.uv_layers[0])
+            for u in [u.name for u in o.data.uv_layers if u.name != 'orig']: o.data.uv_layers.remove(o.data.uv_layers[u])   # 'orig' = UV da pintura do herói (heroi.py)
         o = junta([p[0] for p in s.P], s.nome); assert len(o.data.vertices) == len(WT), (len(o.data.vertices), len(WT))
-        mods(o, ('TRIANGULATE', {})); ativo(o); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=.004, area_weight=.0, scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')
+        mods(o, ('TRIANGULATE', {})); ativo(o); o.data.uv_layers.active = o.data.uv_layers.new(name='forno'); o.data.uv_layers['forno'].active_render = True; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=.004, area_weight=.0, scale_to_bounds=False); bpy.ops.object.mode_set(mode='OBJECT')
+        if zoom:   # zoom(centro, normal, material) -> aumento da pintura naquela parte (rosto)
+            uv = o.data.uv_layers['forno'].data
+            for f in o.data.polygons:
+                k = zoom(a_(f.center), a_(f.normal), o.data.materials[f.material_index].name)
+                if k != 1:
+                    for li in f.loop_indices: uv[li].uv = uv[li].uv*k
+            bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(margin=.004, rotate=True); bpy.ops.object.mode_set(mode='OBJECT')
         print(s.nome, 'tris', len(o.data.polygons), 'verts', len(o.data.vertices)); A = {}
         for k, t in (('COR', tam), ('LUZ', luz)):
             im = bpy.data.images.new(k, t, t); im.colorspace_settings.name = 'sRGB'
@@ -231,13 +265,13 @@ class Chefe:
                 n = m.node_tree; x = n.nodes.get('IMG') or n.nodes.new('ShaderNodeTexImage'); x.name = 'IMG'; x.image = im; n.nodes.active = x; out = next(y for y in n.nodes if y.type == 'OUTPUT_MATERIAL'); n.links.new(n.nodes[k].outputs[0], out.inputs[0])
             bpy.context.scene.cycles.samples = 5 if k == 'COR' else 1; bpy.ops.object.bake(type='EMIT', margin=6, use_clear=True); f = os.path.join(AQUI, 'tmp_%s_%s.jpg' % (s.nome, k)); sc = bpy.context.scene; sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = q if k == 'COR' else 72; im.save_render(f); A[k] = f
         print('pintura', round(time.time()-t0, 1), 's', [os.path.getsize(f) for f in A.values()]); s.exporta(o, WT, A, clipes, extra)
-        if prev: s.previa(o, A['COR'])
+        if prev: s.previa(o, A["COR"])
     def exporta(s, o, WT, A, clipes, extra):
         me = o.data; uv = me.uv_layers.active.data; nl = me.loops; bn = list(s.J); ix = {b: i for i, b in enumerate(bn)}; key, P, N, U, I, W, X = {}, [], [], [], [], [], []
-        cn = me.corner_normals
+        cn = me.corner_normals; nr = me.attributes.get('nrm')   # 'nrm' = normal escolhida (mechas usam a da superfície embaixo: luz lisa, sem facetas)
         for f in me.polygons:
             for li in f.loop_indices:
-                vi = nl[li].vertex_index; no = a_(cn[li].vector); u = uv[li].uv; k = (vi, round(u.x*4096), round(u.y*4096), round(no.x*6), round(no.y*6), round(no.z*6))
+                vi = nl[li].vertex_index; no = a_(cn[li].vector); no = V(nr.data[vi].vector) if nr and V(nr.data[vi].vector).length > .5 else no; u = uv[li].uv; k = (vi, round(u.x*4096), round(u.y*4096), round(no.x*6), round(no.y*6), round(no.z*6))
                 if k not in key:
                     key[k] = len(P)//3; p = a_(me.vertices[vi].co); P += [round(-p.x*1e4), round(p.y*1e4), round(-p.z*1e4)]; N += [round(-no.x*127), round(no.y*127), round(-no.z*127)]; U += [round(max(0, min(1, u.x))*65535), round(max(0, min(1, 1-u.y))*65535)]; L = list(WT[vi].items())+[(bn[0], 0)]*4; q = [round(x*255) for _, x in L[:4]]; q[0] += 255-sum(q); I += [ix[b] for b, _ in L[:4]]; W += q
                 X.append(key[k])

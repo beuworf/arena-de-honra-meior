@@ -29,6 +29,8 @@ const HU={
   noob:   {ve:.2, vz:.35,vp:.1, rt:[.55,.15],tm:0,tim:.25,bloq:0,  pocao:.2, pocaoP:.4, foge:.15,fogeP:.35,fogeS:3,ataque:.7, tri:.15,mix:0,kit:.03,corr:0, foco:0,bau:0,zah:0,  dist:4,mash:.4,mq:{B:.03,A:0,G:0,F:0,U:0,L:0,R:0,P:0,S:0,T:0}},
   mediano:{ve:.55,vz:.7, vp:.4, rt:[.35,.08],tm:0,tim:.12,bloq:.2, pocao:.3, pocaoP:.8, foge:.2, fogeP:.5, fogeS:4,ataque:.85,tri:0,  mix:1,kit:.25,corr:.4,foco:1,bau:1,zah:.5, dist:0,mash:.6,mqPac:90,mq:{B:.3,A:9,G:4,F:.5,U:.3,L:.5,R:0,P:0,S:1,T:0}},
   pro:    {ve:.9, vz:.95,vp:.75,rt:[.25,.05],tm:1,tim:.05,bloq:.5, pocao:.4, pocaoP:1,  foge:.25,fogeP:1,  fogeS:6,ataque:1,  tri:0,  mix:1,kit:1,  corr:1, foco:1,bau:1,zah:.95,dist:0,mash:.7,mq:{B:1,A:4.5,G:10,F:1,U:1,L:1,R:1,P:1,S:1,T:1}}};
+// flecha (25/12): Arqueiro que só desvia e atira: esquiva para longe quando encostam, para o direcional na hora do tiro (andando, a flecha sai para onde ele anda) e recua entre as rajadas
+HU.flecha={...HU.pro,mix:0,kit:0,dist:10,kite:1};
 P.estrategico.mq=HU.pro.mq;   // o estratégico joga o Maquinista como o pro
 for(const k in HU)P[k]=Object.assign({hum:1,esq:1,zona:1,pocao:1},HU[k],(window.LAB_HU||{})[k]||{});
 const RNG=[3,6,9,11];                  // classes que lutam de longe (Arqueiro, Mago, Necromante, Xamã); o Maquinista bate de chave e deixa as torretas atirarem
@@ -253,6 +255,7 @@ function think0(){const pf=ST.pf;clearIn();applyHolds();if(dead||scr!='play')ret
   // 6) luta
   if(gx===null&&q){const dx=q.x-p.x,dz=q.z-p.z,rg=RNG.includes(wi)&&(pf.mix||pf.hum);let want=rg?(pf.dist||(wi==9?5:wi==12?6:7)):1.6+(q.sz||1)*.4;if(wi==12&&!rg)want=Math.min(want,W[12].L.r-.8);   // chave do Maquinista (2,3 m): para dentro do alcance (antes ficava a 2,6–3,2 m dos grandes e errava)
     
+    if(pf.kite&&wi==3){J.x=J.z=0;const nr=E.filter(e=>e.hp>0&&!e.dorm&&d2(e.x,e.z,p.x,p.z)<4.5).length;if((nr>0||d<4.5)&&p.dcd<=0){mv(-dx-dz*.4,-dz+dx*.4);dodge();return}if(d>17){mv(dx,dz);nav(q.x,q.z,1)}else if(!AQ.length&&CD.sh>.03&&d<8)mv(-dx,-dz);p.f=Math.atan2(dx,dz);p.bl=.12;return}
     if(d>want+.6){mv(dx,dz);nav(q.x,q.z,1)}else if(rg&&pf.mix&&d<want-2.5)mv(-dx,-dz);else if(rg&&pf.mix)mv(-dz*.5,dx*.5);
     if((pf.hum?Math.random()<pf.zah:pf.zona)&&zoneAhead(J.x,J.z)){J.x=-J.x;J.z=-J.z}
     // vira para o alvo quando está parado (a mira do toque faz o resto)

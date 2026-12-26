@@ -1,5 +1,7 @@
 # Oto Andarilho (chefe final da fase 6, Muralha do Norte)
 
+> Desde a 1226a o jogo não usa mais estes modelos: Nicolau foi refeito no corpo padrão (`ferramentas/esculturas/`). Esta pasta fica como referência.
+
 Brutamontes do gelo. No jogo (desde 20/12/2026, ver "No jogo"): sem chifres, juba e barba carvão, ombreiras de ferro azulado, braço esquerdo de gelo, couro escuro e pele pálida.
 O `oto_andarilho.glb` desta pasta ainda é a versão antiga (juba branca, ombreiras em forma de chifre azul, gola dourada), usada como base.
 

@@ -134,12 +134,12 @@ class Hum(Chefe):
         return f
     def wcapa(s, p):
         v = max(0, min(1, (s.UA.y+.05-p.y)/(s.UA.y-.1))); e = sm(-.16, .16, p.x); a, h, l = (1-v)**1.4, 0, 0; h = sm(.25, .55, v)*(1-.55*sm(.6, 1, v)); l = sm(.55, 1, v)*.62; d = {'UpperChest': a, 'Chest': .35*math.exp(-((v-.3)/.15)**2), 'Hips': h, 'LeftUpperLeg': l*e*.75, 'RightUpperLeg': l*(1-e)*.75, 'LeftLowerLeg': l*e*.25, 'RightLowerLeg': l*(1-e)*.25}; return {k: x for k, x in d.items() if x > 0}
-    def manto(s, m, b=1, n=90, comp=.13, r=.030, seed=3, larg=.24, y=0, frente=True):
+    def manto(s, m, b=1, n=90, comp=.13, r=.030, seed=3, larg=.24, y=0, frente=True, corte=.75):
         """gola de pele em volta dos ombros"""
         rd = random.Random(seed); P = []
         for i in range(n):
             a = rd.uniform(0, 2*PI); f = math.cos(a); k = rd.uniform(.45, 1)
-            if not frente and f > .75: continue
+            if not frente and f > corte: continue
             p = V((math.sin(a)*larg*b*k, s.UA.y+.095*b-.10*b*k**2+y-(.05*b*max(0, f)*k), f*.150*b*k-.035)); P.append((p, (math.sin(a)*1.0, -.55, f*.8)))
         s.poe(pelos('manto', P, m, comp*b, r*b, seed=seed), lambda p: {'UpperChest': .62, ('Left' if p.x > 0 else 'Right')+'Shoulder': .38} if abs(p.x) > .07 else 'UpperChest' and {'UpperChest': 1})
     # ---- cabeças
