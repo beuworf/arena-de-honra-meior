@@ -49,6 +49,9 @@ Se o zip só subir depois de 21/12, todas as datas abaixo andam junto.
 | 12 a 16/01 | r/indiegames ou r/IndieGaming | Só com o trailer novo pronto | `trailer-roteiro.md` |
 | seg 18/01 | Chat com o líder | Dono cola os números do painel; o líder compara e faz o plano de fevereiro | |
 
+TikTok (@beuworf5) e YouTube (@Beuworf) têm calendário próprio, um vídeo por dia: `redes/semana-1.md`
+(agente `redes-sociais`).
+
 Os dias de semana foram escolhidos para não cair em cima de Natal e Ano-Novo. Onde está "rede social
 do dono", falta saber quais contas ele tem (X, Bluesky, TikTok, YouTube, Instagram). Sem conta, essa
 linha sai do plano; não vale criar conta só para isso neste mês.

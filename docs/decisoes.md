@@ -17,6 +17,10 @@ decide e conta ao dono no relatório; [dono] espera o "pode" do dono.
 - [dono] Nicolau (20/12): o dono escolheu mudar o estilo. O lider-de-design fez o "andarilho do gelo" (sem chifres, juba e barba cor de carvão, ombreiras de ferro, aço no lugar do ouro, panos azul-ardósia). Crédito ao ～ 轩 (Xuan) nos créditos do jogo e da página, sem citar nenhum personagem de outro jogo. Desfazer: voltar o oto.json pela cópia em ferramentas/oto-andarilho/oto_andarilho.glb.
 - [dono] Dificuldades (20/12): Fácil = o jogador sozinho que não sabe jogar passa bem das fases, sem BOTs no mestre; Normal = curva de habilidade mais exigente, ainda focada na diversão; Difícil = desafiador para quem busca desafio, mas possível de passar. Está no `docs/balanceamento-plano.md` §1. Desfazer: o dono muda a definição.
 
+## 2026-12-27
+- [dono] Criado o agente `redes-sociais` para o TikTok @beuworf5 e o YouTube @Beuworf. YouTube com acesso total; no TikTok ele pode apagar os vídeos que não são do jogo. Motivo: pedido do dono. Desfazer: apagar `.claude/agents/redes-sociais.md`.
+- [dono] Primeira semana: 7 vídeos verticais, português no TikTok e inglês no YouTube (`itch/divulgacao/redes/semana-1.md`).
+
 ## Ideias recusadas
 
 | Ideia | Motivo | Data |
