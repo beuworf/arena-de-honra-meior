@@ -21,7 +21,8 @@ O **@beuworf** do TikTok (sem o 5) é de outra pessoa. Nunca use nem marque esse
 
 - **YouTube: acesso total.** Com a conta conectada, publicar, agendar, trocar título, descrição, capa,
   hashtags, playlist e vídeo relacionado, sem pedir "pode" para cada vídeo.
-- **TikTok: pode apagar os vídeos que não são do jogo**, e deixar só os do Fall With Honor.
+- **TikTok: deixar privados os vídeos que não são do jogo**, e no perfil só os do Fall With Honor. O dono primeiro
+  autorizou apagar e depois preferiu privar: não apague.
 - **TikTok, publicar:** o dono aprova cada vídeo antes.
 
 Limites, mesmo com essas autorizações:

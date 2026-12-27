@@ -505,6 +505,10 @@ html,body{font-family:var(--fb)}
 .cb.on .awl{color:#5a3a12!important;opacity:1}
 @media (prefers-reduced-motion:reduce){.mi:active,.bf:active,.btn:active,.bk:active{transform:none}}
 #pvol{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--bone,#eee3cc)}#pvol .btn{min-width:38px;padding:6px 10px;cursor:pointer}#pvol #pvn{min-width:42px;font-variant-numeric:tabular-nums}#pvol .pvt{font-weight:700;font-size:14px}
+/* iPhone: campo com letra menor que 16px faz o Safari ampliar a página inteira ao digitar, e dentro do itch o jogo não consegue desfazer */
+@media (pointer:coarse){#mnm,#lnm,#svt,#bcfg select{font-size:16px!important}}
+/* dentro de outro site, os menus deixam usar a pinça para desfazer um zoom que tenha ficado preso */
+html.pz,html.pz body{touch-action:pan-x pan-y pinch-zoom}
 </style>
 <style>
 /* ═══════════ BOTÕES DE IDIOMA (tela inicial) ═══════════ */
@@ -526,7 +530,7 @@ html,body{font-family:var(--fb)}
 // então as conquistas sumiam a cada atualização. A página save.html em beuworf.github.io (sempre o mesmo endereço) guarda uma
 // cópia das chaves arena_*: ao abrir, o jogo junta as duas cópias antes de começar (espera no máximo 3 s) e depois manda cada mudança para lá.
 (function(){
-  var U=window.ARENA_SAVE_URL||'https://beuworf.github.io/arena-de-honra-meior/save.html',O=null,ls=null,q=[],done=0,fr=null,id=0,cb={},pend={},rem=null,asked=0,ft=0,stl=0;
+  var U=window.ARENA_SAVE_URL||'https://beuworf.github.io/arena-de-honra-meior/save.html',O=null,ls=null,q=[],done=0,fr=null,id=0,cb={},pend={},rem=null,asked=0,ft=0,old={},tent=0;
   try{O=new URL(U,location.href).origin;ls=window.localStorage}catch(e){}
   function go(){if(done)return;done=1;var f;while(f=q.shift())f()}
   window.__svRun=function(f){if(done)f();else q.push(f)};window.__svMrg=function(k,a,b){return mrg(k,a,b)};
@@ -535,33 +539,53 @@ html,body{font-family:var(--fb)}
   function K(k){return typeof k=='string'&&k.indexOf('arena_')==0&&k.indexOf('arena__')!=0}
   try{pend=JSON.parse(oGet.call(ls,'arena__svq')||'{}')||{}}catch(e){pend={}}
   function keep(){try{oSet.call(ls,'arena__svq',JSON.stringify(pend))}catch(e){}}
-  // conquistas e recordes só aumentam: as duas cópias são somadas (mesma regra da save.html)
+  // conquistas, recordes e maestria só aumentam: as duas cópias são somadas (mesma regra da save.html)
+  var ADD={arena_ach:1,arena_rec:1,arena_mst:1};
   function mx(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b){var x=o[k],y=b[k];o[k]=typeof x=='number'&&typeof y=='number'?Math.max(x,y):typeof x=='boolean'||typeof y=='boolean'?!!(x||y):y===undefined?x:y}return o}
-  function mrg(k,a,b){if(a==null)return b;if(b==null)return a;if(k!='arena_ach'&&k!='arena_rec')return b;var A,B;try{A=JSON.parse(a);B=JSON.parse(b)}catch(e){return b}
-    if(!A||!B||typeof A!='object'||typeof B!='object')return b;var o=mx(A,B);if(k=='arena_ach')['u','st','cl','rc','bw'].forEach(function(f){o[f]=mx(A[f]||{},B[f]||{})});return JSON.stringify(o)}
+  // mesmo conteúdo com as chaves em outra ordem conta como igual
+  function cn(o){return o&&typeof o=='object'?'{'+Object.keys(o).sort().map(function(k){return k+':'+cn(o[k])}).join()+'}':JSON.stringify(o)}
+  function mrg(k,a,b){if(a==null)return b;if(b==null)return a;if(!ADD[k])return b;var A,B,o;try{A=JSON.parse(a);B=JSON.parse(b)}catch(e){return b}
+    if(!A||!B||typeof A!='object'||typeof B!='object')return b;
+    if(k=='arena_mst'){o={};for(var f in A)o[f]=A[f];for(f in B)o[f]=B[f];['xr','xc'].forEach(function(f){o[f]=mx(A[f]||{},B[f]||{})});['br','bc'].forEach(function(f){var x=A[f]||{},y=B[f]||{},r={},i;for(i in x)r[i]=x[i];for(i in y)r[i]=mx(x[i]||{},y[i]||{});o[f]=r})}
+    else{o=mx(A,B);if(k=='arena_ach')['u','st','cl','rc','bw'].forEach(function(f){o[f]=mx(A[f]||{},B[f]||{})})}
+    var c=cn(o);return c==cn(B)?b:c==cn(A)?a:JSON.stringify(o)}
   function send(op,v,f){var i=++id;if(f)cb[i]=f;try{fr.contentWindow.postMessage({arenaSave:1,op:op,id:i,v:v},O)}catch(e){}}
   function flush(){ft=0;if(!rem)return;var v={},n=0,k;for(k in pend){v[k]=oGet.call(ls,k);n++}if(!n)return;
     send('set',v,function(r){if(!r.ok)return;for(var k in v)if(oGet.call(ls,k)===v[k])delete pend[k];keep()})}
-  // depois de uma resposta atrasada o jogo tem na memória a cópia velha: até recarregar, só conquistas e recordes (que se somam) são enviados
-  function dirty(k){if(!K(k)||stl&&k!='arena_ach'&&k!='arena_rec')return;pend[k]=1;keep();if(rem&&!ft)ft=setTimeout(flush,300)}
-  SP.setItem=function(k,v){oSet.call(this,k,v);if(this===ls)dirty(k)};SP.removeItem=function(k){oRem.call(this,k);if(this===ls)dirty(k)};
+  // depois de uma resposta atrasada o jogo tem na memória a cópia velha das chaves em old: até recarregar, o que ele grava nelas
+  // não passa por cima do recuperado (conquistas, recordes e maestria são somados); as outras chaves seguem normais
+  function dirty(k){if(!K(k))return;pend[k]=1;keep();if(rem&&!ft)ft=setTimeout(flush,300)}
+  SP.setItem=function(k,v){if(this===ls&&old[k]){if(!ADD[k])return;v=mrg(k,String(v),oGet.call(ls,k))}oSet.call(this,k,v);if(this===ls)dirty(k)};SP.removeItem=function(k){if(this===ls&&old[k])return;oRem.call(this,k);if(this===ls)dirty(k)};
   // junta: o que só existe de um lado vale; o que mudou aqui e ainda não foi enviado vale o daqui (menos num endereço novo,
   // em que o jogo só gravou o padrão); senão vale o da cópia fixa
   function sync(R){var ks={},k,i,ch=0,nw=!oGet.call(ls,'arena__svok');for(k in R)ks[k]=1;for(i=0;i<ls.length;i++){k=ls.key(i);ks[k]=1}
-    for(k in ks){if(!K(k))continue;var l=oGet.call(ls,k),r=k in R?R[k]:null,v=k=='arena_ach'||k=='arena_rec'?mrg(k,r,l):pend[k]&&!nw||r==null?l:r;
-      if(v!==l){ch=1;if(v==null)oRem.call(ls,k);else oSet.call(ls,k,v)}if(v!==r)pend[k]=1}
+    for(k in ks){if(!K(k))continue;var l=oGet.call(ls,k),r=k in R?R[k]:null,v=ADD[k]?mrg(k,r,l):pend[k]&&!nw||r==null?l:r;
+      if(v!==l){ch=1;if(done)old[k]=1;if(v==null)oRem.call(ls,k);else oSet.call(ls,k,v)}if(v!==r)pend[k]=1}
     rem=R;try{oSet.call(ls,'arena__svok','1')}catch(e){}keep();flush();return ch}
   function onGet(d){if(d.deny||d.err||!d.v||typeof d.v!='object'){go();return}var ch=sync(d.v);if(!done){clearTimeout(to);go();return}
     // resposta atrasada: recarrega uma vez (quando estiver no menu) para o jogo ler o progresso recuperado
-    if(ch){stl=1;rl()}}
-  function rl(){var s=window.__arenaScr&&window.__arenaScr();if(s!='menu'){setTimeout(rl,2000);return}try{if(Date.now()-(+sessionStorage.getItem('arena__svr')||0)<60000)return;sessionStorage.setItem('arena__svr',String(Date.now()))}catch(e){return}location.reload()}
+    if(ch)rl()}
+  function rl(){var s=window.__arenaScr&&window.__arenaScr();if(s!='menu'){setTimeout(rl,2000);return}try{if(Date.now()-(+sessionStorage.getItem('arena__svr')||0)<60000){old={};return}sessionStorage.setItem('arena__svr',String(Date.now()))}catch(e){old={};return}location.reload()}
   addEventListener('message',function(e){var d=e.data;if(e.origin!==O||!fr||e.source!==fr.contentWindow||!d||d.arenaSave!==1)return;
     if(d.ready){if(!asked){asked=1;send('get',null,onGet)}return}var f=cb[d.id];delete cb[d.id];if(f)f(d)});
   addEventListener('visibilitychange',function(){if(document.visibilityState=='hidden')flush()});addEventListener('pagehide',flush);
-  window.__svSt=function(){return{done:done,asked:asked,rem:!!rem,pend:pend,stl:stl}};
-  var to=setTimeout(go,3000);
+  // Brave e Safari podem apagar o que um jogo embutido salva. Este botão abre a save.html numa aba própria, onde o que é salvo fica:
+  // ela junta as duas cópias (vão no # do endereço, que não é enviado a servidor nenhum) e devolve o resultado.
+  var pw=null;
+  window.__svAba=function(f){var o={},k,i;for(i=0;i<ls.length;i++){k=ls.key(i);if(K(k)&&!/_(bc|errs|rj|qa|lpk)$/.test(k))o[k]=oGet.call(ls,k)}
+    pw=[window.open(U+'#j='+encodeURIComponent(JSON.stringify({v:o,l:document.documentElement.lang||'pt'})),'arenasave'),f];return !!pw[0]};
+  addEventListener('message',function(e){var d=e.data,ch=0,k;if(!pw||e.source!==pw[0]||e.origin!==O||!d||d.arenaSave!==2||!d.v)return;var f=pw[1];pw=null;
+    for(k in d.v)if(K(k)&&typeof d.v[k]=='string'){var l=oGet.call(ls,k),v=mrg(k,l,d.v[k]);if(v!==l){ch=1;oSet.call(ls,k,v);pend[k]=1}}keep();flush();f(ch)});
+  window.__svSt=function(){return{done:done,asked:asked,rem:!!rem,pend:pend,old:old}};
+  // endereço novo (zip atualizado): vale esperar mais, porque o progresso só existe na cópia fixa
+  var nv=0;try{nv=!oGet.call(ls,'arena__svok')}catch(e){}
+  // com a página pesada a resposta pode já ter chegado e estar na fila: por isso o go vai para o fim dela
+  var to=setTimeout(function(){setTimeout(go,60)},nv?9000:3000);
+  if(nv)setTimeout(function(){if(done)return;var d=document.createElement('div'),T={pt:'Procurando seu progresso…',es:'Buscando tu progreso…',ja:'進行状況を確認中…',ru:'Ищем ваш прогресс…',zh:'正在查找你的进度…'};d.className='notr';d.textContent=T[(navigator.language||'').slice(0,2)]||'Looking for your progress…';
+    d.style.cssText='position:fixed;left:50%;bottom:14%;transform:translateX(-50%);z-index:99;padding:8px 16px;background:#17171b;color:#f0e2c0;font:600 15px sans-serif;border:2px solid #966a22';document.body.appendChild(d);q.push(function(){d.remove()})},1500);
   fr=document.createElement('iframe');fr.src=U;fr.title='saves';fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');fr.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';
-  fr.addEventListener('load',function(){setTimeout(function(){if(!asked){clearTimeout(to);go()}},500)});
+  // sem conexão com a cópia fixa: o jogo começa e tenta de novo mais 5 vezes, uma a cada 20 s
+  fr.addEventListener('load',function(){setTimeout(function(){if(asked)return;clearTimeout(to);go();if(tent++<5)setTimeout(function(){if(!asked)fr.src=U},20000)},500)});
   (document.body||document.head||document.documentElement).appendChild(fr);
 })();
 </script>
@@ -698,7 +722,7 @@ try{const sx=(JSON.parse(localStorage.getItem('arena_set')||'{}').sx|0)?'f':'m',
 <div id="cls"><div id="ct"></div><div id="sxr" class="row" style="margin-bottom:10px"></div><div id="cc"></div><div id="bk" class="bk">◀ Voltar</div></div>
 <div id="els"><button data-e="0">🔥</button><button data-e="1">❄️</button><button data-e="2">🌑</button><button data-e="3">🌀</button></div>
 <!-- ═══ CARTÃO DO CHEFE, MENU INICIAL, CONFIGURAÇÕES, CRÉDITOS e BESTIÁRIO ═══ -->
-<div id="bcard" class="notr" aria-live="polite"></div><div id="menu"><div id="fsb" title="Tela cheia">⛶<span>Tela cheia</span></div><div id="fsh"><b>Tela cheia no iPhone</b><p>O Safari do iPhone não deixa sites entrarem em tela cheia sozinhos. Para jogar sem as barras do navegador:</p><ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta ↑) na barra do Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Abra o jogo pelo ícone <b>Fall With Honor</b> que vai aparecer.</li></ol><div class="mi" id="fshx" style="padding:8px 22px">Entendi</div></div><div id="mt" class="notr" aria-label="Fall With Honor"><svg viewBox="0 0 460 190" width="390" height="161" role="img" aria-label="Fall With Honor"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff2a8"/><stop offset="48%" stop-color="#f2b238"/><stop offset="100%" stop-color="#9e5b10"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3f6fa"/><stop offset="52%" stop-color="#a6aeb9"/><stop offset="100%" stop-color="#5a616c"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2b30"/><stop offset="100%" stop-color="#17171b"/></linearGradient></defs><path d="M72 13 H388 L400 70 L434 88 L424 160 L384 177 H76 L36 160 L26 88 L60 70 Z" fill="url(#pg)" stroke="#0b0b0e" stroke-width="9" stroke-linejoin="round"/><path d="M77 20 H383 L394 73 L427 91 L418 155 L380 170 H80 L42 155 L33 91 L66 73 Z" fill="none" stroke="#5c5750" stroke-width="2" stroke-linejoin="round"/><text x="230" y="62" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" stroke="#111114" stroke-linejoin="round" paint-order="stroke fill" font-size="37" letter-spacing="3" fill="url(#sg)" stroke-width="6">FALL WITH</text><polygon points="92,80 216,77 216,83" fill="#ebb03a" stroke="#0d0d10" stroke-width="1.3"/><polygon points="368,80 244,77 244,83" fill="#ebb03a" stroke="#0d0d10" stroke-width="1.3"/><path d="M230 71 L239 80 L230 89 L221 80 Z" fill="#a3301f" stroke="#0d0d10" stroke-width="1.8"/><text x="230" y="149" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" stroke="#111114" stroke-linejoin="round" paint-order="stroke fill" font-size="76" letter-spacing="2" fill="url(#ag)" stroke-width="8.5">HONOR</text></svg></div><input id="mnm" maxlength="10" placeholder="Seu apelido" autocomplete="off" spellcheck="false"><div id="ver" style="font-size:11px;opacity:.55;margin:-6px 0 6px">versão 26/12 · inimigos reagem melhor aos golpes, voam e caem de vários jeitos</div><div id="lng"></div><div id="lpk"></div><input type="file" id="lpf" accept=".json,application/json" style="display:none"><div id="mb"></div><div id="mf"></div><div id="mrec"></div></div>
+<div id="bcard" class="notr" aria-live="polite"></div><div id="menu"><div id="fsb" title="Tela cheia">⛶<span>Tela cheia</span></div><div id="fsh"><b>Tela cheia no iPhone</b><p>O Safari do iPhone não deixa sites entrarem em tela cheia sozinhos. Para jogar sem as barras do navegador:</p><ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta ↑) na barra do Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Abra o jogo pelo ícone <b>Fall With Honor</b> que vai aparecer.</li></ol><div class="mi" id="fshx" style="padding:8px 22px">Entendi</div></div><div id="mt" class="notr" aria-label="Fall With Honor"><svg viewBox="0 0 460 190" width="390" height="161" role="img" aria-label="Fall With Honor"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff2a8"/><stop offset="48%" stop-color="#f2b238"/><stop offset="100%" stop-color="#9e5b10"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3f6fa"/><stop offset="52%" stop-color="#a6aeb9"/><stop offset="100%" stop-color="#5a616c"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2b30"/><stop offset="100%" stop-color="#17171b"/></linearGradient></defs><path d="M72 13 H388 L400 70 L434 88 L424 160 L384 177 H76 L36 160 L26 88 L60 70 Z" fill="url(#pg)" stroke="#0b0b0e" stroke-width="9" stroke-linejoin="round"/><path d="M77 20 H383 L394 73 L427 91 L418 155 L380 170 H80 L42 155 L33 91 L66 73 Z" fill="none" stroke="#5c5750" stroke-width="2" stroke-linejoin="round"/><text x="230" y="62" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" stroke="#111114" stroke-linejoin="round" paint-order="stroke fill" font-size="37" letter-spacing="3" fill="url(#sg)" stroke-width="6">FALL WITH</text><polygon points="92,80 216,77 216,83" fill="#ebb03a" stroke="#0d0d10" stroke-width="1.3"/><polygon points="368,80 244,77 244,83" fill="#ebb03a" stroke="#0d0d10" stroke-width="1.3"/><path d="M230 71 L239 80 L230 89 L221 80 Z" fill="#a3301f" stroke="#0d0d10" stroke-width="1.8"/><text x="230" y="149" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" stroke="#111114" stroke-linejoin="round" paint-order="stroke fill" font-size="76" letter-spacing="2" fill="url(#ag)" stroke-width="8.5">HONOR</text></svg></div><input id="mnm" maxlength="10" placeholder="Seu apelido" autocomplete="off" spellcheck="false"><div id="ver" style="font-size:11px;opacity:.55;margin:-6px 0 6px">versão 27/12 · progresso protegido nas atualizações e menos travadas no celular</div><div id="lng"></div><div id="lpk"></div><input type="file" id="lpf" accept=".json,application/json" style="display:none"><div id="mb"></div><div id="mf"></div><div id="mrec"></div></div>
 <div id="lkp"></div><div id="set"><div id="mt2">Configurações</div><div id="sc"></div><div class="bk" id="sbk" style="display:block">◀ Voltar</div></div><div id="crd"><div id="mt3">Créditos</div><div class="cr">
 <p><b>Fall With Honor</b><br>criado por <b>beuworf</b></p>
 <p><b>Modelos 3D e animações</b> (CC0, domínio público)</p>
@@ -996,7 +1020,7 @@ var NPH=8;
 // modelos do Jack Geisel: só baixados quando a run chega ao Castelo ou ao Pico (≈4 MB)
 function vrLoad(){if(EMD.vrl)return;if(!EMD.one){EMD.vrw=1;return}EMD.vrl=1;EMH.hum_m=1.85;EMH.hum_u=2.3;chPre('F6u');chPre('F6');EMD.one('hum_m').catch(()=>{});EMD.one('hum_u').catch(()=>{})}
 // aplica a paleta de cores da fase n (céu, névoa, chão) e começa a baixar os chefes das fases finais
-function pal(n){qaPal();estNew();if(n%NPH>=5&&typeof otoLoad=='function')otoLoad();if(n%NPH>=6&&typeof vrLoad=='function')vrLoad();if(typeof chFase=='function')setTimeout(()=>chFase(n%NPH),1500);const c=PAL[n%NPH];S.background.setHex(c[0]);S.fog.color.setHex(c[0]);GM.color.setHex(c[1]);LM1.color.setHex(c[2]);LM2.color.setHex(c[3]);LM3.color.setHex(c[4]);HL.groundColor.setHex(c[5]);if(typeof TFM!='undefined')TFM.color.setHex(c[4]);if(typeof THM!='undefined'&&THM)setTheme(n%NPH);try{wxApply(n)}catch(e){console.warn(e)}if(typeof SKYD!='undefined')skyCol()}
+function pal(n){qaPal();estNew();if(n%NPH>=5&&typeof otoLoad=='function')otoLoad();if(n%NPH>=6&&typeof vrLoad=='function')vrLoad();if(typeof chFase=='function')setTimeout(()=>chFase(n%NPH),1500);setTimeout(()=>{wrmCena();if(wi==9)wrmDs()},60);const c=PAL[n%NPH];S.background.setHex(c[0]);S.fog.color.setHex(c[0]);GM.color.setHex(c[1]);LM1.color.setHex(c[2]);LM2.color.setHex(c[3]);LM3.color.setHex(c[4]);HL.groundColor.setHex(c[5]);if(typeof TFM!='undefined')TFM.color.setHex(c[4]);if(typeof THM!='undefined'&&THM)setTheme(n%NPH);try{wxApply(n)}catch(e){console.warn(e)}if(typeof SKYD!='undefined')skyCol()}
 
 // ╔════════════════════════════════════════════════════════════════════════════════════════════════════
 // ║ §03 CLIMA (WX): chuva, neve, tempestade e poeira por fase
@@ -3452,12 +3476,14 @@ function pxGear(tx,n){const c=tx.image,x=c.getContext('2d'),w=c.width/n,h=c.heig
 // efeito do Maquinista: 0 faíscas prateadas pequenas, 1 explosão prateada com engrenagens (montar/melhorar), 2 explosão grande (destruir/quebrar)
 function mqFx(x,y,z,k){if(k==0)pxFx('hs-mq-48',x,y,z,1.1,20);else if(k==1)pxFx('x-mq-48',x,y,z,2.4,16);else pxFx('x-mq-64',x,y,z,3.4,16)}
 function pxFrames(t,n){const fr=[];for(let i=0;i<n;i++){const c=i?t.clone():t;c.magFilter=c.minFilter=THREE.NearestFilter;c.generateMipmaps=false;c.repeat.set(1/n,1);c.offset.set(i/n,0);c.needsUpdate=true;fr.push(c)}return fr}
+// os quadros de uma folha são cópias só para mudar o recorte: todos usam a mesma textura na placa de vídeo (antes a folha inteira subia uma vez por quadro)
+function pxShare(fr){fr.sh=1;R.initTexture(fr[0]);const a=R.properties.get(fr[0]);for(let i=1;i<fr.length;i++){const b=R.properties.get(fr[i]);if(!b.__webglInit){b.__webglInit=true;b.__webglTexture=a.__webglTexture;b.__version=fr[i].version}}}
 function pxHue(img,dg,sm=1,lm=1){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data,h0=dg/360;
   for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i]/255,g=a[i+1]/255,b=a[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l0=(mx+mn)/2;if(mx===mn){if(lm!==1){a[i]=a[i+1]=a[i+2]=Math.min(255,a[i]*lm)}continue}const dd=mx-mn,sa=Math.min(1,(l0>.5?dd/(2-mx-mn):dd/(mx+mn))*sm),l=Math.min(1,l0*lm);let h=mx===r?(g-b)/dd+(g<b?6:0):mx===g?(b-r)/dd+2:(r-g)/dd+4;h=(h/6+h0+1)%1;
     const q=l<.5?l*(1+sa):l+sa-l*sa,pp=2*l-q,f=u=>{u=(u+1)%1;return u<1/6?pp+(q-pp)*6*u:u<.5?q:u<2/3?pp+(q-pp)*(2/3-u)*6:pp};a[i]=f(h+1/3)*255;a[i+1]=f(h)*255;a[i+2]=f(h-1/3)*255}
   x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);return t}
 (function(){const L=new THREE.TextureLoader();for(const k in PXN)L.load('efeitos/pixel/'+k+'.png',t=>{const n=PXN[k];PXF[k]=pxFrames(t,n);for(const v in PXV)if(PXV[v][0]===k)try{PXN[v]=n;const ht=pxHue(t.image,PXV[v][1],PXV[v][2],PXV[v][3]);if(PXV[v][4])pxGear(ht,n);PXF[v]=pxFrames(ht,n)}catch(e){}},undefined,()=>{})})();
-function pxFx(k,x,y,z,sz=1.8,fps=18,col,rot){if(!FXV)return;{const al=PXALT[k];if(al){const k2=al[Math.random()*al.length|0];if(PXF[k2])k=k2}}const fr=PXF[k];if(!fr)return;if(PXA.length>=72){const o=PXA.shift();S.remove(o.s);PXP.push(o.s)}
+function pxFx(k,x,y,z,sz=1.8,fps=18,col,rot){if(!FXV)return;{const al=PXALT[k];if(al){const k2=al[Math.random()*al.length|0];if(PXF[k2])k=k2}}const fr=PXF[k];if(!fr)return;if(!fr.sh)pxShare(fr);if(PXA.length>=72){const o=PXA.shift();S.remove(o.s);PXP.push(o.s)}
   const s=PXP.pop()||new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthWrite:false}));const m=s.material;m.map=fr[0];m.color.setHex(col||0xffffff);m.rotation=rot||0;m.opacity=1;s.position.set(x,y,z);s.scale.setScalar(sz);s.renderOrder=3;S.add(s);PXA.push({s,fr,t:0,fps,fd:k.startsWith('explosion')})}
 // por quadro: troca o quadro dos sprites; com fd (explosões) a fumaça do fim fica transparente para não esconder quem está dentro
 function pxUpd(dt){for(let i=PXA.length-1;i>=0;i--){const o=PXA[i];o.t+=dt;const f=Math.floor(o.t*o.fps);if(f>=o.fr.length){PXA.splice(i,1);S.remove(o.s);PXP.push(o.s);continue}if(o.s.material.map!==o.fr[f])o.s.material.map=o.fr[f];if(o.fd){const k=o.t*o.fps/o.fr.length;o.s.material.opacity=k<.25?1:Math.max(.08,1-2.1*(k-.25))}}}
@@ -4777,7 +4803,13 @@ const KNM={Delete:'Delete',Space:'Espaço',ShiftLeft:'Shift',ShiftRight:'Shift d
 // ---- Código de save (09/12): copia o progresso (conquistas, recordes, desbloqueios, aparência, BOTs e configurações) num texto.
 // Colado em outro aparelho ou navegador, conquistas e recordes se somam ao que já existe; o resto é trocado. Sem servidor e sem senha.
 // Ficam de fora as chaves internas (arena__*), o registro de erros, o aviso de travamento, a reconexão e o pacote de idioma.
-const SVX={arena_errs:1,arena_rj:1,arena_bc:1,arena_lpk:1,arena_qa:1},SVDEV=['ql','qa','nb','res','sh','gr','wx','p1','ol','fx','cj'],SVC={m:'',code:'',msg:''};
+const SVX={arena_errs:1,arena_rj:1,arena_bc:1,arena_lpk:1,arena_qa:1},SVDEV=['ql','qa','nb','res','sh','gr','wx','p1','ol','fx','cj'],SVC={m:'',code:'',msg:'',ab:''};
+// Brave e Safari (todo navegador de iPhone é Safari por dentro) podem apagar o que um jogo embutido em outro site salva
+const SVEF=self!==top&&(!!navigator.brave||/^Apple/.test(navigator.vendor||''))?1:0;
+// guarda ou recupera o progresso numa aba própria (ver __svAba); precisa ser no click, senão o Safari bloqueia a aba
+function svAba(){if(!window.__svAba)return;saveSet();const ok=window.__svAba(ch=>{if(ch){window.__svLock=1;location.reload()}else{SVC.ab='Progresso guardado.';if(scr=='set')setUI();else toast('Progresso guardado.')}});
+  if(!ok){SVC.ab='O navegador bloqueou a aba. Libere pop-ups para este jogo ou use o código de save.';if(scr=='set')setUI();else toast(SVC.ab)}}
+addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#svab,#svmn'))svAba()});
 function svHash(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
 function svExp(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('arena_')==0&&k.indexOf('arena__')!=0&&!SVX[k])o[k.slice(6)]=localStorage.getItem(k)}}catch(e){}
   const j=JSON.stringify({v:1,d:o}),b=btoa(unescape(encodeURIComponent(j)));return 'ARENA1-'+b+'-'+svHash(j)}
@@ -4787,14 +4819,14 @@ function svRead(c){c=String(c||'').replace(/\s+/g,'');const m=c.match(/^ARENA1-(
     const d={};for(const k in o.d)if(/^[a-z0-9_]+$/.test(k)&&k[0]!='_'&&!SVX['arena_'+k]&&typeof o.d[k]=='string')d['arena_'+k]=o.d[k];return d}catch(e){return null}}
 function svImp(c){const d=svRead(c);if(!d)return 0;const mg=window.__svMrg;
   for(const k in d){let v=d[k];const l=localStorage.getItem(k);
-    if(k=='arena_ach'||k=='arena_rec')v=mg?mg(k,l,v):v;
-    else if(k=='arena_mst'&&l)try{const A=JSON.parse(l),B=JSON.parse(v);for(const f of['xr','xc']){const o=Object.assign({},A[f]||{});for(const i in B[f]||{})o[i]=Math.max(+o[i]||0,+B[f][i]||0);B[f]=o}for(const f of['br','bc']){const o=JSON.parse(JSON.stringify(A[f]||{}));for(const i in B[f]||{}){o[i]=o[i]||{};for(const c in B[f][i])o[i][c]=Math.max(o[i][c]|0,B[f][i][c]|0)}B[f]=o}v=JSON.stringify(B)}catch(e){}
+    if(k=='arena_ach'||k=='arena_rec'||k=='arena_mst')v=mg?mg(k,l,v):v;
     // idioma e configurações gráficas e de toque são do aparelho: ficam as daqui
     else if(k=='arena_lang'&&l)continue;
     else if(k=='arena_set'&&l)try{const A=JSON.parse(l),B=JSON.parse(v);for(const f of SVDEV)if(f in A)B[f]=A[f];else delete B[f];v=JSON.stringify(B)}catch(e){}
     try{localStorage.setItem(k,v)}catch(e){}}
   return 1}
 function svUI(){let h='<div class="row"><b>Código de save</b><span class="btn" data-svc="c">Copiar código</span><span class="btn" data-svc="p">Colar código</span><span style="font-size:12px;opacity:.8">leva conquistas, desbloqueios e configurações para outro aparelho ou navegador</span></div>';
+  if(window.__svAba)h+='<div class="row"><b>Progresso</b><span class="btn" id="svab">Guardar ou recuperar</span><span style="font-size:12px;opacity:.8">'+(SVC.ab||(SVEF?'este navegador pode apagar o progresso de jogos embutidos: use este botão antes de sair e ao voltar':window.__svSt().rem?'seu progresso já fica guardado sozinho, mesmo quando o jogo é atualizado':'sem conexão com a cópia do progresso: use este botão antes de sair'))+'</span></div>';
   if(SVC.m)h+='<div class="row" style="flex-direction:column;align-items:stretch;width:min(520px,92vw)"><textarea id="svt" rows="4" spellcheck="false" autocomplete="off" style="width:100%;box-sizing:border-box;font:12px monospace;word-break:break-all;background:rgba(20,21,26,.9);color:var(--ink);border:1.5px solid var(--ink-border);border-radius:8px;padding:6px"'+(SVC.m=='c'?' readonly':'')+'></textarea>'
     +'<div class="row">'+(SVC.m=='p'?'<span class="btn" data-svc="l">Carregar</span>':'')+'<span class="btn" data-svc="x">Fechar</span></div>'+(SVC.msg?'<div class="row" id="svm" style="font-size:12px">'+SVC.msg+'</div>':'')+'</div>';
   return h}
@@ -7851,7 +7883,8 @@ const REC=(()=>{try{return JSON.parse(localStorage.getItem('arena_rec')||'{}')}c
 function recSave(){achFlushEnd(1);const nk=kills>(REC.k|0),nl=LV>(REC.lv|0);if(nk)REC.k=kills;if(nl)REC.lv=LV;try{localStorage.setItem('arena_rec',JSON.stringify(REC))}catch(e){}
   $('rec').textContent='Abates: '+kills+' · Nível '+LV+((nk&&kills>0)||(nl&&LV>1)?' — NOVO RECORDE!':' — Recorde: '+(REC.k|0)+' abates, nível '+(REC.lv|0))}
 // mostra os recordes
-function recShow(){let r={};try{r=JSON.parse(localStorage.getItem('arena_rec')||'{}')}catch(e){}let pd=null;try{pd=localStorage.getItem('arena_premio_dif')}catch(e){}$('mrec').textContent=(r.k?'🏆 Recorde: '+r.k+' abates · nível '+(r.lv|0)+' · ':'')+'🎖️ Conquistas: '+Object.keys(ACH_S.u).length+'/'+ACH.length+(pd?' · 🐻 Urso-trovão liberado':'')}
+function recShow(){let r={};try{r=JSON.parse(localStorage.getItem('arena_rec')||'{}')}catch(e){}let pd=null;try{pd=localStorage.getItem('arena_premio_dif')}catch(e){}$('mrec').textContent=(r.k?'🏆 Recorde: '+r.k+' abates · nível '+(r.lv|0)+' · ':'')+'🎖️ Conquistas: '+Object.keys(ACH_S.u).length+'/'+ACH.length+(pd?' · 🐻 Urso-trovão liberado':'');
+  if(SVEF&&window.__svAba&&!r.k&&!Object.keys(ACH_S.u).length){const b=document.createElement('span');b.className='btn';b.id='svmn';b.textContent='Já jogou antes? Recuperar progresso';b.style.cssText='margin-left:8px;font-size:12px;padding:3px 10px';$('mrec').appendChild(b)}}
 let PAUSED=false;
 // pausa/despausa
 function setPause(v){if(v)pauVol();if(NET.on&&NET.ph=='p'&&scr=='play'){onPause(v&&!NET.pm);return}if(v&&(NET.on||dead||cls<0||scr!='play'))return;
@@ -9939,13 +9972,13 @@ $('fsb').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault
 $('fshx').addEventListener('pointerdown',e=>{e.stopPropagation();$('fsh').style.display='none'});
 document.addEventListener('fullscreenchange',fsUI);document.addEventListener('webkitfullscreenchange',fsUI);fsUI();
 // ---- iPhone: o Safari ignora user-scalable=no; bloqueia o zoom de toque duplo e de pinça (os botões do jogo usam pointerdown, então nada se perde)
-{let lt=0;const ed=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+{let lt=0;const ed=e=>/INPUT|TEXTAREA|SELECT/.test(e.target.tagName),pz=()=>{const v=self!==top&&scr!='play';document.documentElement.classList.toggle('pz',v);return v};setInterval(pz,1000);
  document.addEventListener('touchend',e=>{const n=performance.now();if(n-lt<450&&!ed(e))e.preventDefault();lt=n},{passive:false});
- document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale!==undefined&&e.scale!==1))e.preventDefault()},{passive:false});
+ document.addEventListener('touchmove',e=>{if((e.touches.length>1||(e.scale!==undefined&&e.scale!==1))&&!pz())e.preventDefault()},{passive:false});
  // segundo dedo encostando enquanto o outro segura o analógico: o Safari trata como pinça já no touchstart
  // (os botões do jogo usam pointerdown, que continua chegando mesmo com o touchstart bloqueado)
- document.addEventListener('touchstart',e=>{if(e.touches.length>1&&!ed(e))e.preventDefault()},{passive:false});
- ['gesturestart','gesturechange','gestureend','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+ document.addEventListener('touchstart',e=>{if(e.touches.length>1&&!ed(e)&&!pz())e.preventDefault()},{passive:false});
+ ['gesturestart','gesturechange','gestureend','dblclick'].forEach(t=>document.addEventListener(t,e=>{if(t=='dblclick'||!pz())e.preventDefault()},{passive:false}));
  // se o zoom passar mesmo assim, volta para 100%: reescrever a meta viewport faz o Safari refazer a escala
  const vv=window.visualViewport,mv=document.querySelector('meta[name=viewport]');let zt=0;
  if(vv&&mv)vv.addEventListener('resize',()=>{if(vv.scale<=1.02||zt)return;zt=setTimeout(()=>{zt=0;const c=mv.content;mv.content=c.replace('initial-scale=1','initial-scale=1.0001');requestAnimationFrame(()=>{mv.content=c;scrollTo(0,0)})},60)})}
@@ -9966,7 +9999,7 @@ S.updateMatrixWorld=function(f){UMV=f?0:1;try{THREE.Object3D.prototype.updateMat
 // desenha a cena (com contorno em pixel se ligado) e os sinais rápidos
 const GRD=[[[.94,.98,1.08],[1.05,1.03,.98],1.12,.28,0xfff0d0],[[.96,.95,1.1],[1.03,1.01,1.02],1,.32,0xffe2b0],[[.94,.95,1.12],[1.05,1.01,.96],1.05,.35,0xffe8c0],[[1.06,1.04,1.26],[1.24,1.1,.97],1.12,.15,0xffb878],[[1.04,1,1.26],[1.16,1.08,1.02],1.1,.18,0xd8b8ff],[[.96,1.03,1.18],[1.08,1.06,1.04],1.12,.25,0xcfe4ff],[[.94,1,1.12],[1.04,1.04,1.04],1.06,.25,0xd0ecff],[[1,1.12,1.16],[1.14,1.13,1.02],1.18,.18,0xa8ffd8],[[.95,.95,1.1],[1.06,1.02,.95],1.08,.3,0xffe2b0]];
 let GRC=-1;function grdUpd(){const i=THM&&THM.cur>=0?THM.cur:0;if(i===GRC)return;GRC=i;const g=GRD[i]||GRD[0],u=POST.mat.uniforms;u.gA.value.setRGB(...g[0]);u.gB.value.setRGB(...g[1]);u.gs.value=g[2];u.gc.value=g[3];PSU.uRim.value.setHex(g[4]).multiplyScalar(.85)}
-function renderFrame(){SKT.value=t%2000;const lf=supLift();vcUp();try{renderFr0()}finally{vcDo()}for(let i=0;i<lf.length;i+=2)lf[i].position.y-=lf[i+1]}
+function renderFrame(){SKT.value=t%2000;const lf=supLift();vcUp();try{renderFr0()}finally{vcDo()}wrmKeep();for(let i=0;i<lf.length;i+=2)lf[i].position.y-=lf[i+1]}
 function renderFr0(){grdUpd();if(SGQ.l.length||SGQ.menu)sgUpd();if(OLV){POST.mat.uniforms.cn.value=C.near;POST.mat.uniforms.cf.value=C.far;R.setRenderTarget(POST.rt);R.render(S,C);R.setRenderTarget(null);R.render(POST.sc,POST.cam)}else R.render(S,C)}
 
 // ╔════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -10013,7 +10046,7 @@ layApply();document.body.classList.toggle('cjoff',!CJV);
 const VRMS={v:null,custom:0,st:'',bt:2,bk:0};
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('arena',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>res(null);r.onsuccess=()=>{try{const tx=r.result.transaction('f',m=='get'?'readonly':'readwrite'),st=tx.objectStore('f'),q=m=='get'?st.get(k):m=='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 // MGLB=1 no pacote do itch (montado por itch/montar-zip.py): os modelos vão compactados (ver fhUnz, no começo da página), sem base64/JSON
-const SWV='1226l';
+const SWV='1227a';
 const mget=async(n,bust)=>{const q=bust?'?r='+Date.now():'';let pr=!bust&&window.__pre&&window.__pre[n];if(pr){delete window.__pre[n];pr=await pr}if(MGLB){try{const g=pr||await fetch('modelos/'+n+'.glb'+q,bust?{cache:'reload'}:undefined);if(g&&g.ok)return g}catch(e){}pr=null}const r=pr&&pr.ok?pr:await fetch('modelos/'+n+'.json'+q,bust?{cache:'reload'}:undefined);if(!r.ok)return r;const j=await r.json(),b=atob(j.b),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{ok:1,arrayBuffer:async()=>u.buffer}};
 // animações dos heróis: usa o download começado no topo da página, se houver
 const anGet=()=>{const a=window.__anP;window.__anP=null;return (a||Promise.resolve(null)).then(r=>r&&r.ok?r:fetch('modelos/animacoes2.json'))};
@@ -10976,7 +11009,7 @@ function loopBody(n){
   const k=1-Math.exp(-8*rdt);const fp=NET.gh?ghFocus():p;cx+=(fp.x-cx)*k;cz+=(fp.z-cz)*k;
   shake=Math.max(0,shake-rdt*2);impUpd(rdt);const sx=rnd(-1,1)*shake*.4+IMP.kx,sy=rnd(-1,1)*shake*.26,sz=rnd(-1,1)*shake*.4+IMP.kz;
   if(CAMV)camUpd(rdt,fp,sx,sz,sy);else{cyy+=(p.gy-cyy)*Math.min(1,rdt*6);const hy=terH(cx,cz)+cyy;C.position.set(cx+sx,13+sy+hy,cz+10+sz);C.lookAt(cx+sx,sy*.4+hy,cz-1)}if(APV.on&&cls<0)apCam();menuFrame(rdt);occUpd(rdt);shUpd(rdt);if(document.pointerLockElement&&(dead||cls<0||PAUSED||scr!='play'||VND.open||MQMN.open)){camRel=1;document.exitPointerLock()}vrmUpd(rdt);trailUpd(dt);partUpd(dt);rpvUpd(dt);if(TRV.l.length||TRV.g.length||TRV.b.length||TRV.f.length||TRNL.length||wi==13)try{trRemoteUpd(dt)}catch(e){}tgUpd();dyUpd(dt);TWA.offset.set(t*.03,Math.sin(t*.6)*.04);
-  try{wxTick(rdt)}catch(e){}dnUpd(rdt);lgPose(rdt);renderFrame()}
+  try{wxTick(rdt)}catch(e){}wrmTick();dnUpd(rdt);lgPose(rdt);renderFrame()}
 if(location.hash=='#dbg')window.__dbg={ptarget,MP,NET,E,p,hurt,critFx,C,PA,TUT,prwd,vdOpen,VND,HRT,hrtDrop,XL,PR,get shake(){return shake},get LV(){return LV},get kills(){return kills},get dead(){return dead},al,spawn,get ph(){return NET.ph},ACH,achState:()=>ACH_S,achUnlock,achCheck,achOnLvl,achOnStage,achOnKill,achOnHit,achOnCrit,achOnParry,achOnPick,achOnEl,CMB_S,cmbHit,cmbBreak,cmbMul,cmbSpd,cmbRank,cmbReset:()=>{cmbClearState(CMB_S);CMB_MSG='';CMB_MSGT=0;cmbUI()},sfx,MU,audioInfo:()=>({ready:Object.keys(AUD_B),loaded:Object.keys(AUD_B).length,mode:MU.mode,musicErr:MU.err,sfxKeys:Object.keys(SFX_M)}),poolStats:()=>({enemies:{...ENP.stats,free:ENP.freeCount()},projMesh:{...PMP.stats,free:PMP.freeCount()},projData:{...PRP.stats,free:PRP.freeCount()},epData:{...EPP.stats,free:EPP.freeCount()},rpvData:{...RPVP.stats,free:RPVP.freeCount()},shuriken:{...SHP.stats,free:SHP.freeCount()},projFx:{...FXP.stats,free:FXP.freeCount()},vfxBurst:{...VFXP.stats,free:VFXP.freeCount()},active:{E:E.length,DY:DY.length,PR:PR.length,EP:EP.length,RPV:RPV.length,MQB:MQB.length,VFXA:VFXA.length}}),vfxInfo:()=>({texKeys:Object.keys(FXT),loaded:Object.keys(FXT).filter(k=>FXT[k]&&FXT[k].image&&FXT[k].image.naturalWidth>0),mcs:MCS.length,mq:MQ,mqPlace})};
 {const ws=(m,g,keep)=>{m.geometry.dispose();m.geometry=g;m.material=WPM;if(!keep)m.position.set(0,0,0)};
   ws(b0,WG.sword);ws(b1,WG.long);ws(sp3,WG.spear);ws(dg1,WG.dagger);ws(dg2,WG.dagger);ws(stf,WG.staff);ws(hmH,WG.hammer);ws(bw,WG.bow,1);ws(sh2,WG.shield,1);hmB.geometry=new THREE.BufferGeometry();stf.position.z=-.7;orb.position.z=1.3;bw.position.z=0;sw.rotation.order=sw2.rotation.order='YXZ';
@@ -11832,7 +11865,7 @@ var NKC=0;function necKill(){if(wi!=9||NET.gh)return;NKC++;if(NKC<10)return;NKC=
 window.__late.then(()=>{emLoad();if(VRV&&typeof heroGet=='function'){const hl=(sx,k)=>heroGet(sx).catch(()=>{if(k<3)setTimeout(()=>hl(sx,k+1),2500)});hl(1-sex,0)}
   setTimeout(()=>{sklLoad();t2Load();glLoad();qgLoad();natLoad();n2Load()},700);setTimeout(qdLoad,2500);
   // aquece a placa de vídeo com os inimigos assim que eles chegam, se a pessoa ainda estiver nos menus
-  if(window.__spWait){const pw=setInterval(()=>{if(!EMD.ok)return;clearInterval(pw);if(cls<0)try{preWarm()}catch(e){console.warn('preWarm',e)}},400)}});
+  if(window.__spWait){const pw=setInterval(()=>{if(!EMD.ok)return;clearInterval(pw);if(cls<0)try{preWarm()}catch(e){console.warn('preWarm',e)}setTimeout(wrmIni,1500)},400)}});
 
 // ╔════════════════════════════════════════════════════════════════════════════════════════════════════
 // ║ §63 ANIMAIS DO CENÁRIO (enfeite e montaria) e AQUECIMENTO (preWarm)
@@ -11860,6 +11893,35 @@ function preWarm(){if(!EMD.ok)return;const got=[];
   const rt=new THREE.WebGLRenderTarget(64,64),c=C.clone();c.position.set(0,8,-128);c.lookAt(0,1,-152);c.updateMatrixWorld(true);
   try{R.compile(S,c);R.setRenderTarget(rt);R.render(S,c)}finally{R.setRenderTarget(null);rt.dispose()}
   for(const r of got)ENP.release(r)}
+// ---- Aquecimento dos efeitos (1227a): compilar um programa ou subir uma textura no meio da luta trava o jogo por um instante (muito no iPhone).
+// WRM.q = fila feita aos poucos, um item a cada dois quadros, começando no menu.
+var WRM={n:0,q:null,f:0};
+// o three joga fora o programa quando o último material que o usa some; os efeitos nascem e somem toda hora, então cada golpe recompilava o mesmo.
+// Aqui cada programa conta um uso a mais e fica guardado.
+function wrmKeep(){const P=R.info.programs;if(P.length===WRM.n)return;for(const q of P)if(!q.kp){q.kp=1;q.usedTimes++}WRM.n=P.length}
+// compila os materiais de uma lista de objetos sem desenhar: uma cena de mentira com as luzes e a névoa da cena de verdade
+function wrmComp(L){R.compile({isScene:true,fog:S.fog,environment:null,overrideMaterial:null,traverseVisible:f=>S.traverseVisible(f),traverse:f=>L.forEach(f)},C);wrmKeep()}
+// materiais da cena que ainda não têm programa entram na fila (menu e começo de cada fase)
+function wrmCena(){if(!WRM.q)return;const v=new Set();S.traverse(o=>{if(!o.material)return;for(const m of [].concat(o.material)){if(!m||v.has(m)||!m.visible)continue;v.add(m);if(!R.properties.get(m).currentProgram)WRM.q.push(()=>wrmComp([o]))}})}
+// Necromante: as invocações nascem com o dissolver (dsMat), que é um programa para cada tipo de pele e roupa
+function wrmDs(){if(!WRM.q||WRM.ds)return;WRM.ds=1;const v={},U={a:{value:0},c:{value:new THREE.Color()}};
+  S.traverse(o=>{const m=o.material;if(!o.isMesh||o.isInstancedMesh||!m||Array.isArray(m)||!DSOK(m)||!(m.skinning||m.map||m.isMeshBasicMaterial))return;const c=o.geometry.attributes.color,k=[m.type,m.customProgramCacheKey(),!!m.skinning,m.side,!!m.map,!!m.vertexColors,c?c.itemSize:0,m.alphaTest,m.fog,!!m.defines].join();if(v[k])return;v[k]=1;
+    WRM.q.push(()=>{const d=dsMat(m,U);if(d===m)return;wrmComp([{isSkinnedMesh:o.isSkinnedMesh,skeleton:o.skeleton,geometry:o.geometry,material:d}]);d.dispose()})})}
+// monta a fila: folhas de efeito e texturas na placa, e uma amostra de cada tipo de material que só nasce no meio da luta
+function wrmIni(){if(WRM.q)return;const Q=WRM.q=[];
+  for(const k in PXF)Q.push(()=>{if(!PXF[k].sh)pxShare(PXF[k])});for(const k in FXT)Q.push(()=>R.initTexture(FXT[k]));
+  const G4=new THREE.BufferGeometry();G4.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(12),4,true));   // cor com 4 canais (modelos .glb) é outro programa
+  const tg=new THREE.Texture();tg.encoding=THREE.sRGBEncoding;   // pinturas dos modelos .glb
+  const tx=fxTex('light_03.png'),B=o=>new THREE.MeshBasicMaterial(o),L=o=>new THREE.MeshLambertMaterial(o),G=new THREE.CircleGeometry(.01,3),sk={isSkinnedMesh:true,skeleton:{bones:[]}},ins={isInstancedMesh:true,instanceColor:null},M=(m,x)=>Object.assign({layers:{mask:1},geometry:G,material:m},x),
+   am=[()=>new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true})),()=>lgDec('light_03',0,0,1,0xffffff),()=>M(B({side:2,fog:false})),()=>M(L({map:tx,side:1})),()=>M(B({color:1}),sk),()=>M(L({vertexColors:true}),sk),()=>M(L({map:tx}),sk),()=>M(L({map:tx,side:2}),sk),()=>M(L({map:tg}),sk),()=>M(L({map:tg})),()=>M(L({vertexColors:true}),{isInstancedMesh:true,instanceColor:1}),
+    ()=>M(L({vertexColors:true}),ins),()=>M(L({map:tx}),ins),
+    ()=>M(ocMat(L({vertexColors:true})),ins),()=>M(ocMat(L({vertexColors:true}),1),ins),()=>M(ocMat(L({vertexColors:true}),1)),()=>M(ocMat(L({map:tx})),ins),()=>M(ocMat(L({map:tx,alphaTest:.45,side:2}),1),ins),()=>M(ocMat(L({map:tx,alphaTest:.45,side:2}),1)),
+    ()=>M(lgMat(0xffffff)),()=>lgBeam(0xffffff,1,1,1,0),()=>lgBeam(0xffffff,1,1,1,1),()=>lgTrail(0xffffff),()=>lgDisc(0xffffff,0xffffff,1),()=>M(vtMat(0)),()=>M(vtMat(1),sk),()=>M(flMat('fogo')),()=>{pwMats();return M(PWVM)},()=>M(PWSM)];
+  G.setAttribute('color',new THREE.BufferAttribute(new Float32Array(15),3));
+  for(const f of am)Q.push(()=>{const o=f(),m=o.material;if(o.isSkinnedMesh)m.skinning=true;wrmComp([o]);if(m.vertexColors&&m.isMeshLambertMaterial)wrmComp([Object.assign({},o,{geometry:G4})]);if(m!==PWVM&&m!==PWSM)m.dispose()});
+  Q.push(wrmCena)}
+// por quadro: faz a fila por no máximo 5 ms no menu e 2 ms jogando (sempre um item inteiro)
+function wrmTick(){const Q=WRM.q;if(!Q||!Q.length||++WRM.f&1)return;const e=performance.now()+(cls<0?5:2);do{const f=Q.shift();try{f()}catch(er){console.warn('aquecer',er)}}while(Q.length&&performance.now()<e)}
 window.__spWait=location.hash=='#dbg'?0:1;
 (async()=>{if(!window.__spWait)return;const t0=performance.now(),bar=document.querySelector('#spl i'),tx=$('spt'),set=(f,m)=>{if(bar)bar.style.width=Math.round(f*100)+'%';if(tx&&m)tx.textContent=m};
   const wait=async(f,ms)=>{const e=performance.now()+ms;while(!f()&&performance.now()<e)await new Promise(r=>setTimeout(r,100))};

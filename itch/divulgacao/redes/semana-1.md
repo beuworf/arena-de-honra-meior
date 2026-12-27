@@ -5,8 +5,8 @@ o YouTube. Um por dia. TikTok às 19h e YouTube às 18h (horário de Brasília).
 
 **Situação em 26/12, 21h48:** os 14 posts estão agendados no Buffer, para sair sozinhos.
 
-**Antes de postar:** os vídeos 4 e 7 mostram novidades das versões 1226k e 1226l. O zip 1226l precisa estar
-no itch até quinta, 31/12; senão, quem clicar não vai achar o que viu.
+**Versão no itch:** em 26/12 o dono confirmou a 1226k, que já cobre o vídeo 4 (31/12). O vídeo 7 (03/01) mostra a
+1226l: o zip precisa subir até domingo, 03/01, às 18h; senão, mudar a data dos dois posts no Buffer.
 
 Os arquivos de vídeo não ficam no repositório (são grandes): foram entregues no chat e podem ser refeitos
 com `ferramentas/redes/`.
@@ -48,29 +48,50 @@ Play: https://beuworf.itch.io/fall-with-honor
 
 Em cada Short, marque em "Vídeo relacionado" o vídeo normal do canal, que tem o link clicável.
 
-## Arrumar no YouTube os Shorts antigos
+## Vídeos antigos do YouTube
 
-| Hoje | Trocar por |
+Troca feita pelo dono no YouTube Studio (o Buffer não edita o que já saiu). Descrição nova igual à dos Shorts da semana.
+
+| Vídeo | Hoje | Trocar por |
+| --- | --- | --- |
+| -WCH6lSwn-8 | https: //beuworf.itch.io/fall-with-honor, yes play now | 4 ways to play, 1 way to die |
+| YTNlBGhOfHc | Fall With Honor | 87 weapons. Which one is yours? |
+| ahUnBu-kUng | Play free: https://beuworf.itch.io/fall-with-honor | Bring your friends. You'll need them |
+| -uKfDZKw6b8 | fall with honor | They hit the shield... big mistake |
+| -jBlAVuXJH0 | fall-with-honor archer | Archer: they never get close |
+| jrZwbRC0gZQ | https://beuworf.itch.io/fall-with-honor p | Every hit raises your rank. One mistake ends it |
+| _R4WObW7D3U | fall with honor wild | Wild: bring the whole pack |
+| NrM5NEwDp5Y | Fall With Honor News | This is a browser game? |
+| RfQPqROetCQ | diciplined in Fall With Honor | One sword. No shield. No fear |
+| Sf6FvGw5N1g | https://beuworf.itch.io/fall-with-honor play now | Beat the boss. Wake up the power |
+| bLf4q-maJlw | fall-with-honor berserk | Don't make the Berserker angry |
+| 3UUZU_dEbQQ | fall-with-honor (vídeo normal) | Fall With Honor: 8 final bosses, free in your browser |
+| 8FwQRwHQm8o | Fall With Honor plus (vídeo normal) | Fall With Honor: meet the 14 classes |
+
+## Vídeos antigos do TikTok
+
+Troca feita pelo dono no aplicativo. Guias não oficiais dizem que a legenda só muda até 7 dias depois do post, uma vez por dia:
+para estes, até 01/01/2027.
+
+| Vídeo | Legenda nova |
 | --- | --- |
-| https: //beuworf.itch.io/fall-with-honor, yes play now (289) | 4 ways to play, 1 way to die |
-| Fall With Honor (132) | 87 weapons. Which one is yours? |
-| Play free: https://… (123) | Bring your friends. You'll need them |
-| fall with honor (115) | They hit the shield... big mistake |
-| fall-with-honor archer (114) | Archer: they never get close |
-| https://… p (105) | One hit and you lose the whole combo |
-| fall with honor wild (103) | Wild: bring the whole pack |
-| Fall With Honor News (89) | This is a browser game? |
-| diciplined in Fall With Honor (65) | One sword. No shield. No fear |
-| https://… play now (53) | Beat the boss. Wake up the power |
-| fall-with-honor berserk (33) | Don't make the Berserker angry |
+| 7723391318143028532 | Um RPG inteiro dentro do navegador. Link na bio #jogoindie #rpg #jogosdenavegador |
+| 7723391856821800198 | 14 classes, 8 chefes finais e nada para instalar. Link na bio #jogoindie #rpg #indiegame |
+| 7723392098153565446 | Sozinho ou com os amigos: 4 jeitos de jogar e 1 de morrer #jogoindie #coop #jogosdenavegador |
+| 7723392348385758516 | Qual herói você vai ser? Comenta a sua classe #jogoindie #rpg #indiegame |
+| 7723392490329345286 | Sim, isso é um jogo de navegador. Link na bio #jogosdenavegador #jogoindie #rpg |
+| 7723392849005268230 | Uma espada, nenhum escudo e nenhum medo #jogoindie #rpg #espada |
+| 7723392917116685586 | Não irrite o Berserk #jogoindie #rpg #berserker |
+| 7723392934573296902 | Escolhe uma classe e tenta passar da primeira fase. Link na bio #jogoindie #rpg #jogosdenavegador |
 
-## Arrumar no TikTok
+Deixar **privados** (não apagar; pedido do dono em 26/12) os 9 que não são do jogo:
 
-- Apagar os 9 vídeos que não são do jogo (autorizado pelo dono em 27/12; é no aplicativo, o Buffer não apaga).
-  Lista completa, tirada do Buffer. São todos de 03/08 a 12/08/2026:
-  - 5 de World of Warcraft: 03/08 (só hashtags), 04/08 "bora jogar ?", 05/08 "um novo dia um novo jogo",
-    06/08 "leviling com o dk blood", 07/08 "wow ?".
-  - 4 de relatos, a mesma história em partes: 08/08 (parte 1), 09/08 (parte 2), 11/08 (parte 3) e 12/08 (final).
-  - Ficam os 8 do jogo, todos de 25/12 em diante.
-- Trocar a legenda `_--arUU3fWDip_wOh2RuSLg` por: Um RPG inteiro dentro do navegador. Link na bio #jogoindie #rpg
-- Trocar a legenda "promo3…" por: Escolhe uma classe e tenta passar da fase 1 #jogoindie #rpg #jogosdenavegador
+- 03/08/2026, só hashtags de World of Warcraft: https://www.tiktok.com/@beuworf5/video/7669904805040606484
+- 04/08/2026, bora jogar ?: https://www.tiktok.com/@beuworf5/video/7670177611393420565
+- 05/08/2026, um novo dia um novo jogo: https://www.tiktok.com/@beuworf5/video/7670180604868168980
+- 06/08/2026, leviling com o dk blood: https://www.tiktok.com/@beuworf5/video/7670182495429905684
+- 07/08/2026, wow ?: https://www.tiktok.com/@beuworf5/video/7670183751464291605
+- 08/08/2026, relato, parte 1: https://www.tiktok.com/@beuworf5/video/7671726294425439508
+- 09/08/2026, relato, parte 2: https://www.tiktok.com/@beuworf5/video/7671726852691610900
+- 11/08/2026, relato, parte 3: https://www.tiktok.com/@beuworf5/video/7671727476766297364
+- 12/08/2026, relato, parte final: https://www.tiktok.com/@beuworf5/video/7671727783193726228

@@ -1,20 +1,27 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Arena de Honra · saves</title></head>
 <body>
-<p>Página de saves do Arena de Honra. Não precisa abrir: o jogo usa esta página escondida.</p>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#17171b;color:#f0e2c0;font:600 18px/1.4 sans-serif;text-align:center;padding:20px;box-sizing:border-box}button{font:700 18px sans-serif;padding:14px 28px;background:#d9a441;color:#17171b;border:0;cursor:pointer}</style>
+<p id="m">Página de saves do Fall With Honor. Não precisa abrir: o jogo usa esta página escondida.</p>
 <script>
 // Guarda os saves do Arena de Honra num endereço fixo (beuworf.github.io).
 // O itch.io coloca cada upload do jogo num endereço novo e o navegador separa o que cada endereço salva,
 // então o jogo abre esta página escondida e troca mensagens com ela: "get" devolve as chaves arena_*, "set" grava.
-// Conquistas (arena_ach) e recordes (arena_rec) só somam: uma cópia com menos progresso nunca apaga a outra.
+// Conquistas (arena_ach), recordes (arena_rec) e maestria (arena_mst) só somam: uma cópia com menos progresso nunca apaga a outra.
 (function(){
   var OK=[/^https:\/\/([a-z0-9-]+\.)*itch\.zone$/,/^https:\/\/([a-z0-9-]+\.)*itch\.io$/,/^https:\/\/([a-z0-9-]+\.)*ssl\.hwcdn\.net$/,
     /^https:\/\/(raw|rawcdn)\.githack\.com$/,/^https:\/\/beuworf\.github\.io$/,/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/];
   function allowed(o){for(var i=0;i<OK.length;i++)if(OK[i].test(o))return true;return false}
   function K(k){return typeof k=='string'&&k.indexOf('arena_')==0&&k.indexOf('arena__')!=0}
+  var ADD={arena_ach:1,arena_rec:1,arena_mst:1};
   function mx(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b){var x=o[k],y=b[k];o[k]=typeof x=='number'&&typeof y=='number'?Math.max(x,y):typeof x=='boolean'||typeof y=='boolean'?!!(x||y):y===undefined?x:y}return o}
-  function mrg(k,a,b){if(a==null)return b;if(b==null)return a;if(k!='arena_ach'&&k!='arena_rec')return b;var A,B;try{A=JSON.parse(a);B=JSON.parse(b)}catch(e){return b}
-    if(!A||!B||typeof A!='object'||typeof B!='object')return b;var o=mx(A,B);if(k=='arena_ach')['u','st','cl','rc','bw'].forEach(function(f){o[f]=mx(A[f]||{},B[f]||{})});return JSON.stringify(o)}
+  // mesmo conteúdo com as chaves em outra ordem conta como igual
+  function cn(o){return o&&typeof o=='object'?'{'+Object.keys(o).sort().map(function(k){return k+':'+cn(o[k])}).join()+'}':JSON.stringify(o)}
+  function mrg(k,a,b){if(a==null)return b;if(b==null)return a;if(!ADD[k])return b;var A,B,o;try{A=JSON.parse(a);B=JSON.parse(b)}catch(e){return b}
+    if(!A||!B||typeof A!='object'||typeof B!='object')return b;
+    if(k=='arena_mst'){o={};for(var f in A)o[f]=A[f];for(f in B)o[f]=B[f];['xr','xc'].forEach(function(f){o[f]=mx(A[f]||{},B[f]||{})});['br','bc'].forEach(function(f){var x=A[f]||{},y=B[f]||{},r={},i;for(i in x)r[i]=x[i];for(i in y)r[i]=mx(x[i]||{},y[i]||{});o[f]=r})}
+    else{o=mx(A,B);if(k=='arena_ach')['u','st','cl','rc','bw'].forEach(function(f){o[f]=mx(A[f]||{},B[f]||{})})}
+    var c=cn(o);return c==cn(B)?b:c==cn(A)?a:JSON.stringify(o)}
   addEventListener('message',function(e){var d=e.data;if(!d||d.arenaSave!==1||!e.source||d.ready)return;var r={arenaSave:1,id:d.id};
     if(!allowed(e.origin))r.deny=1;
     else try{var ls=localStorage,k,i;
@@ -23,6 +30,20 @@
     }catch(x){r.err=String(x&&x.message||x)}
     try{e.source.postMessage(r,r.deny?'*':e.origin)}catch(x){}});
   if(parent!==window)parent.postMessage({arenaSave:1,ready:1},'*');
+  // Aberta numa aba própria pelo botão do jogo (#j=...): junta o progresso que veio com o que está guardado aqui e devolve ao tocar em Voltar.
+  // Só aceita quem abriu a partir de um dos endereços do jogo.
+  else if(opener&&location.hash.indexOf('#j=')==0)try{
+    var ro=new URL(document.referrer).origin;if(!allowed(ro))throw 0;
+    var J=JSON.parse(decodeURIComponent(location.hash.slice(3))),V=J.v,ls=localStorage,out={},k,i,A={},R={};history.replaceState(null,'',location.pathname);
+    try{A=JSON.parse(V.arena_ach||'{}');R=JSON.parse(V.arena_rec||'{}')}catch(x){}
+    // quem chega sem conquista nem recorde está começando num endereço novo: aí vale o que está guardado
+    var zero=!Object.keys(A.u||{}).length&&!R.k;
+    for(k in V)if(K(k)&&typeof V[k]=='string'){var h=ls.getItem(k);ls.setItem(k,zero&&h!=null&&!ADD[k]?h:mrg(k,h,V[k]))}
+    for(i=0;i<ls.length;i++){k=ls.key(i);if(K(k))out[k]=ls.getItem(k)}
+    var T={pt:['Progresso guardado neste navegador.','Voltar ao jogo'],en:['Progress saved in this browser.','Back to the game'],es:['Progreso guardado en este navegador.','Volver al juego'],ja:['このブラウザに進行状況を保存しました。','ゲームに戻る'],ru:['Прогресс сохранён в этом браузере.','Вернуться в игру'],zh:['进度已保存在此浏览器中。','返回游戏']}[String(J.l||'en').slice(0,2)]||['Progress saved in this browser.','Back to the game'];
+    document.getElementById('m').textContent=T[0];var b=document.createElement('button');b.textContent=T[1];document.body.appendChild(b);
+    b.onclick=function(){opener.postMessage({arenaSave:2,v:out},ro);setTimeout(function(){window.close()},150)};
+  }catch(x){document.getElementById('m').textContent='Não deu para guardar o progresso. / Could not save your progress.'}
 })();
 </script>
 </body></html>
