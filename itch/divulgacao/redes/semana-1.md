@@ -3,7 +3,8 @@
 Sete vídeos verticais gravados na versão 1226l, cada um em duas versões: **pt** para o TikTok e **en** para
 o YouTube. Um por dia. TikTok às 19h e YouTube às 18h (horário de Brasília).
 
-**Situação em 26/12, 21h48:** os 14 posts estão agendados no Buffer, para sair sozinhos.
+**Situação em 27/12, 8h50:** os 19 posts estão agendados no Buffer, para sair sozinhos. TikTok com a voz gravada do dono; YouTube com a
+voz clonada, marcado como conteúdo de IA.
 
 **Versão no itch:** em 26/12 o dono confirmou a 1226k, que já cobre o vídeo 4 (31/12). O vídeo 7 (03/01) mostra a
 1226l: o zip precisa subir até domingo, 03/01, às 18h; senão, mudar a data dos dois posts no Buffer.
@@ -17,11 +18,20 @@ com `ferramentas/redes/`.
 | --- | --- | --- |
 | seg 28/12 | 1-navegador | Fiz esse RPG e ele roda no navegador, até no celular. Você passa da primeira fase? Link na bio #jogoindie #rpg #jogosdenavegador #indiegame |
 | ter 29/12 | 2-derruba-a-vila | A missão era salvar a vila. Tem conquista por derrubar tudo 😅 Link na bio #jogoindie #rpg #jogosdenavegador #gamedev |
-| qua 30/12 | 3-classes | 14 classes. Qual é a sua? Comenta aí que eu faço um vídeo só dela #jogoindie #rpg #indiegame #jogosgratis |
+| qua 30/12 | 15-chegada | Quando o seu grupo finalmente entra na sala 😅 Qual desses é você? #jogoindie #rpg #jogosdenavegador |
 | qui 31/12 | 4-herois-mortos | Eles já foram heróis. Quanto melhor você joga, mais deles voltam #jogoindie #rpg #indiegame #darkfantasy |
 | sex 01/01 | 5-com-amigos | Marca o amigo que ia morrer primeiro #jogoindie #jogarcomamigos #coop #jogosdenavegador |
 | sáb 02/01 | 6-oito-chefes | 8 chefes finais. Até qual você chega? Link na bio #jogoindie #bossfight #rpg #indiegame |
 | dom 03/01 | 7-voando | Refiz o jeito que os inimigos apanham. Qual classe bate mais forte? #gamedev #jogoindie #indiedev #rpg |
+| seg 04/01 | 3-classes | 14 classes. Qual é a sua? Comenta aí que eu faço um vídeo só dela #jogoindie #rpg #indiegame #jogosgratis |
+
+## TikTok pessoal do dono (@brunos.santos3)
+
+| Dia | Vídeo | Legenda |
+| --- | --- | --- |
+| ter 29/12, 20h30 | 1-navegador | Fui eu que fiz esse jogo 😅 Roda no navegador, até no celular, de graça. Joga e me conta até onde você chegou. (...) |
+| sáb 02/01, 14h | 5-com-amigos | Quem aí joga comigo? Marca o amigo que ia morrer primeiro. (...) |
+| ter 05/01, 20h30 | 15-chegada | Quando o seu grupo finalmente entra na sala 😅 Qual desses é você? (...) |
 
 ## YouTube Shorts (@Beuworf), versão en
 
@@ -29,11 +39,12 @@ com `ferramentas/redes/`.
 | --- | --- | --- |
 | seg 28/12 | 1-navegador | I made an RPG that runs in your browser |
 | ter 29/12 | 2-derruba-a-vila | Save the village... or wreck it |
-| qua 30/12 | 3-classes | 14 classes. Which one are you? |
+| qua 30/12 | 15-chegada | When your squad finally joins the lobby |
 | qui 31/12 | 4-herois-mortos | They used to be heroes |
 | sex 01/01 | 5-com-amigos | Tag the friend who would die first |
 | sáb 02/01 | 6-oito-chefes | 8 final bosses. How many can you beat? |
 | dom 03/01 | 7-voando | I made enemies fly when you hit them |
+| seg 04/01 | 3-classes | 14 classes. Which one are you? |
 
 Descrição igual para todos (muda só a primeira linha, que repete o título):
 
@@ -70,6 +81,11 @@ Troca feita pelo dono no YouTube Studio (o Buffer não edita o que já saiu). De
 
 ## Vídeos antigos do TikTok
 
+Conferido em 27/12: YouTube com os 13 títulos certos; TikTok com os 9 vídeos fora do tema privados. Falta no TikTok (até 01/01):
+7723392849005268230 está com a legenda de outro vídeo ("Qual herói você vai ser?"); 7723391318143028532 saiu com `#jogoindiedie #rpgg`;
+7723392917116685586 (Berserk) aparece como indisponível fora do Brasil, ver no aplicativo. As legendas de 7723392490329345286 e
+7723392934573296902 foram trocadas entre si, sem problema: as duas servem.
+
 Troca feita pelo dono no aplicativo. Guias não oficiais dizem que a legenda só muda até 7 dias depois do post, uma vez por dia:
 para estes, até 01/01/2027.
 
@@ -95,3 +111,7 @@ Deixar **privados** (não apagar; pedido do dono em 26/12) os 9 que não são do
 - 09/08/2026, relato, parte 2: https://www.tiktok.com/@beuworf5/video/7671726852691610900
 - 11/08/2026, relato, parte 3: https://www.tiktok.com/@beuworf5/video/7671727476766297364
 - 12/08/2026, relato, parte final: https://www.tiktok.com/@beuworf5/video/7671727783193726228
+
+## YouTube fora do Buffer (29/12)
+
+O vídeo de 28/12 falhou pelo limite diário do Buffer, e em 29/12 o Buffer recusou reagendar: publicação automática no YouTube "não está disponível no plano grátis no momento". O dono pediu um pacote para agendar pelo YouTube Studio: 21 vídeos em inglês, de 30/12 a 19/01, às 18h (1-navegador ficou em 19/01). Quando ele avisar que agendou, tirar do Buffer os posts do YouTube de 30/12 em diante, para não sair repetido, e não agendar YouTube nas tarefas de 01/01 e 08/01.

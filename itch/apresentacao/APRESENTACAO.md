@@ -1,16 +1,16 @@
 # Texto da página no itch.io (só em inglês)
 
-Igual ao que está publicado desde 18/12. As imagens ficam nesta pasta e o limite do editor é 3 MB por arquivo.
+Igual ao que está publicado desde 27/12. As imagens ficam nesta pasta e o limite do editor é 3 MB por arquivo.
 
 **Title:** Fall With Honor
 **URL:** beuworf.itch.io/fall-with-honor
-**Tagline:** Browser horde action RPG. 14 ways to fight, 8 final bosses and online co-op, on PC and mobile.
+**Tagline:** Browser horde action RPG. 14 ways to fight, 87 weapons, 8 final bosses and online co-op, on PC and mobile.
 
 ## Description
 
 [1-top.png]
 
-**Fall With Honor** is a 3D horde action RPG. It runs in your browser on PC and phones, with nothing to install, and you can play alone or online with friends.
+**Fall With Honor** is a 3D horde action RPG. It runs in your browser on PC and phones, with nothing to install, and you can play alone, with computer-controlled allies or online with friends.
 
 Pick a race and a class, hold off the waves and take down the boss of each stage. Every kill gives XP and points to spend at the merchant. If you fall, the run is over: the better you play, the further you go.
 
@@ -18,21 +18,23 @@ Pick a race and a class, hold off the waves and take down the boss of each stage
 
 [3-classes.png]
 
-Guardian, Disciplined, Berserk, Archer, Wild, Assassin, Mage, Paladin, Monk, Necromancer, Corrupted, Shaman, Machinist and Trapper. Each style has its own combos, skills and awakenings.
+Guardian, Disciplined, Berserk, Archer, Wild, Assassin, Mage, Paladin, Monk, Necromancer, Corrupted, Shaman, Machinist and Trapper. Each one has its own weapons, combos, skills and awakenings.
 
 [4-highlights.png]
 
 **New in December**
 
-- New combat for all 14 classes: 272 new animations, air combos, launchers and pause combos.
-- New name: this game used to be called Arena de Honra.
-- New sounds for hits, blocks, magic and menus, plus hero voices that change with race and sex.
-- Heavier hits: hit-stop, camera kick and controller vibration.
-- New look for the menus, the merchant and the in-game screen.
-- All classes and difficulties were rebalanced, and online co-op is a little lighter.
-- Shields now hold back half of a boss hit.
-- The Shaman's lightning now triggers the magic passives of items.
-- 515 achievements that unlock looks for your characters.
+- 28 legendary items, two designed for each class. Any class can use any of them, but only one fits in a build.
+- The level cap is now 100, and each class unlocks a final ability there.
+- Heroes of the Past: fallen heroes of all 14 classes come back to fight you.
+- 87 weapons and 9 shields to choose from, new armor for every class, and the option to play without a helmet.
+- Bigger bosses with new models and animations.
+- Houses, fences, trees and temples that fall apart, and roofs you can climb.
+- New combat for all 14 classes, with air combos, launchers and pause combos.
+- Enemies react to every hit: they stagger to the side you hit, spin in the air, fall and get up again.
+- Your progress is kept when the game updates, and a new button lets you save a copy and bring it back.
+- Fewer stutters on phones.
+- 521 achievements that unlock looks for your characters.
 
 [5-controls.png]
 

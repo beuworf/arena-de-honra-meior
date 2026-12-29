@@ -80,8 +80,8 @@ uma pessoa, mas joga uma de estratégia bem pior que quem a domina. Por isso:
 
 | Tipo | Classes | "Robô bom" dessa classe |
 |---|---|---|
-| **Direta** | Guardião, Disciplinado, Berserk, Caçador Arqueiro, Caçador Selvagem, Paladino, Monge, Corrompido | robô bom comum |
-| **Estratégia** | Caçador Assassino, Mago, Necromante, Xamã, Maquinista, Armadilheiro | robô **estratégico**: usa o kit direito (torretas e armadilhas antes da onda, totens em triângulo, troca de elemento, lacaios na frente, golpe pelas costas) |
+| **Direta** | Guardião, Disciplinado, Berserk, Arqueiro, Selvagem, Paladino, Monge, Corrompido | robô bom comum |
+| **Estratégia** | Assassino, Mago, Necromante, Xamã, Maquinista, Armadilheiro | robô **estratégico**: usa o kit direito (torretas e armadilhas antes da onda, totens em triângulo, troca de elemento, lacaios na frente, golpe pelas costas) |
 
 - O ajuste de força das classes de estratégia é calibrado pelo robô estratégico (bem jogada, fica
   igual às diretas). Jogada do jeito simples ela fica abaixo, mas o robô bom comum ainda tem que

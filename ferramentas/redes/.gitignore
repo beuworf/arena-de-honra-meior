@@ -2,3 +2,8 @@ bruto/
 pronto/
 txt/
 __pycache__/
+bruto
+*.wav
+*.aac
+*.m4a
+falas/

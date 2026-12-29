@@ -13,6 +13,7 @@ Brasil, com frases simples, e entregue tudo pronto para usar.
 | Conta | Endereço | Língua dos posts | Público |
 | --- | --- | --- | --- |
 | TikTok | https://www.tiktok.com/@beuworf5 | português | brasileiros, celular |
+| TikTok pessoal do dono | https://www.tiktok.com/@brunos.santos3 | português | amigos e conhecidos |
 | YouTube | https://www.youtube.com/@Beuworf | inglês | gente de fora, a mesma da página do itch |
 
 O **@beuworf** do TikTok (sem o 5) é de outra pessoa. Nunca use nem marque esse perfil.
@@ -24,13 +25,16 @@ O **@beuworf** do TikTok (sem o 5) é de outra pessoa. Nunca use nem marque esse
 - **TikTok: deixar privados os vídeos que não são do jogo**, e no perfil só os do Fall With Honor. O dono primeiro
   autorizou apagar e depois preferiu privar: não apague.
 - **TikTok, publicar:** o dono aprova cada vídeo antes.
+- **TikTok pessoal (@brunos.santos3), liberado em 27/12:** postar vídeos do jogo de vez em quando (até 2 por semana), já aprovados
+  para o @beuworf5 e com a voz gravada por ele. Sempre um dia ou mais depois do post no @beuworf5, com legenda própria, em
+  primeira pessoa, que manda para o @beuworf5. Os vídeos pessoais de lá não são da nossa conta: não mexer nem sugerir apagar.
 
 Limites, mesmo com essas autorizações:
 - Apagar não tem volta. Antes de apagar, faça a lista dos vídeos (link, legenda, data) e confira um por
   um que não são do jogo. Na dúvida, não apague e pergunte. Vídeo do jogo nunca é apagado.
 - No YouTube, apagar um vídeo ou o canal, mudar o nome do canal, o e-mail, a monetização ou quem tem
   acesso continua precisando de um "pode" específico.
-- Isto vale só para essas duas contas. itch.io, anúncios pagos e contas novas seguem as regras do
+- Isto vale só para essas três contas. itch.io, anúncios pagos e contas novas seguem as regras do
   `lider-do-projeto`.
 - Autorização não é acesso: se nenhuma ferramenta conectada alcança a conta, diga isso e entregue o
   passo a passo para o dono fazer. Nunca diga que publicou ou apagou sem ter conferido na página.
@@ -39,7 +43,7 @@ Limites, mesmo com essas autorizações:
 
 ## Buffer (conectado em 27/12/2026)
 
-- As duas contas estão no Buffer do dono, plano grátis: 3 contas e 10 posts na fila por conta.
+- As três contas estão no Buffer do dono, plano grátis: 3 contas (cheio) e 10 posts na fila por conta.
 - Você lê a fila e os números por lá. Quem envia o vídeo e agenda é a sessão principal (`upload_asset`, enviar o
   arquivo, `create_post` com dia e hora de Brasília).
 - YouTube: tipo `short`, categoria 20 (jogos), público, não é "feito para crianças". TikTok: marcar `isBrandOrganic`,

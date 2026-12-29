@@ -18,7 +18,7 @@ entender ou mudar alguma coisa. Ele não substitui o código; mostra **onde proc
 | `modelos/` | Modelos 3D compactados em JSON (heróis, inimigos, chefes, animais, armas, torretas, golem, natureza) |
 | `sons/` | Efeitos sonoros e músicas (CC0) |
 | `efeitos/` | Texturas dos efeitos (Kenney Particle Pack) |
-| `previas/w0..w13.webp` | Vídeos curtos de cada build que aparecem ao passar o mouse na seleção (PC) |
+| `previas/g<classe>_<golpe>.webp` | Clipes curtos de cada golpe, mostrados na tela de seleção |
 | `sw.js` | Cache offline (service worker): guarda os arquivos para abrir mais rápido |
 | `save.html` | Página fixa no GitHub que guarda uma cópia das conquistas (o itch.io muda de endereço a cada upload) |
 | `manifest.webmanifest`, `icon*` | Ícone e dados para "Adicionar à Tela de Início" |

@@ -35,6 +35,7 @@ Estes nomes antigos ficaram de propósito. Trocar quebra saves, salas online ou 
 - Tema "Ferro e areia", com banner, fundo de pedra e fonte Cinzel.
 - 18/12: nome, endereço, tagline, descrição, capa, banner, logo, imagem de redes sociais e as 10 capturas, tudo em inglês.
 - O endereço antigo redireciona para o novo (testado).
+- 27/12: capa, banner, imagens da descrição, fundo do jogo, redes sociais, capa larga e as 11 capturas refeitos com o jogo 1227a; tagline, descrição e "New in December" atualizados; devlog "Enemies that react to every hit, and safer progress" publicado (`itch/divulgacao/devlog-27-12/`).
 
 ## Falta
 
