@@ -8,6 +8,6 @@ if(opt.nolab)src=src.replace('index.html#lab','index.html');
 const M={exports:{}};new Function('require','module','__dirname','process',src+'\nmodule.exports={open};')(require,M,path.dirname(LF),process);
 const W=ms=>new Promise(r=>setTimeout(r,ms));const {b,pg,ev,errs}=await M.exports.open();
 const a={pg,ev,errs,W,begin:async(w,dif,m,f,nv,pts=0)=>{await ev(`window.__STEP=1;LAB.begin(${w},${dif},'${m}',${f},${nv},${pts});window.__R0=R.render.bind(R);1`);
-  await ev('window.__STEP=0;1');for(let z=0;z<60&&!(await ev("!!(VRMS.v&&VRMS.v.A&&EMD.ok&&(N2.ok||N2.lv))"));z++)await W(300);await W(opt.esp||2500);await ev('window.__STEP=1;R.render=()=>{};1')}};
+  await ev('window.__STEP=0;1');for(let z=0;z<60&&!(await ev("!!(VRMS.v&&VRMS.v.A&&EMD.ok&&N2.ok)"));z++)await W(300);await W(opt.esp||2500);await ev('window.__STEP=1;R.render=()=>{};1')}};
 try{await fn(a)}catch(e){console.log('FALHA',e.message.slice(0,600))}
 console.log('erros',JSON.stringify([...new Set(errs)].slice(0,6)),await ev("localStorage.getItem('arena_errs')").catch(()=>''));await b.close()};
