@@ -12,9 +12,10 @@ def limpa():
     s.view_settings.view_transform = 'Standard'
 # ---------- materiais pintados: cor clara, cor escura (sombra), brilho da quina, textura
 MT = {}; CEL = [0]   # CEL[0] = corte da sombra marcada (0 = sombra macia, como nos outros chefes)
-def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilho=0, met=0, var=.25, img=None, tom=None, mancha=None, glow=None, pinta=0, proj=None):
+def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilho=0, met=0, var=.25, img=None, tom=None, mancha=None, glow=None, pinta=0, proj=None, bord=None, emb=None, trama=0, grad=0, barro=None):
     """c = cor; esc = cor na sombra; quina = cor do desgaste nas pontas; rug = força do relevo; brilho>0 = parte que brilha no jogo; mancha = (cor, quanto, escala);
-    tipo 'mecha' (pelo) e 'cristal' usam o atributo 'mec' = (0 raiz..1 ponta, sorteio, 1 no meio): esc na raiz, c no meio, quina na ponta; pinta=1 mistura a cor pintada nos pontos (atributo 'pin', ver pinta())"""
+    tipo 'mecha' (pelo) e 'cristal' usam o atributo 'mec' = (0 raiz..1 ponta, sorteio, 1 no meio): esc na raiz, c no meio, quina na ponta; pinta=1 mistura a cor pintada nos pontos (atributo 'pin', ver pinta());
+    bord = (desenho, cor, brilho) bordado que se repete (atributo 'brd' = metros/largura da faixa, 0..1 na faixa, quanto); emb = igual, para o emblema (atributo 'emb'); trama = fios do tecido; grad = escurece para baixo; barro = (cor, até que altura)"""
     if nome in MT: return MT[nome]
     m = bpy.data.materials.new(nome); m.use_nodes = True; n = m.node_tree; n.nodes.clear(); N, L = n.nodes.new, n.links.new; MT[nome] = m
     def mm(op, a, b, cl=False):
@@ -39,6 +40,8 @@ def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilh
     elif tipo in ('pano', 'dobra'): x = N('ShaderNodeTexNoise'); x.inputs['Scale'].default_value = esca; x.inputs['Detail'].default_value = 5; L(alonga(4, 4, .55), x.inputs['Vector']); h = x.outputs[0]
     elif tipo == 'placa': h = mm('ADD', mm('MULTIPLY', ns(esca*3, 3), .35), mm('MULTIPLY', ns(2.2, 2), .3))
     elif tipo == 'escama': x = N('ShaderNodeTexVoronoi'); x.inputs['Scale'].default_value = esca*3; L(alonga(1, 1, .7), x.inputs['Vector']); h = x.outputs['Distance']
+    elif tipo == 'couro':   # grão miúdo do couro com vincos compridos
+        x = N('ShaderNodeTexVoronoi'); x.inputs['Scale'].default_value = esca*11; L(co, x.inputs['Vector']); y = N('ShaderNodeTexNoise'); y.inputs['Scale'].default_value = esca*1.6; y.inputs['Detail'].default_value = 7; y.inputs['Roughness'].default_value = .72; L(alonga(1, 1, 2.6), y.inputs['Vector']); h = mm('ADD', mm('MULTIPLY', x.outputs['Distance'], .35), y.outputs[0])
     else: h = ns(esca)
     bp = N('ShaderNodeBump'); bp.inputs['Strength'].default_value = rug; bp.inputs['Distance'].default_value = .02; L(h, bp.inputs['Height']); nr = bp.outputs[0]
     def dot(v, k): x = N('ShaderNodeVectorMath'); x.operation = 'DOT_PRODUCT'; L(v, x.inputs[0]); x.inputs[1].default_value = k; return x.outputs['Value']
@@ -56,6 +59,22 @@ def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilh
     else: L(base, bs.inputs['Color'])
     cor = bs.outputs[0]
     if mancha: cor = mix(mm('MULTIPLY', mm('MULTIPLY', mm('SUBTRACT', ns(mancha[2], 6, .65), .48), 9, True), mancha[1]), cor, rgb(mancha[0]))
+    if trama:   # fios do tecido nos dois sentidos, com falhas
+        def fio_(sx, sz): x = N('ShaderNodeTexNoise'); x.inputs['Scale'].default_value = 1; x.inputs['Detail'].default_value = 2; L(alonga(sx, sx, sz), x.inputs['Vector']); return x.outputs[0]
+        fi = mm('ADD', mm('SUBTRACT', fio_(190, 14), .5), mm('SUBTRACT', fio_(12, 190), .5)); q_ = N('ShaderNodeHueSaturation'); L(cor, q_.inputs['Color']); L(mm('ADD', 1, mm('MULTIPLY', fi, trama*2.6)), q_.inputs['Value']); cor = q_.outputs[0]
+    brl = []
+    for at_, B_ in (('brd', bord), ('emb', emb)):   # bordado: linha clara com fiapo, e um contorno escuro em volta
+        if not B_: continue
+        at = N('ShaderNodeAttribute'); at.attribute_name = at_; sp = N('ShaderNodeSeparateXYZ'); L(at.outputs['Vector'], sp.inputs[0]); cb = N('ShaderNodeCombineXYZ'); L(mm('DIVIDE', sp.outputs[0], B_[0].size[0]/B_[0].size[1]) if at_ == 'brd' else sp.outputs[0], cb.inputs[0]); L(sp.outputs[1], cb.inputs[1]); tx = N('ShaderNodeTexImage'); tx.image = B_[0]; tx.extension = 'REPEAT'; L(cb.outputs[0], tx.inputs[0]); pb = N('ShaderNodeRGBToBW'); L(tx.outputs[0], pb.inputs[0])
+        den = mm('MULTIPLY', mm('MULTIPLY', mm('GREATER_THAN', sp.outputs[1], .004), mm('LESS_THAN', sp.outputs[1], .996)), mm('GREATER_THAN', sp.outputs[2], .5)); mk = mm('MULTIPLY', pb.outputs[0], den)
+        if at_ == 'emb': mk = mm('MULTIPLY', mk, mm('MULTIPLY', mm('GREATER_THAN', sp.outputs[0], .004), mm('LESS_THAN', sp.outputs[0], .996)))
+        elif len(B_) < 4: cor = mix(mm('MULTIPLY', den, .42), cor, rgb(esc))   # fundo da faixa mais escuro
+        fi = N('ShaderNodeTexNoise'); fi.inputs['Scale'].default_value = 1; L(alonga(150, 150, 60), fi.inputs['Vector']); cor = mix(mk, cor, mix(mm('MULTIPLY', mm('SUBTRACT', fi.outputs[0], .38), 2.2, True), mix(.45, rgb(B_[1]), rgb(esc)), rgb(B_[1])))
+        if len(B_) > 2 and B_[2]: brl.append((mk, B_))
+    if grad or barro:
+        sp = N('ShaderNodeSeparateXYZ'); L(co, sp.inputs[0]); z_ = sp.outputs[2]
+        if grad: q_ = N('ShaderNodeHueSaturation'); L(cor, q_.inputs['Color']); L(mm('ADD', 1-grad*.9, mm('MULTIPLY', mm('MULTIPLY', z_, .62, True), grad*1.5)), q_.inputs['Value']); cor = q_.outputs[0]
+        if barro: cor = mix(mm('MULTIPLY', mm('MULTIPLY', mm('SUBTRACT', barro[1], mm('ADD', z_, mm('MULTIPLY', mm('SUBTRACT', ns(9, 5), .5), .34))), 1/barro[1]*1.6, True), .62), cor, rgb(barro[0]))
     som = rgb(esc) if esc is not None else mix(1.0, cor, (.16, .15, .22, 1), 'MULTIPLY')
     sh = mm('MULTIPLY', aof, luz, True)
     if CEL[0]: sh = mm('ADD', mm('MULTIPLY', mm('SUBTRACT', sh, CEL[0]-.05), 10, True), 0)   # sombra marcada, de desenho
@@ -74,6 +93,7 @@ def mat(nome, c, esc=None, quina=None, q=.6, rug=.5, esca=9, tipo='ruido', brilh
     if proj:   # desenho projetado (atributo 'prj' = u, v, quanto; ver heroi.projeta); proj = (imagem, brilho do que é azul aceso)
         at = N('ShaderNodeAttribute'); at.attribute_name = 'prj'; sp = N('ShaderNodeSeparateXYZ'); L(at.outputs['Vector'], sp.inputs[0]); tx = N('ShaderNodeTexImage'); tx.image = proj[0]; tx.extension = 'EXTEND'; L(at.outputs['Vector'], tx.inputs[0]); oc = mm('ADD', .70, mm('MULTIPLY', aof, .30)); hs = N('ShaderNodeHueSaturation'); L(tx.outputs[0], hs.inputs['Color']); L(oc, hs.inputs['Value']); cor = mix(sp.outputs[2], cor, hs.outputs[0])
         if proj[1]: sc = N('ShaderNodeSeparateColor'); L(tx.outputs[0], sc.inputs[0]); az = mm('MULTIPLY', mm('SUBTRACT', mm('SUBTRACT', sc.outputs[2], sc.outputs[0]), .22), 3.5, True); gl = mix(mm('MULTIPLY', mm('MULTIPLY', az, sp.outputs[2]), proj[1]), (0, 0, 0, 1), tx.outputs[0])
+    for mk, B_ in brl: gl = mix(mm('MULTIPLY', mk, B_[2]), (0, 0, 0, 1), rgb(B_[1]))
     if tipo in ('mecha', 'cristal'):
         at = N('ShaderNodeAttribute'); at.attribute_name = 'mec'; sp = N('ShaderNodeSeparateXYZ'); L(at.outputs['Vector'], sp.inputs[0]); t, sr, me_ = sp.outputs; rp = N('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].position = .04; e[0].color = rgb(esc); e[1].position = .97; e[1].color = rgb(quina); k = e.new(.42 if tipo == 'mecha' else .58); k.color = rgb(c)
         if tipo == 'mecha':   # fio: raiz funda, meio na cor, ponta clara; beirada mais escura separa uma mecha da outra

@@ -55,3 +55,9 @@ Estes nomes antigos ficaram de propósito. Trocar quebra saves, salas online ou 
 - O editor do itch aceita até 3 MB por imagem na descrição. Enviar as capturas uma a uma mantém a ordem.
 - O fundo do jogo na página aparece em tamanho natural: usar a versão de 960×540.
 - Desligar a tradução do Chrome antes de salvar no painel do itch.
+
+## Onde parou (02/01/2027, versão 0102, no teste e no principal)
+- Prontos e testados: os 9 itens da revisão, combo base simples do Monge, os 14 heróis refeitos, os 271 clipes regravados e o `itch/fall-with-honor.zip` da 0102.
+- Zip com 99,99 MB: o GitHub recusa acima de 104,86 MB (100 MiB). Sobra pouco; antes de pôr mais modelos ou clipes, ver o que dá para encolher.
+- O dono liberou a 0102 para o principal; a próxima versão precisa de um novo "pode".
+- Depois: lista de 14 golpes alternativos por conquista, para ele aprovar antes de programar.

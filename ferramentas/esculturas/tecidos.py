@@ -64,8 +64,9 @@ def por_baixo(s, P, R, folga=.013):
         if r < 1e-4: continue
         for t, mn, mx in R:
             if (p < mn-.05).any() or (p > mx+.05).any(): continue
+            gl = mn[1] > s.UA.y-.10   # gola: só ajeita o pano do pescoço, não puxa o ombro para dentro dela
             h = t.ray_cast(c, d/r, .4)
-            if h[0] is not None and h[3]-folga < r: r = max(.02, h[3]-folga); P[i] = c+d.normalized()*r
+            if h[0] is not None and h[3]-folga < r and not (gl and r-h[3] > .018): r = max(.02, h[3]-folga); P[i] = c+d.normalized()*r
     return P
 def acaba(s, o, W, P, B, R=None, tris=None, liso=1):
     P = aplica(B, P, True); P = alisa(o, P, liso, .35) if liso else P
@@ -136,8 +137,15 @@ def saia(s, m, tr, comp, r, abre, dob, amp, vao, y0, rasgo, seed, saia_, x, cols
         for i in range(len(P)):
             u, v = (i % (nu+1))/nu, (i//(nu+1))/nv; a = g+(2*PI-2*g)*u; b = sm(.25, -.45, math.cos(a))*sm(.04, .55, v); w = a*10+.8*math.sin(a*3+seed)
             d = b*(.013+.024*math.sin(w)*(.75+.25*math.sin(a*4+seed))+.005*math.sin(w*2.3+1)); P[i] = P[i]+np.array((math.sin(a)*d, 0, math.cos(a)*d))
-    c = copia(o, P); acaba(s, o, W, P, B, None, None, 1)
-    if tr:
+    c = copia(o, P); acaba(s, o, W, P, B, None, None, 1); H = s.__dict__.get('bordas_', {}).get(m)
+    if H:   # barra e beiradas da frente bordadas
+        def mk(i):
+            u, v = (i % (nu+1))/nu, (i//(nu+1))/nv; a = g+(2*PI-2*g)*u; dh = (1-v)*comp if not rasgo else 9; df = min(u, 1-u)*(2*PI-2*g)*(r+abre*v) if vao else 9; L = a*(r+abre*.9)
+            if df < H*1.05 and dh > H: return (v*comp/H, df/H, 1)
+            return (L/H, dh/H, 0 if df < H else 1)
+        from detalhes import marca; marca(o, mk)
+    if tr and H: o.data.materials.append(MT[tr]); fio(s, o, W, [nv*(nu+1)+i for i in range(nu+1)], tr); vao and [fio(s, o, W, [j*(nu+1)+k for j in range(2, nv+1)], tr) for k in (0, nu)]
+    elif tr:
         nfl = (nu if not rasgo else nu)
         for i, pl in enumerate(o.data.polygons):
             j, k = divmod(i, nu)
@@ -158,10 +166,15 @@ def capinha(s, m, tr, comp, rasgo, b, cols):
     """capinha nos ombros: cai em volta do pescoço por cima dos braços baixos"""
     nu, nv = 84, 13; y = s.UA.y+.115; L = (.125+comp*1.15)*b; rd = random.Random(5); d = [1-rasgo*(rd.random() if i % 3 else .1) for i in range(nu+1)]; d[-1] = d[0]
     def f(u, v): a = 2*PI*u; v = v*d[int(round(u*nu))]; e = L*v; w = 1+.05*math.sin(a*13+.8*math.sin(a*3))*v; return (math.sin(a)*(.092+e*.88*(1+.10*abs(math.sin(a))))*w, y+.012*math.cos(a*2)+.022*max(0, -math.cos(a))-.34*e-.022*(math.cos(a) > 0)*math.cos(a), math.cos(a)*(.090+e*.72)*w-.036)
-    o = pano('capinha', f, nu, nv, m, 0); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bm.to_mesh(o.data); bm.free(); P0 = pontos(o); mx = P0[:, 1].max(); pino = [1 if math.hypot(p[0], (p[2]+.036)) < .098 else 0 for p in P0]
+    o = pano('capinha', f, nu, nv, m, 0); H = s.__dict__.get('bordas_', {}).get(m)
+    if H:
+        from detalhes import marca; marca(o, lambda i: ((i % (nu+1))/nu*round(6.283*(.092+L*.88)/H), (1-(i//(nu+1))/nv)*L/H, 0 if rasgo else 1))
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bm.to_mesh(o.data); bm.free(); P0 = pontos(o); mx = P0[:, 1].max(); pino = [1 if math.hypot(p[0], (p[2]+.036)) < .098 else 0 for p in P0]
     P = simula(o, pino, [s.cp]+cols, 40, .0, massa=.3, dobra=.06, rig=12, dist=.007); W = pesos_perto(s, o, P, 10); B = mistura(s, W)
-    if tr: o.data.materials.append(MT[tr]); [setattr(p, 'material_index', 1) for i, p in enumerate(o.data.polygons) if i >= nu*(nv-1)]
-    acaba(s, o, W, P, B, None, None, 1); return o
+    if tr: o.data.materials.append(MT[tr]); [setattr(p, 'material_index', 1) for i, p in enumerate(o.data.polygons) if i >= nu*(nv-1) and not H]
+    acaba(s, o, W, P, B, None, None, 1)
+    if tr and not rasgo: PP = pontos(o); b = [i for i in borda(o) if math.hypot(PP[i][0], PP[i][2]+.036) > .125]; b.sort(key=lambda i: math.atan2(PP[i][0], PP[i][2]+.036)); len(b) > 20 and fio(s, o, W, b+b[:1], tr, .0048)
+    return o
 def capuzes(s, m, tr, ab, folga, ponta):
     """capuz macio: boca em arco solta em volta do rosto, bico caído atrás e pregas no pescoço"""
     h = s.h; k = folga; nu, nv = 40, 34; g = math.radians(ab)
@@ -169,7 +182,9 @@ def capuzes(s, m, tr, ab, folga, ponta):
     def f(u, v):
         t = -.155+.3345*v; gt = g*.92*max(0, 1-(max(0, t+.005)/.066)**2)**.5; a = gt+(2*PI-2*gt)*u; al = max(0, 1-(max(0, t-.03)/.150)**2.2)**.5 if t > .03 else 1; bx = (.121-.010*sm(-.06, -.15, t))*k; bz = (.138-.016*sm(-.04, -.15, t))*k; at = max(0, -math.cos(a)); fr = sm(math.cos(gt*.8+.95), math.cos(gt), math.cos(a)); prega = .005*math.sin(a*9+t*22)*sm(.0, -.10, t)
         return (math.sin(a)*(bx*al+prega), h.y+t+.012*fr*sm(-.02, .12, t), h.z-.006+math.cos(a)*(bz*al+prega)+fr*.034*sm(-.13, .02, t)*(1-sm(.10, .165, t))-ponta*.55*at**3*sm(.02, .12, t)*al**.5)
-    o = pano('capuz', f, nu, nv, m, 0); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0012)
+    o = pano('capuz', f, nu, nv, m, 0); H = s.__dict__.get('bordas_', {}).get(m)
+    if H: from detalhes import marca; marca(o, lambda i: ((i//(nu+1))/nv*.34/(H*.72), min((i % (nu+1))/nu, 1-(i % (nu+1))/nu)*.62/(H*.72), 1))
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0012)
     # fecha o vão no alto da testa: a boca vira um arco
     bm.to_mesh(o.data); bm.free(); W = s.peso(o, lambda p: {'Head': sm(h.y-.15, h.y-.05, p.y), 'Neck': .6*(1-sm(h.y-.15, h.y-.05, p.y)), 'UpperChest': .4*(1-sm(h.y-.15, h.y-.05, p.y))}); P0 = pontos(o); bd = borda(o); B = mistura(s, W); P = simula(o, [1 if i in bd else .12 for i in range(len(P0))], [s.cp], 26, .05, dobra=.05, grav=.6, dist=.008); acaba(s, o, W, P, B, None, None, 1)
     bd = [i for i, p in enumerate(P0) if i in bd and p[1] > h.y-.150]; bd.sort(key=lambda i: math.atan2(P0[i][0], h.y+.02-P0[i][1])); fio(s, o, W, bd, tr or m, .0065)
@@ -178,11 +193,20 @@ def frente(s, m, tr, larg, comp, atras, rasgo, cols):
     for sg in ((1, -1) if atras else (1,)):
         nu, nv = 14, 22; rd = random.Random(4); d = [1-rasgo*(rd.random() if i % 2 else .2) for i in range(nu+1)]
         f = lambda u, v, sg=sg: ((u-.5)*(larg+.05*v)*(1 if sg > 0 else -1), s.HI.y+.075-comp*v*d[int(round(u*nu))], sg*(.156+.030*v)-.008+sg*.009*math.cos((u-.5)*15)*(.3+v)); o = pano('tabardo', f, nu, nv, m, 0); W = s.peso(o, lambda p: s.wb(p, .3)); P0 = pontos(o); B = mistura(s, W); pino = [1 if p[1] > s.HI.y+.06 else 0 for p in P0]; grava(o, aplica(B, P0)); P = simula(o, pino, [s.cp]+cols, 30, 0, massa=.35, dobra=.10, rig=15, dist=.018)
-        if tr and not rasgo: o.data.materials.append(MT[tr]); [setattr(p, 'material_index', 1) for i, p in enumerate(o.data.polygons) if i % nu in (0, nu-1) or i >= nu*(nv-1)]
+        H = s.__dict__.get('bordas_', {}).get(m); E = s.__dict__.get('embs_', {}).get('tabardo')
+        if H or E:
+            from detalhes import marca; H_ = H or .04; lg = larg+.03
+            if H and not rasgo: marca(o, lambda i: (lambda u, v: ((v*comp/H_, min(u, 1-u)*lg/H_, 1) if min(u, 1-u)*lg < H_*.6 and (1-v)*comp > H_ else (u*lg/H_, (1-v)*comp/H_, 1)))((i % (nu+1))/nu, (i//(nu+1))/nv) if not E or (i//(nu+1))/nv > .55 else (0, 2, 0))
+            if E: marca(o, lambda i: (.5+((i % (nu+1))/nu-.5)*lg/E[0], .5+(E[1]-(i//(nu+1))/nv*comp)/E[0], 1), 'emb')
+            if tr: w_ = W; ix = [nv*(nu+1)+i for i in range(nu+1)]
+        if tr and not rasgo: o.data.materials.append(MT[tr]); [setattr(p, 'material_index', 1) for i, p in enumerate(o.data.polygons) if not H and (i % nu in (0, nu-1) or i >= nu*(nv-1))]
         acaba(s, o, W, P, B, None, None, 1)
+        if tr and not rasgo: [fio(s, o, W, ix, tr, .0042) for ix in ([nv*(nu+1)+i for i in range(nu+1)], [j*(nu+1) for j in range(2, nv+1)], [j*(nu+1)+nu for j in range(2, nv+1)])]
 # ---------- anotações e montagem
 class Alfaiate:
     def anota(s, *a): s.__dict__.setdefault('tec', []).append(a)
+    def bordar(s, **k): s.__dict__.setdefault('bordas_', {}).update(k)   # pano='largura da faixa bordada' (o desenho vem do material: bord)
+    def emblema(s, onde, tam, alt): s.__dict__.setdefault('embs_', {})[onde] = (tam, alt)   # 'capa' ou 'tabardo': tamanho e distância do centro até o alto da peça
     def tunica(s, m, tr=None, b=.99): s.anota('tunica', m, tr, b)
     def manga(s, m, tr=None, r0=.085, r1=.060, x1=None, cai=0, dob=.004): s.anota('manga', m, tr, r0, r1, x1, cai, dob)
     def calca(s, m, b=.95): s.anota('calca', m, b)

@@ -21,15 +21,19 @@ entram quando os primeiros saírem.
 ## Situação no Buffer (27/12)
 
 O dono gravou as 7 narrações e aprovou os vídeos e as datas do TikTok em 27/12. Agendados: 8-quatro-modos (post 6b311833d03096894387b5c5) e
-9-lendarios (post 6b3118353e18cd5004b34e29). Já enviados ao Buffer, esperando vaga na fila (tarefa agendada para 01/01 às 19h20):
+9-lendarios (post 6b3118353e18cd5004b34e29). Em 01/01 entraram os outros cinco
+(07/01 a 11/01, 19h), e a semana 2 do TikTok ficou completa:
 
-| Vídeo pt | Arquivo no Buffer |
-| --- | --- |
-| 10-selvagem | 6b31183c2e3fff490bfb38ab |
-| 11-arqueiro | 6b31183d8ecc7cccc561653d |
-| 12-guardiao | 6b31183da4282a85cc79c408 |
-| 13-disciplinado | 6b31183dd30e6972f31239ab |
-| 14-berserk | 6b31183df18b2803f4dbaf5e |
+| Vídeo pt | Arquivo no Buffer | Post |
+| --- | --- | --- |
+| 10-selvagem | 6b31183c2e3fff490bfb38ab | 6b382c725491fab35064f26f |
+| 11-arqueiro | 6b31183d8ecc7cccc561653d | 6b382c7b7dc5efb2737b4ffe |
+| 12-guardiao | 6b31183da4282a85cc79c408 | 6b382c7c57624d7ef7008e5e |
+| 13-disciplinado | 6b31183dd30e6972f31239ab | 6b382c7e5871fb99d5aae9c5 |
+| 14-berserk | 6b31183df18b2803f4dbaf5e | 6b382c80392b2fb2d3f2e4a3 |
+
+**YouTube fora do Buffer desde 29/12:** o canal recusou os posts por limite diário; o dono programa os vídeos em inglês no YouTube
+Studio. Os posts citados abaixo viraram rascunho: não reagendar.
 
 YouTube, em inglês com a voz copiada (marca de IA ligada). Agendados: 8-quatro-modos (post 6b3122c9e1a66c0620caaf53) e 9-lendarios
 (post 6b3122cc4276e63d638ecb8b); a fila do YouTube também está com 10. Já enviados ao Buffer, esperando vaga (mesma tarefa de 01/01):
